@@ -117,11 +117,11 @@ window.GAME_CONFIG = {
           { who: null, text: "(The florist's fluffy little dog wags its tail.)" },
           { who: "keeper", text: "You know, you're my favorite customer." },
           { who: "boy", text: "Thanks a lot. Bye!" },
-          { who: "keeper", text: "Bye bye!" },
+          { who: "keeper", text: "Buh bye!" },
         ],
         gift: "A dozen red roses for {girl}!",
         got: [{ who: "boy", text: "Twelve perfect red roses. She's going to melt." }],
-        after: [{ who: "keeper", text: "Bye bye! Tell her Merry Christmas!" }],
+        after: [{ who: "keeper", text: "Buh bye! Tell her Merry Christmas!" }],
       },
       {
         item: "bread",
@@ -525,10 +525,6 @@ window.GAME_CONFIG = {
       { who: "boy", text: "Dog food first! {dog} would never forgive me. The pet shop's at the top of town, past the cafe." },
     ],
 
-    shopdog: [
-      { who: "boy", text: "Hi doggy!" },
-      { who: null, text: "(The florist's fluffy little dog wags its tail so hard its whole body wiggles.)" },
-    ],
 
     tegridy: [
       { who: null, text: "There's a note pinned to the barn door..." },

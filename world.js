@@ -983,7 +983,6 @@ XM.world = (() => {
           g2.drawImage(makeCounter(theme, false), 0, 12);
           g2.drawImage(makeDecor('E', tx, ty).img, 0, 2);
           props.push({ img: c, x: X, y: Y + TS - 1 });
-          spots.things.push({ type: 'shopdog', x: X + 8, y: Y + 2 * TS + 10, bubbleY: Y - 12 });
         }
         else if (t === 'K') {
           // the shopkeeper stands behind the counter; you talk to them from the front
@@ -992,9 +991,9 @@ XM.world = (() => {
         } else if (indoor && DECOR.includes(t)) {
           const d = makeDecor(t, tx, ty);
           props.push({ img: d.img, x: X, y: Y + TS - 1, tree: d.tree });
-          if (t === 'E') spots.things.push({ type: 'shopdog', x: X + 8, y: Y + TS + 4, bubbleY: Y - 8 });
-          // everything else in a shop has a little line when he looks at it (story.look); the clerk wins ties
-          else if (LOOKS[t]) spots.things.push({ type: 'look', look: t, i: tx + ty, x: X + 8, y: Y + TS + 4, bubbleY: Y + TS - d.img.height - 4, pen: 6 });
+          // things in a shop have a little line when he looks at it (story.look); the clerk wins ties.
+          // (the florist's dog gets his hello in her shop dialog, so he has no F of his own)
+          if (t !== 'E' && LOOKS[t]) spots.things.push({ type: 'look', look: t, i: tx + ty, x: X + 8, y: Y + TS + 4, bubbleY: Y + TS - d.img.height - 4, pen: 6 });
         }
         else if (t === 'P') spots.presents.push({ x: X + 8, y: Y + 12 });
         else if (t === 'S') spots.start = { x: X + 8, y: Y + 14 };
