@@ -61,7 +61,7 @@ window.GAME_CONFIG = {
     shops: [
       {
         item: "game",
-        kind: "games", sign: "GAMES", keeper: "Clerk",
+        kind: "games", sign: "GAMES", keeper: "Jess",
         lines: [
           { who: "keeper", text: "Hey! Your copy came in. One Petit Planet!" },
           { who: "boy", text: "Yes! She's been wanting this one for so long." },
@@ -72,7 +72,7 @@ window.GAME_CONFIG = {
       },
       {
         item: "drinks",
-        kind: "cafe", sign: "CAFE", keeper: "Barista",
+        kind: "cafe", sign: "CAFE", keeper: "Marcus",
         lines: [
           { who: "keeper", text: "One black coffee and one matcha latte, right?" },
           { who: "boy", text: "You know us so well." },
@@ -83,7 +83,7 @@ window.GAME_CONFIG = {
       },
       {
         item: "deck",
-        kind: "cards", sign: "CARD SHOP", keeper: "Shop Owner",
+        kind: "cards", sign: "CARD SHOP", keeper: "Kenji",
         lines: [
           { who: "keeper", text: "There he is! Your Orcust deck is ready. Sleeved and everything." },
           { who: "boy", text: "Galatea, Dingirsu, Longirsu... it's all here. This is beautiful." },
@@ -95,7 +95,7 @@ window.GAME_CONFIG = {
       },
       {
         item: "roses",
-        kind: "flowers", sign: "FLORIST", keeper: "Florist",
+        kind: "flowers", sign: "FLORIST", keeper: "Daisy",
         lines: [
           { who: "boy", text: "Hi. Can I get a dozen red roses, please?" },
           { who: "keeper", text: "Oh hi, {boy}! I didn't even recognize you in the Santa hat. Here they are." },
@@ -113,7 +113,7 @@ window.GAME_CONFIG = {
       },
       {
         item: "bread",
-        kind: "bakery", sign: "BAKERY", keeper: "Baker",
+        kind: "bakery", sign: "BAKERY", keeper: "Hans",
         lines: [
           { who: "keeper", text: "Merry Christmas! Here to pick up your order?" },
           { who: "boy", text: "Yep! Fresh bread for dinner tonight. The German kind!" },
@@ -125,7 +125,7 @@ window.GAME_CONFIG = {
       },
       {
         item: "movie",
-        kind: "movies", sign: "MOVIES", keeper: "Movie Guy",
+        kind: "movies", sign: "MOVIES", keeper: "Dave",
         lines: [
           { who: "keeper", text: "Let me guess... picking up a Christmas movie?" },
           { who: "boy", text: "The Nightmare Before Christmas. It's tradition." },
@@ -137,7 +137,7 @@ window.GAME_CONFIG = {
       },
       {
         item: "pizza",
-        kind: "grocery", sign: "GROCERY", keeper: "Cashier",
+        kind: "grocery", sign: "GROCERY", keeper: "Tony",
         lines: [
           { who: "keeper", text: "Found everything for tonight?" },
           { who: "boy", text: "Yep! We're making a Margherita pizza for Christmas dinner." },
@@ -149,7 +149,7 @@ window.GAME_CONFIG = {
       },
       {
         item: "skullpanda",
-        kind: "blindbox", sign: "POP MART", keeper: "Clerk",
+        kind: "blindbox", sign: "POP MART", keeper: "Mei",
         lines: [
           { who: "keeper", text: "Welcome! Want to try your luck with a blind box?" },
           { who: "boy", text: "Okay... this one. *shake shake*" },
@@ -162,7 +162,7 @@ window.GAME_CONFIG = {
       },
       {
         item: "vinyl",
-        kind: "music", sign: "MUSIC STORE", keeper: "Record Clerk",
+        kind: "music", sign: "MUSIC STORE", keeper: "Riley",
         lines: [
           { who: "keeper", text: "Hey, welcome in! Looking for anything in particular?" },
           { who: "boy", text: "Do you have Ziggy Stardust on vinyl?" },
@@ -176,7 +176,7 @@ window.GAME_CONFIG = {
       },
       {
         item: "dogfood",
-        kind: "pets", sign: "PET SHOP", keeper: "Pet Shop",
+        kind: "pets", sign: "PET SHOP", keeper: "Holly",
         lines: [
           { who: "keeper", text: "Merry Christmas! Here for {dog}'s order?" },
           { who: "boy", text: "Yep! The big bag. He's a growing boy." },
