@@ -425,7 +425,7 @@
   const giftCanvas = $('gift-canvas'), gctx = giftCanvas.getContext('2d');
   const GW = 96, GH = 44, FLOOR = 40;
   const BOX_COLORS = [['#d93b45', '#f7c948'], ['#3f9d5d', '#ffffff'], ['#9b6bd6', '#f7c948']];   // red, green, purple (left to right)
-  const BOX_SIZE = { small: [12, 11], medium: [20, 14], big: [26, 19], long: [32, 11], tall: [20, 27], square: [26, 23] };   // [width, height]
+  const BOX_SIZE = { small: [12, 11], medium: [20, 14], big: [26, 19], long: [32, 11], tall: [20, 27], square: [26, 19] };   // [width, height]
   const boxX = i => {   // center of each box: side by side by their real widths (the lids stick out 1px each side), 4px apart
     const ws = CFG.realPresents.map(g => (BOX_SIZE[g.size] || BOX_SIZE.medium)[0] + 2), gap = 4;
     let x = Math.floor((GW - ws.reduce((a, b) => a + b, 0) - gap * (ws.length - 1)) / 2);

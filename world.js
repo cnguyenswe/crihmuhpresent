@@ -1787,7 +1787,7 @@ XM.world = (() => {
         const box = blobBox(tx, ty, t);   // each separate thing gets its own line (every plant, lamp, chair...)
         for (let y = box[1] / TS; y < box[3] / TS; y++) for (let x = box[0] / TS; x < box[2] / TS; x++) done.add(x + ',' + y);
         const tall = t === 'X' ? 34 : t === 'h' ? -24 : 16;
-        spots.things.push({ type: 'look', look: t, home: true, i: tx + ty, x: (box[0] + box[2]) / 2, y: box[3] + 4, bubbleY: box[1] - tall, pen: 1, box });
+        spots.things.push({ type: 'look', look: t, home: true, i: tx + ty, x: (box[0] + box[2]) / 2, y: box[3] + 4, bubbleY: box[1] - tall, pen: 1, box, close: t === 'c' ? 8 : null });   // the couch is wide: only when you're right by it
       }
     }
     fitBubbles(spots, props);
