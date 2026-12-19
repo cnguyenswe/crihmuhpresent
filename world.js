@@ -1231,7 +1231,13 @@ XM.world = (() => {
 
   // ---------- Lenny's secret ----------
   // a snowy spot a few steps away that both of them can reach
+  const STASH = (() => {
+    const map = areas.town.map;
+    for (let y = 0; y < map.length; y++) { const x = map[y].indexOf('$'); if (x >= 0) return [x, y]; }
+    return null;
+  })();
   function findDigSpot() {
+    if (STASH) return STASH;   // the $ on the town map
     const key = (x, y) => y * MW + x, start = dogTile(dog.x, dog.y);
     const dist = new Map([[key(...start), 0]]), q = [start];
     const open = (x, y) => !SOLID.has(tile(x, y));
@@ -1334,7 +1340,7 @@ XM.world = (() => {
       // SECRET: pet him 5 times and he leads you to something
       dog.pets++;
       if (dog.pets >= 5 && !secretDone && area.key === 'town' && findDigSpot()) return { type: 'dogSecret' };
-      return { type: 'dogFollow' };
+      return { type: 'dogFollow', n: dog.pets };
     }
     if (target.type === 'door') {
       if (target.to === 'home' && found < api.total) return { type: 'doorLocked' };

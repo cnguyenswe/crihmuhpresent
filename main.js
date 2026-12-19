@@ -151,7 +151,11 @@
       slot.className = 'inv-slot';
       if (inv[i]) {
         slot.classList.add('full');
-        if (popLast && i === inv.length - 1) slot.classList.add('new');
+        // pop once: drop the class when it's done, or it replays every time the bar reappears after talking
+        if (popLast && i === inv.length - 1) {
+          slot.classList.add('new');
+          slot.addEventListener('animationend', () => slot.classList.remove('new'), { once: true });
+        }
         const c = document.createElement('canvas');
         c.width = c.height = 32;
         c.getContext('2d').drawImage(XM.ITEMS.canvas(inv[i]), 0, 0);
@@ -307,6 +311,11 @@
       }
     } else if (r.type === 'home') {
       say(story.home, () => { sfx.win(); openGifts(); });
+    } else if (r.type === 'dogFollow') {
+      // a new reaction the first few times, then the rest take turns
+      const sets = story.dogPets || [], first = 4, n = (r.n || 1) - 1;
+      const set = n < sets.length ? sets[n] : sets[first + ((n - first) % Math.max(1, sets.length - first))];
+      if (set) say(set);
     } else if (r.type === 'look') {
       const lines = (story.look || {})[r.look] || [];
       if (lines.length) say([lines[r.i % lines.length]]);

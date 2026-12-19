@@ -38,7 +38,7 @@ window.GAME_CONFIG = {
       { who: null, text: "Christmas Eve. You just finished your last shift at the gym before the holidays." },
       { who: "boy", text: "Finally! No more spotting people until after Christmas. Time to head home." },
       { who: "boy", text: "I need to pick up some stuff on the way home before dinner." },
-      { who: "boy", text: "Oh! Lenny's dog food first. The pet shop's just down the street." },
+      { who: "boy", text: "Oh! Lenny's dog food first. The pet shop's all the way at the top of town." },
       { who: "boy", text: "I can't wait to unwrap presents with my love at midnight for Christmas!" },
       { who: null, text: "Stop by the shops in town. {total} things to get!" },
     ],
@@ -80,6 +80,18 @@ window.GAME_CONFIG = {
         gift: "A black coffee for me, and a matcha for {girl}!",
         got: [{ who: "boy", text: "Her matcha, just the way she likes it. This is going to make her smile." }],
         after: [{ who: "keeper", text: "Careful, they're hot! Merry Christmas!" }],
+      },
+      {
+        item: "dogfood",
+        kind: "pets", sign: "PET SHOP", keeper: "Holly",
+        lines: [
+          { who: "keeper", text: "Merry Christmas! Here for {dog}'s order?" },
+          { who: "boy", text: "Yep! The big bag. He's a growing boy." },
+          { who: "keeper", text: "And a candy cane chew for him, on the house!" },
+        ],
+        gift: "A big bag of dog food for {dog}! (plus a free candy cane chew)",
+        got: [{ who: "boy", text: "{dog} is going to lose his mind when he sees this." }],
+        after: [{ who: "keeper", text: "Give {dog} a scratch behind the ears for us!" }],
       },
       {
         item: "deck",
@@ -174,18 +186,6 @@ window.GAME_CONFIG = {
         got: [{ who: "boy", text: "Can't wait to blast these tonight." }],
         after: [{ who: "keeper", text: "Rock on! Merry Christmas!" }],
       },
-      {
-        item: "dogfood",
-        kind: "pets", sign: "PET SHOP", keeper: "Holly",
-        lines: [
-          { who: "keeper", text: "Merry Christmas! Here for {dog}'s order?" },
-          { who: "boy", text: "Yep! The big bag. He's a growing boy." },
-          { who: "keeper", text: "And a candy cane chew for him, on the house!" },
-        ],
-        gift: "A big bag of dog food for {dog}! (plus a free candy cane chew)",
-        got: [{ who: "boy", text: "{dog} is going to lose his mind when he sees this." }],
-        after: [{ who: "keeper", text: "Give {dog} a scratch behind the ears for us!" }],
-      },
     ],
 
     allFound: [
@@ -215,9 +215,16 @@ window.GAME_CONFIG = {
 
     // Little extras when you press F next to things
     dog: [{ who: "dog", text: "Woof! ({dog} wants pets later. Go find presents!)" }],
-    dogFollow: [
-      { who: "boy", text: "Who's a good boy? You are!" },
-      { who: "dog", text: "*happy tail wags* ({dog} leans on your legs for more pets)" },
+    // petting him while he follows you: a new reaction each time, then these keep taking turns
+    dogPets: [
+      [{ who: "boy", text: "Who's a good boy? You are!" }, { who: "dog", text: "*happy tail wags*" }],
+      [{ who: "boy", text: "Aww, you want more pets?" }, { who: null, text: "({dog} flops over for belly rubs.)" }],
+      [{ who: "boy", text: "Okay, okay. Belly rubs it is." }, { who: "dog", text: "*his little back leg kicks and kicks*" }],
+      [{ who: "boy", text: "You're SO spoiled, you know that?" }, { who: "dog", text: "Woof! ({dog} leans his whole body against your legs.)" }],
+      [{ who: "boy", text: "Best boy in the whole town." }, { who: "dog", text: "*happy snort*" }],
+      [{ who: "boy", text: "Your ears are so soft. How are they this soft?" }],
+      [{ who: "boy", text: "One more pet. Okay, two more." }, { who: "dog", text: "*wiggle wiggle*" }],
+      [{ who: "dog", text: "*boops your hand with his nose*" }, { who: "boy", text: "Yes, yes, I know. More pets." }],
     ],
 
     // SECRET: pet {dog} 5 times while he's following you...
@@ -515,7 +522,7 @@ window.GAME_CONFIG = {
 
     // trying another shop before the pet shop
     needPets: [
-      { who: "boy", text: "Dog food first! {dog} would never forgive me. The pet shop's by the gym." },
+      { who: "boy", text: "Dog food first! {dog} would never forgive me. The pet shop's at the top of town, past the cafe." },
     ],
 
     shopdog: [

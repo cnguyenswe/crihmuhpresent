@@ -11,6 +11,7 @@
 //  Z  the gacha machine (one pull, one prize!)   Q  a guy frozen solid by the pond
 //  B  bench (2 wide)   C  candy cane   R  light-up reindeer   Y  pile of gifts
 //  N  a townsperson (their lines are story.npcs in config.js, top to bottom)
+//  $  where Lenny's secret stash is buried
 //
 // He starts at work (bottom-left) and walks home (top-right).
 // The front door stays locked until every little present is found.
@@ -22,9 +23,9 @@ window.GAME_MAP = [
   "T......................................................T",
   "T..T.......T..........T.......T.......T..............T.T",
   "T....m........T...................T.................T..T",
-  "T.......HHHH.....HHHH...R.m...Y...........OOOO.........T",
-  "T.......HHHH.....HHHH.....................OOOO.XXX.....T",
-  "T......CHHHHC...CHHHHC...................COOOO.XXXY....T",
+  "T.......HHHH.....HHHH...R.m...Y.HHHH......OOOO.........T",
+  "T.......HHHH.....HHHH...........HHHH......OOOO.XXX.....T",
+  "T......CHHHHC...CHHHHC.........CHHHHC....COOOO.XXXY....T",
   "T.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..T",
   "T.,...l...BB...l.........l..,....l...BB...l...D...l.,..T",
   "T.,...........N.............,.......................,..T",
@@ -46,12 +47,12 @@ window.GAME_MAP = [
   "T.,..T......................,............N.........T,..T",
   "T.,................T.......T,.................T.....,..T",
   "T.,.....R............m......,..T..ffffffff..........,..T",
-  "T.,.WWWW......HHHH..Y.......,.....f.FFFF.f......m...,..T",
-  "T.,.WWWW......HHHH......N...,.....f.FFFF.f...R......,..T",
-  "T.,.WWWW.....CHHHHC.........,.....f.FFFF.f..........,..T",
+  "T.,.WWWW............Y.......,.....f.FFFF.f......m...,..T",
+  "T.,.WWWW........T.......N...,.....f.FFFF.f...R......,..T",
+  "T.,.WWWW....................,.....f.FFFF.f..........,..T",
   "T.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..T",
   "T....S................BB......................BB.......T",
-  "T................T.......m...............T..........T..T",
+  "T................T.......m...........$...T..........T..T",
   "T.T......T.......................T...........T.........T",
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
 ];
