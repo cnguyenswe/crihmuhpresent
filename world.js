@@ -187,7 +187,7 @@ XM.world = (() => {
   function makeBuilding(kind, n, sign, signCol) {
     const c = mk(64, 60), g = c.getContext('2d');
     const palettes = [['#a3613d', '#8a4d2e'], ['#c98f5a', '#a8733f'], ['#6f8fb5', '#57759a']];
-    const [wall, wallD] = kind === 'home' ? ['#c75b5b', '#a84545'] : kind === 'work' ? ['#8f96a8', '#747b8e'] : palettes[n % 3];
+    const [wall, wallD] = kind === 'home' ? ['#9b78d6', '#7d5bb8'] : kind === 'work' ? ['#8f96a8', '#747b8e'] : palettes[n % 3];
 
     // walls
     px(g, 3, 26, 58, 33, INK);
@@ -221,7 +221,7 @@ XM.world = (() => {
     px(g, 23, 58, 18, 2, '#c8d2e4');
 
     // roof
-    const edge = kind === 'home' ? '#2f7d52' : kind === 'work' ? '#5a6078' : '#8c3a3a';
+    const edge = kind === 'home' ? '#5a3a8a' : kind === 'work' ? '#5a6078' : '#8c3a3a';
     px(g, 0, 4, 64, 25, INK);
     px(g, 1, 5, 62, 23, WHITE);
     px(g, 1, 5, 62, 2, '#ffffff');
@@ -241,7 +241,7 @@ XM.world = (() => {
     if (word) {
       const w = Math.max(30, word.length * 4 + 7), sx = 32 - Math.floor(w / 2);
       px(g, sx, 11, w, 11, INK);
-      px(g, sx + 1, 12, w - 2, 9, kind === 'work' ? '#2e3a7a' : kind === 'home' ? '#d93b45' : signCol || '#3f7a5a');
+      px(g, sx + 1, 12, w - 2, 9, kind === 'work' ? '#2e3a7a' : kind === 'home' ? '#6a3fa0' : signCol || '#3f7a5a');
       text(g, word, 32 - Math.floor((word.length * 4 - 1) / 2), 14, kind === 'work' ? '#ffd56b' : '#ffffff');
       if (kind === 'home') { heart(g, 19, 14, '#ffc2d1'); heart(g, 40, 14, '#ffc2d1'); }
     }
