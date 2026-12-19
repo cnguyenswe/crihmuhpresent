@@ -662,18 +662,18 @@ window.GAME_CONFIG = {
     {
       size: "square",
       name: "GAME VOUCHER",
-      value: "$100",
+      value: "$50",
       icon: "gamepad",
-      note: "$100 for any game you want: Zenless, Yu-Gi-Oh!, anything. Your pick!",
+      note: "$50 for any game you want: Zenless, Yu-Gi-Oh!, anything. Your pick!",
       fine: "valid for any game, any time",
     },
     {
       size: "medium",
       name: "ANYTHING YOU WANT",
-      value: "$100",
+      value: "$50",
       icon: "wish",
       note: "Treat yourself to whatever your heart wants. Clothes, gear, snacks, anything!",
-      fine: "no rules, no limits (well, $100)",
+      fine: "no rules, no limits (well, $50)",
     },
   ],
 
