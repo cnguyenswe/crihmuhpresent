@@ -257,6 +257,22 @@ window.GAME_CONFIG = {
       { label: "Max", text: "Santa's running late this year. I've been waiting out here since noon." },
       { label: "Ava", text: "Hot cocoa, fuzzy socks and Christmas movies. That's my whole plan tonight!" },
     ],
+    // shoppers inside the stores (the & on the shop maps), one line each, in map order
+    shoppers: {
+      grocery: [{ label: "Nora", text: "Do you know where they keep the cranberry sauce? I've checked every aisle twice." }],
+      bakery: [{ label: "Otto", text: "I came in for one pretzel. I'm leaving with six. Every single year." }],
+      flowers: [{ label: "June", text: "Poinsettias for my mom. She says she doesn't want any, but she does." }],
+      cafe: [
+        { label: "Theo", text: "Peppermint mocha number three. Don't judge me." },
+        { label: "Cleo", text: "I'm 'working' on my laptop. I've been watching Christmas videos for two hours." },
+      ],
+      blindbox: [{ label: "Kai", text: "Seven boxes and still no secret one. Okay. Just ONE more..." }],
+      cards: [{ label: "Iris", text: "I've been holding this card for twenty minutes. Trade it or keep it... I can't decide." }],
+      games: [{ label: "Leo", text: "Shh, I'm on the last boss! Don't look at the screen!" }],
+      pets: [{ label: "Ruby", text: "That goldfish has been staring at me this whole time. I think we're friends now." }],
+      music: [{ label: "Ash", text: "Do they have anything on cassette? Asking for a friend. The friend is me." }],
+      movies: [{ label: "Sam", text: "Is it weird to cry at Christmas movies? Asking for me." }],
+    },
     // each snowman has its own line (in map order, top to bottom)
     snowman: [
       { who: null, text: "A very fancy snowman. He's dressed for a Christmas party." },

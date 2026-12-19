@@ -61,7 +61,7 @@ window.GAME_MAP = [
 //
 //  w  wall           v  window (2x2)    h  fireplace (2x2)
 //  |  side wall      _  bottom wall     =  door mat (way out)
-//  .  floor          u  rug             c  couch (3 wide)
+//  .  floor          u  rug             c  couch (3 wide)   &  a shopper (story.shoppers)
 //  k  shop counter   K  shopkeeper (stands behind the counter)
 //  X  big Christmas tree (3x2)   x  little Christmas tree
 //  G  the girl       S  where he walks in
@@ -90,7 +90,7 @@ window.INTERIORS = {
     "|p.kkkkk..p|",
     "|..........|",
     "|ii.jj..jj.|",
-    "|i..uuuu..i|",
+    "|i.&uuuu..i|",
     "|x....S...i|",
     "_____==_____",
   ],
@@ -101,7 +101,7 @@ window.INTERIORS = {
     "|d.kkkkk..p|",
     "|..........|",
     "|dd.L...Ix.|",
-    "|b..uuuu..L|",
+    "|b&.uuuu..L|",
     "|p....S...b|",
     "_____==_____",
   ],
@@ -111,7 +111,7 @@ window.INTERIORS = {
     "|nnn.K..nnn|",
     "|p.kkkkE..p|",
     "|..........|",
-    "|nn..uuu.nn|",
+    "|nn&.uuu.nn|",
     "|pp.....xpp|",
     "|p....S...p|",
     "_____==_____",
@@ -122,7 +122,7 @@ window.INTERIORS = {
     "|yyy.K..y.x|",
     "|p.kkkkk..p|",
     "|..........|",
-    "|t..t....t.|",
+    "|t&.t...&t.|",
     "|...uuuu...|",
     "|pt...S..tp|",
     "_____==_____",
@@ -134,7 +134,7 @@ window.INTERIORS = {
     "|a.kkkkk..a|",
     "|..........|",
     "|a..gg..gg.|",
-    "|a..uuuu.x.|",
+    "|a&.uuuu.x.|",
     "|p....S...p|",
     "_____==_____",
   ],
@@ -145,7 +145,7 @@ window.INTERIORS = {
     "|e.kkkkk..e|",
     "|..........|",
     "|e..qq..qq.|",
-    "|e..uuuu.p.|",
+    "|e..uuuu.p&|",
     "|p....S...p|",
     "_____==_____",
   ],
@@ -156,7 +156,7 @@ window.INTERIORS = {
     "|M.kkkkk..M|",
     "|..........|",
     "|M..M..M..M|",
-    "|N..uuuu.xN|",
+    "|N&.uuuu.xN|",
     "|p....S...p|",
     "_____==_____",
   ],
@@ -166,7 +166,7 @@ window.INTERIORS = {
     "|BBB.K..BBB|",
     "|A.kkkkk..U|",
     "|..........|",
-    "|A........U|",
+    "|A&.......U|",
     "|A..uuuu.xU|",
     "|p....S...p|",
     "_____==_____",
@@ -178,7 +178,7 @@ window.INTERIORS = {
     "|P.kkkkk..%|",
     "|..........|",
     "|P..%%..%%.|",
-    "|...uuuu..P|",
+    "|...uuuu.&P|",
     "|p....S..x.|",
     "_____==_____",
   ],
@@ -188,7 +188,7 @@ window.INTERIORS = {
     "|VVV.K..VVV|",
     "|Y.kkkkk..V|",
     "|..........|",
-    "|Y..VV..VVR|",
+    "|Y&.VV..VVR|",
     "|...uuuu...|",
     "|p....S..x.|",
     "_____==_____",

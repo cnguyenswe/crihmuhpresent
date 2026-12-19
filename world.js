@@ -6,7 +6,7 @@ XM.world = (() => {
   let MAP, MW, MH;           // the area you're in right now (the town, or inside home)
   const TS = 16;
   // Lenny's spot (D) is walkable: he leaves it! Lower-case w v h | _ = c are inside home.
-  const SOLID = new Set('THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIEQC%P#');   // the door mat (=) is the way out
+  const SOLID = new Set('THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIEQC%P#&');   // the door mat (=) is the way out
   const DECOR = 'bodnpytagijszeqJMNBAUVYRLIE%P';   // shop things (see map.js)
   // which shop things you can press F on (just a couple per shop, so it stays a little surprise)
   const LOOK_PICKS = { grocery: 'is', bakery: 'oL', flowers: 'n', cafe: 'yt', blindbox: 'ga', cards: 'qe', games: 'MJ', pets: 'AU', music: 'P%', movies: 'RV' };
@@ -931,6 +931,7 @@ XM.world = (() => {
   let ground, props, spots;
   const SHOPS = XM.CFG.story.shops || [];
   const doors = {};   // area name -> its front door in town
+  let shopperLook = 2;   // so the shoppers don't all look like the first few townsfolk
   function buildArea(map, indoor, kind, key, sign) {
     MAP = map; MW = map[0].length; MH = map.length;
     theme = THEMES[kind] || THEMES.home;
@@ -986,6 +987,11 @@ XM.world = (() => {
           const i = npcN++;
           spots.npcs.push({ x: X + 8, y: Y + 14, look: 'npc' + (i % 7), i });
           spots.things.push({ type: 'npc', i, x: X + 8, y: Y + TS + 6, bubbleY: Y - 14 });
+        } else if (indoor && t === '&') {
+          // a shopper browsing inside (their lines are story.shoppers in config.js, per shop)
+          const i = npcN++, look = 'npc' + ((i + shopperLook++) % 7);
+          spots.npcs.push({ x: X + 8, y: Y + 14, look, i });
+          spots.things.push({ type: 'shopper', kind, i, x: X + 8, y: Y + TS + 6, bubbleY: Y - 14 });
         } else if (t === 'Q' && !indoor) {
           props.push({ img: makeFrozenGuy(), x: X - 2, y: Y + TS + 1 });
           spots.things.push({ type: 'frozen', x: X + 8, y: Y + TS + 6, bubbleY: Y - 8 });
@@ -1377,7 +1383,7 @@ XM.world = (() => {
       return { type: 'shop', place: area.key, first, n: found };
     }
     if (target.type === 'girl') return { type: found >= api.total ? 'home' : 'notYet' };
-    return { type: target.type, i: target.i, look: target.look };
+    return { type: target.type, i: target.i, look: target.look, kind: target.kind };
   };
 
   // ---------- drawing ----------

@@ -319,6 +319,9 @@
     } else if (r.type === 'look') {
       const lines = (story.look || {})[r.look] || [];
       if (lines.length) say([lines[r.i % lines.length]]);
+    } else if (r.type === 'shopper') {
+      const lines = (story.shoppers || {})[r.kind] || [];
+      if (lines.length) say([lines[r.i % lines.length]]);
     } else if (r.type === 'npc') {
       const lines = story.npcs || [];
       if (lines.length) say([lines[r.i % lines.length]]);
