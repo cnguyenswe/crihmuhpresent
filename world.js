@@ -2544,9 +2544,10 @@ XM.world = (() => {
       lights.push([f.x, f.y + 14, 0, 62, 'rgba(255,140,70,0.32)']);
       lights.push([f.x, f.y + 3, 0, 22, 'rgba(255,170,90,0.38)']);
     }
-    // (only the tree and the fire glow; the TV, the windows and the string lights stay as they are)
+    const tv = (a.spots.put || {}).tv;   // the TV screen (drawPutAway draws it at +5..+27, -9..+4)
+    if (tv) lights.push([tv.x + 16, tv.y - 3, 15, 30, 'rgba(150,225,170,0.24)']);
     const bulbs = [];   // the garland bulbs
-    for (let tx = 0; tx < a.MW; tx++) if ('wv'.includes(a.map[0][tx])) for (const lx of [4, 12]) bulbs.push([tx * TS + lx, 6]);
+    for (let tx = 0; tx < a.MW; tx++) if ('wv'.includes(a.map[0][tx])) for (const lx of [4, 12]) { bulbs.push([tx * TS + lx, 6]); lights.push([tx * TS + lx + 0.5, 6.5, 4, 0, null]); }   // same spots drawIndoorTile puts them
     const flick = 1 + Math.sin(t * 9) * 0.04;   // a little firelight flicker
     const blob = (ctx, x, y, r, mid, col) => {
       const X = x - cam.x, Y = y - cam.y, R = r * flick, gr = ctx.createRadialGradient(X, Y, 0, X, Y, R);
@@ -2560,9 +2561,13 @@ XM.world = (() => {
     c.beginPath(); c.rect(-cam.x, -cam.y, a.ground.width, a.ground.height); c.clip();   // the glow stays inside the house
     c.globalCompositeOperation = 'lighter';           // and give off a soft colored glow
     for (const [x, y, , r, col] of lights) if (col && r > 0) blob(c, x, y, r, 0.35, k => col.replace(/[\d.]+\)$/, m => (parseFloat(m) * k).toFixed(3) + ')'));
-    c.restore();
-    // the string lights: every bulb a bright color
+    // the string lights: every bulb a bright color, twinkling, with its own little glow
     const BULB = [[255, 70, 90], [80, 230, 120], [90, 170, 255], [255, 215, 70], [255, 110, 220]];
+    bulbs.forEach(([x, y], i) => {
+      const [r, gg, b] = BULB[i % BULB.length], tw = 0.55 + 0.45 * Math.abs(Math.sin(t * 2.2 + i * 1.7));
+      blob(c, x + 0.5, y + 0.5, 8, 0.35, k => `rgba(${r},${gg},${b},${(0.45 * tw * k).toFixed(3)})`);
+    });
+    c.restore();
     bulbs.forEach(([x, y], i) => { const [r, gg, b] = BULB[i % BULB.length]; px(c, Math.round(x - cam.x), Math.round(y - cam.y), 1, 2, `rgb(${r},${gg},${b})`); });
   }
   // little bursts of light inside a window
