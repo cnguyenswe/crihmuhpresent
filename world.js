@@ -2537,7 +2537,7 @@ XM.world = (() => {
     const lights = [];   // [x, y, how far it cuts through the dark, how far its glow spreads, glow color]
     const tree = a.props.find(p => p.tree);
     if (tree) { lights.push([tree.x + tree.img.width / 2, tree.y - tree.img.height * 0.45, 34, 52, 'rgba(255,175,100,0.2)']); lights.push([tree.x + tree.img.width / 2, tree.y - 4, 0, 34, 'rgba(255,160,90,0.14)']); }   // and on the floor around it
-    const f = a.spots.fire;   // the fire glows out into the room from the firebox, not up over the mantel
+    const f0 = a.spots.fire, f = f0 && { x: f0.x + 16, y: f0.y + 26 };   // the middle of the flames (drawFire draws them at +9..+23, +31 up)
     if (f) {   // the firebox shines, the hearth bricks catch a warm orange glow, and light pools on the floor in front
       lights.push([f.x, f.y + 4, 26, 0, null]);
       lights.push([f.x, f.y - 2, 0, 40, 'rgba(255,130,60,0.22)']);
