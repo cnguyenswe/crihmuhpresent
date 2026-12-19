@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>A Merry Special Christmas For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <!-- TITLE -->
+  <div id="title-screen" class="screen active">
+    <div class="top-area">
+      <h1 id="game-title"></h1>
+      <div class="title-row">
+        <div class="title-actions">
+          <button id="start-btn" class="pixel-btn big"><span class="play blink"></span>START NOW</button>
+          <p class="hint">press ENTER or tap</p>
+        </div>
+        <div id="title-song" class="title-song">
+          <div class="title-song-label">&#9834; NOW PLAYING</div>
+          <div class="title-song-screen"><div id="title-song-player"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THE TOWN -->
+  <div id="game-screen" class="screen">
+    <div class="hud outlined"><span class="gift-icon"></span><span id="count">0/0</span></div>
+    <div class="keys-hint">WASD walk &middot; F open/talk &middot; SPACE next</div>
+
+    <div id="dpad" class="dpad">
+      <button data-dir="up" class="up">&#9650;</button>
+      <button data-dir="left" class="left">&#9664;</button>
+      <button data-dir="right" class="right">&#9654;</button>
+      <button data-dir="down" class="down">&#9660;</button>
+    </div>
+    <button id="f-btn" class="f-btn">F</button>
+
+    <!-- pops up with a pixel picture when he gets something -->
+    <div id="item-pop" class="item-pop hidden">
+      <div class="item-shine"></div>
+      <canvas id="item-canvas" width="32" height="32"></canvas>
+      <div id="item-name" class="item-name"></div>
+    </div>
+
+    <!-- the gacha capsule: click it (or press F / SPACE) to open -->
+    <div id="capsule" class="capsule hidden">
+      <canvas id="capsule-canvas" width="32" height="32"></canvas>
+      <p class="capsule-hint outlined">click to open!</p>
+    </div>
+
+    <div id="dialog" class="dialog hidden">
+      <div id="dlg-who" class="who"></div>
+      <p id="dlg-text"></p>
+      <span class="more">&#9660;</span>
+    </div>
+  </div>
+
+  <!-- OPENING THE REAL PRESENTS -->
+  <div id="gifts-screen" class="screen">
+    <h2 class="outlined">YOUR PRESENTS!</h2>
+    <p id="gift-count" class="subtitle"></p>
+    <canvas id="gift-canvas" width="96" height="44"></canvas>
+    <div id="gift-card" class="gift-card voucher hidden">
+      <div class="voucher-top">
+        <span class="voucher-tag">VOUCHER</span>
+        <span id="gift-value" class="voucher-value"></span>
+      </div>
+      <div class="voucher-body">
+        <canvas id="voucher-icon" width="32" height="32"></canvas>
+        <div class="voucher-text">
+          <div id="gift-name" class="gift-name"></div>
+          <p id="gift-note"></p>
+        </div>
+      </div>
+      <div id="gift-fine" class="voucher-fine"></div>
+    </div>
+    <p id="gift-hint" class="hint"></p>
+  </div>
+
+  <!-- THE END -->
+  <div id="end-screen" class="screen">
+    <div class="top-area">
+      <div id="end-clock" class="end-clock outlined">11:59:52 PM</div>
+      <p id="end-wait" class="end-wait">waiting for midnight by the fire...</p>
+      <h1 id="end-title"></h1>
+      <p id="end-text" class="subtitle"></p>
+      <button id="again-btn" class="pixel-btn">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <button id="music-btn" class="music-btn" title="music on/off (M)"><svg viewBox="0 0 6 7" shape-rendering="crispEdges" fill="currentColor"><rect x="2" y="0" width="1" height="6"/><rect x="3" y="0" width="2" height="1"/><rect x="5" y="1" width="1" height="2"/><rect x="0" y="4" width="2" height="3"/><rect x="2" y="5" width="1" height="2"/></svg><span id="music-label">ON</span></button>
+
+  <!-- first tap: browsers only allow sound after the person taps something -->
+  <div id="splash" class="splash">
+    <canvas id="splash-gift" width="32" height="32"></canvas>
+    <p class="splash-title outlined">TAP TO OPEN</p>
+    <p class="hint">turn your sound on!</p>
+  </div>
+
+  <div id="wipe"></div>
+
+  <script src="config.js"></script>
+  <script src="sprites.js"></script>
+  <script src="map.js"></script>
+  <script src="core.js"></script>
+  <script src="items.js"></script>
+  <script src="music.js"></script>
+  <script src="title.js"></script>
+  <script src="world.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

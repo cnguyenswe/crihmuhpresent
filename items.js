@@ -1,0 +1,336 @@
+// Little pixel pictures of the things he picks up (they pop up when he gets one).
+// Each picture is drawn on a 32x32 grid. In config.js, a shop's `item` picks one.
+XM.ITEMS = (() => {
+  'use strict';
+  const { px, mk } = XM;
+  const INK = '#2b1d2a';
+
+  // filled circle helper
+  function dot(g, cx, cy, r, col) {
+    for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) {
+      if (x * x + y * y <= r * r + r * 0.5) px(g, cx + x, cy + y, 1, 1, col);
+    }
+  }
+  function outlinedDot(g, cx, cy, r, col) { dot(g, cx, cy, r + 1, INK); dot(g, cx, cy, r, col); }
+
+  const ART = {
+    // a wrapped little present
+    present: { name: 'LITTLE PRESENT', draw(g) {
+      px(g, 5, 12, 22, 17, INK); px(g, 6, 13, 20, 15, '#d93b45');
+      px(g, 6, 13, 20, 4, '#e8606a');
+      px(g, 14, 13, 4, 15, '#f7c948'); px(g, 6, 17, 20, 3, '#f7c948');
+      px(g, 8, 6, 6, 6, INK); px(g, 9, 7, 4, 4, '#f7c948');
+      px(g, 18, 6, 6, 6, INK); px(g, 19, 7, 4, 4, '#f7c948');
+      px(g, 14, 9, 4, 4, INK); px(g, 15, 10, 2, 3, '#e0a93a');
+      px(g, 8, 20, 2, 6, '#e8606a');
+    } },
+
+    // black coffee for him, matcha for her
+    drinks: { name: 'COFFEE + MATCHA', draw(g) {
+      const cup = (x, top, fill, sleeve) => {
+        px(g, x, 9, 12, 3, INK); px(g, x + 1, 10, 10, 1, '#f4f8ff');       // lid
+        px(g, x + 1, 12, 10, 16, INK); px(g, x + 2, 12, 8, 15, '#ffffff');  // cup
+        px(g, x + 2, 12, 8, 2, fill);                                      // drink peeking out
+        px(g, x + 2, 17, 8, 5, sleeve); px(g, x + 2, 17, 8, 1, 'rgba(0,0,0,0.15)');
+        px(g, x + 3, 13, 1, 12, '#e6ecf6');
+        for (let i = 0; i < 3; i++) px(g, x + 4 + i * 2, top - (i % 2), 1, 3, '#e8eef8');   // steam
+      };
+      cup(3, 4, '#3a2418', '#2b2b2b');     // black coffee
+      cup(17, 4, '#7fbf5a', '#5fa83a');    // matcha
+    } },
+
+    // a bouquet of red roses
+    roses: { name: 'RED ROSES', draw(g) {
+      // paper cone
+      for (let y = 15; y < 31; y++) {
+        const half = Math.max(1, Math.round(11 - (y - 15) * 0.62));
+        px(g, 16 - half - 1, y, half * 2 + 2, 1, INK);
+        px(g, 16 - half, y, half * 2, 1, y % 4 === 0 ? '#c9ad84' : '#e3cfa8');
+      }
+      px(g, 12, 22, 8, 2, '#d93b45');   // ribbon
+      // leaves
+      px(g, 4, 12, 4, 3, '#2f7d52'); px(g, 24, 12, 4, 3, '#2f7d52'); px(g, 6, 16, 3, 2, '#3f9d5d'); px(g, 23, 16, 3, 2, '#3f9d5d');
+      // roses
+      for (const [x, y] of [[10, 10], [16, 7], [22, 10], [13, 14], [19, 14]]) {
+        outlinedDot(g, x, y, 3, '#d93b45');
+        px(g, x - 1, y - 1, 2, 2, '#a8283a'); px(g, x, y, 1, 1, '#7d1c2b'); px(g, x - 2, y - 2, 1, 1, '#ff6b78');
+      }
+    } },
+
+    // a warm loaf of bread
+    bread: { name: 'FRESH BREAD', draw(g) {
+      const oval = (cx, cy, rx, ry, col) => { for (let y = -ry; y <= ry; y++) for (let x = -rx; x <= rx; x++) if ((x * x) / (rx * rx) + (y * y) / (ry * ry) <= 1) px(g, cx + x, cy + y, 1, 1, col); };
+      px(g, 3, 29, 26, 2, 'rgba(0,0,0,0.12)');
+      // dark rye loaf (back left), dusted with flour and scored
+      oval(11, 14, 9, 7, INK); oval(11, 14, 8, 6, '#5a3a22'); oval(10, 12, 6, 3, '#7a5236');
+      for (const [x, y] of [[6, 13], [9, 10], [13, 11], [15, 14], [8, 16], [12, 17]]) px(g, x, y, 1, 1, '#e3d6c0');
+      for (const x of [7, 11, 15]) { px(g, x, 12, 1, 1, '#3e2716'); px(g, x + 1, 13, 1, 1, '#3e2716'); }
+      // Broetchen roll (back right), split down the middle
+      oval(24, 15, 6, 5, INK); oval(24, 15, 5, 4, '#d9a060'); oval(23, 13, 3, 2, '#f3c98d');
+      px(g, 20, 15, 9, 1, '#a8703a'); px(g, 21, 14, 7, 1, '#e8b878');
+      // big soft pretzel in front
+      const P = [
+        '.XXX...XXX.',
+        'X...X.X...X',
+        'X....X....X',
+        'X...X.X...X',
+        '.X.X...X.X.',
+        '..X.....X..',
+        '...XXXXX...',
+      ];
+      // drawn at 2x so the dough strokes are thick and the holes stay open
+      const x0 = 5, y0 = 16;
+      P.forEach((r, j) => [...r].forEach((v, i) => { if (v === 'X') px(g, x0 + i * 2 - 1, y0 + j * 2 - 1, 4, 4, INK); }));
+      P.forEach((r, j) => [...r].forEach((v, i) => { if (v === 'X') px(g, x0 + i * 2, y0 + j * 2, 2, 2, j < 2 ? '#c88a40' : '#b06a26'); }));
+      P.forEach((r, j) => [...r].forEach((v, i) => { if (v === 'X' && (i + j) % 3 === 0) px(g, x0 + i * 2, y0 + j * 2, 1, 1, '#ffffff'); }));
+      // a little warm steam
+      for (const x of [8, 12, 16]) { px(g, x, 3, 1, 2, '#e8eef8'); px(g, x + 1, 1, 1, 2, '#e8eef8'); }
+    } },
+
+    // pizza ingredients: dough, tomato, cheese, basil
+    pizza: { name: 'PIZZA STUFF', draw(g) {
+      // dough ball
+      outlinedDot(g, 10, 21, 7, '#f0dcb4'); px(g, 6, 17, 3, 2, '#fff3d8');
+      // tomato
+      outlinedDot(g, 22, 12, 6, '#e0412f'); px(g, 19, 9, 2, 2, '#ff8a6a');
+      px(g, 21, 5, 3, 2, '#2f7d52'); px(g, 20, 6, 5, 1, '#3f9d5d');
+      // cheese wedge
+      px(g, 17, 20, 13, 9, INK);
+      for (let y = 0; y < 7; y++) px(g, 18 + y, 21 + y, 11 - y, 1, '#f7c948');
+      px(g, 18, 21, 11, 1, '#ffe08a');
+      px(g, 22, 23, 2, 2, '#e0a93a'); px(g, 26, 22, 1, 1, '#e0a93a');
+      // basil
+      px(g, 4, 6, 5, 3, '#2f7d52'); px(g, 5, 5, 3, 1, '#3f9d5d'); px(g, 9, 9, 4, 3, '#3f9d5d');
+    } },
+
+    // the Skullpanda blind box pull: a sleepy little figure curled up in lilac petals
+    skullpanda: { name: 'THE BUDDING FABLE', draw(g) {
+      // opened blind box at the bottom
+      px(g, 5, 22, 22, 9, INK); px(g, 6, 23, 20, 7, '#3a2458'); px(g, 6, 23, 20, 2, '#5a3a90');
+      px(g, 2, 19, 8, 4, INK); px(g, 3, 20, 6, 2, '#5a3a90');      // flaps
+      px(g, 22, 19, 8, 4, INK); px(g, 23, 20, 6, 2, '#5a3a90');
+      px(g, 14, 26, 4, 2, '#c9a24a');
+      // big lilac petals wrapped around
+      const petal = (cx, cy, r, col) => { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y * 1.6 <= r * r) px(g, cx + x, cy + y, 1, 1, col); };
+      petal(9, 17, 6, INK); petal(23, 17, 6, INK);
+      petal(9, 17, 5, '#8a6ac8'); petal(23, 17, 5, '#8a6ac8');
+      px(g, 6, 15, 3, 1, '#b9a3e3'); px(g, 22, 15, 3, 1, '#b9a3e3');
+      // the little sleepy head, resting on its hands
+      petal(16, 14, 7, INK); petal(16, 14, 6, '#f4f0f6');
+      px(g, 11, 13, 10, 7, '#f6e4dc');
+      px(g, 10, 9, 12, 4, '#ece6f2'); px(g, 10, 12, 2, 5, '#ece6f2'); px(g, 20, 12, 2, 5, '#ece6f2');   // pale hair
+      px(g, 12, 15, 3, 1, '#7d50b8'); px(g, 17, 15, 3, 1, '#7d50b8');                                  // closed eyes
+      px(g, 15, 18, 2, 1, '#e07a8a');
+      px(g, 13, 20, 3, 2, '#f6e4dc'); px(g, 17, 20, 3, 2, '#f6e4dc');                                  // hands
+      // flower crown
+      for (const [x, y, col] of [[11, 7, '#e8d6ff'], [15, 6, '#f4ecff'], [19, 7, '#e8d6ff'], [13, 8, '#c9a8f0'], [17, 8, '#c9a8f0']]) {
+        px(g, x - 1, y - 1, 4, 4, INK); px(g, x, y, 2, 2, col);
+      }
+      // sparkles
+      px(g, 27, 5, 1, 3, '#ffffff'); px(g, 26, 6, 3, 1, '#ffffff');
+      px(g, 4, 9, 1, 1, '#e8d6ff'); px(g, 28, 13, 1, 1, '#e8d6ff');
+    } },
+
+    // the Orcust deck, in a purple-and-gold deck box with a few cards fanned out
+    deck: { name: 'ORCUST DECK', draw(g) {
+      // cards fanned out behind the box
+      for (const [x, y, col] of [[3, 6, '#2f5fa8'], [7, 4, '#24305e'], [11, 3, '#2f5fa8']]) {
+        px(g, x, y, 10, 14, INK); px(g, x + 1, y + 1, 8, 12, col); px(g, x + 2, y + 2, 6, 6, '#9b6bd6'); px(g, x + 2, y + 9, 6, 2, '#ece8f6');
+      }
+      // deck box
+      px(g, 11, 9, 18, 21, INK); px(g, 12, 10, 16, 19, '#3a2458');
+      px(g, 12, 10, 16, 4, '#5a3a90'); px(g, 12, 13, 16, 1, '#c9a24a');
+      px(g, 12, 26, 16, 1, '#c9a24a');
+      // a gold gear emblem
+      const cx = 20, cy = 20;
+      for (let a = 0; a < 8; a++) { const t = a / 8 * Math.PI * 2; px(g, cx + Math.round(Math.cos(t) * 5) - 1, cy + Math.round(Math.sin(t) * 5) - 1, 2, 2, '#f7c948'); }
+      for (let y = -3; y <= 3; y++) for (let x = -3; x <= 3; x++) if (x * x + y * y <= 10) px(g, cx + x, cy + y, 1, 1, '#c9a24a');
+      px(g, cx - 1, cy - 1, 2, 2, '#6cc6ff');
+      px(g, 13, 15, 1, 10, '#7d5aa8');
+      px(g, 29, 6, 1, 3, '#ffffff'); px(g, 28, 7, 3, 1, '#ffffff');
+    } },
+
+    // a copy of Petit Planet: a game case with a tiny planet on a starry night
+    game: { name: 'PETIT PLANET', draw(g) {
+      px(g, 6, 2, 21, 28, INK); px(g, 7, 3, 19, 26, '#2b3a8a');
+      px(g, 7, 3, 2, 26, '#d93b45');                       // case spine
+      for (let y = 4; y < 20; y++) px(g, 10, y, 15, 1, y < 10 ? '#3a2f8a' : y < 15 ? '#4a3aa0' : '#5a4ab8');
+      for (const [x, y] of [[12, 6], [21, 5], [23, 11], [14, 12], [18, 8]]) px(g, x, y, 1, 1, '#f7c948');
+      px(g, 22, 7, 1, 3, '#fff3b0'); px(g, 21, 8, 3, 1, '#fff3b0');
+      // the tiny planet with a tree on it
+      for (let y = -5; y <= 5; y++) for (let x = -5; x <= 5; x++) {
+        const d = x * x + y * y;
+        if (d <= 30) px(g, 17 + x, 20 + y, 1, 1, d > 20 ? '#2f7d52' : y < 0 ? '#6fe08a' : '#3f9d5d');
+      }
+      px(g, 15, 18, 2, 2, '#6cc6ff');
+      px(g, 18, 11, 1, 4, '#8a5a2b'); px(g, 16, 10, 5, 2, '#3f9d5d'); px(g, 17, 9, 3, 1, '#6fe08a');
+      // title strip
+      px(g, 10, 24, 15, 4, '#ffffff'); px(g, 11, 25, 6, 2, '#2b3a8a'); px(g, 18, 25, 6, 2, '#2b3a8a');
+    } },
+
+    // a big bag of dog food for Lenny (and a free candy cane chew)
+    dogfood: { name: 'DOG FOOD', draw(g) {
+      // the bag
+      px(g, 5, 4, 20, 26, INK); px(g, 6, 5, 18, 24, '#d93b45');
+      px(g, 6, 5, 18, 4, '#f4f0e6'); for (let x = 7; x < 24; x += 3) px(g, x, 5, 1, 4, '#d0c8b8');
+      px(g, 6, 25, 18, 4, '#a8283a');
+      // label with a paw print
+      px(g, 9, 12, 12, 11, '#fffbe8');
+      px(g, 13, 17, 5, 4, '#5a3220'); px(g, 12, 14, 2, 2, '#5a3220'); px(g, 15, 13, 2, 2, '#5a3220'); px(g, 18, 14, 2, 2, '#5a3220');
+      px(g, 7, 10, 1, 14, '#ff6b78');
+      // kibble spilling out
+      for (const [x, y] of [[22, 28], [25, 29], [27, 27], [24, 26]]) { px(g, x, y, 3, 2, INK); px(g, x, y, 2, 1, '#8a5a2b'); }
+      // candy cane chew
+      for (let i = 0; i < 9; i++) px(g, 26, 14 + i, 2, 1, i % 3 ? '#ffffff' : '#d93b45');
+      px(g, 27, 12, 2, 2, '#d93b45'); px(g, 29, 13, 1, 2, '#ffffff');
+    } },
+
+    // a DVD of The Nightmare Before Christmas (my own little cover: moon, hill, pumpkins in Santa hats)
+    movie: { name: 'MOVIE NIGHT DVD', draw(g) {
+      px(g, 5, 1, 22, 30, INK); px(g, 6, 2, 20, 28, '#141a3a');
+      px(g, 6, 2, 2, 28, '#2b2b2b');                                   // spine
+      // night sky + moon
+      for (let y = 3; y < 20; y++) px(g, 8, y, 18, 1, y < 9 ? '#1a2048' : '#232a5a');
+      for (let y = -5; y <= 5; y++) for (let x = -5; x <= 5; x++) if (x * x + y * y <= 26) px(g, 17 + x, 10 + y, 1, 1, '#f7c948');
+      px(g, 14, 8, 2, 2, '#ffe08a'); px(g, 19, 12, 1, 1, '#e0a93a');
+      // a dark rolling hill
+      for (let x = 8; x < 26; x++) { const h = Math.round(4 + Math.sin((x - 8) / 3) * 2); px(g, x, 21 - h, 1, h + 4, '#2a2a3e'); }
+      // pumpkins wearing little Santa hats
+      for (const [x, y] of [[10, 21], [19, 22]]) {
+        px(g, x - 1, y, 6, 4, INK); px(g, x, y + 1, 4, 3, '#f08a24'); px(g, x + 1, y + 2, 1, 1, '#ffe08a'); px(g, x + 3, y + 2, 1, 1, '#ffe08a');
+        px(g, x, y - 2, 4, 2, '#d93b45'); px(g, x + 3, y - 3, 1, 1, '#d93b45'); px(g, x + 4, y - 3, 1, 1, '#ffffff'); px(g, x, y - 1, 4, 1, '#ffffff');
+      }
+      // snow
+      for (const [x, y] of [[9, 5], [24, 4], [11, 14], [23, 16], [25, 9]]) px(g, x, y, 1, 1, '#ffffff');
+      // title strip
+      px(g, 8, 26, 18, 3, '#f7c948'); px(g, 10, 27, 14, 1, '#141a3a');
+    } },
+
+    // the gacha capsule (closed, then popped open)
+    capsule: { name: 'CAPSULE', draw(g) {
+      // clear top half (you can see the gold inside), pastel yellow bottom half
+      for (let y = -11; y <= 11; y++) for (let x = -11; x <= 11; x++) {
+        const d = x * x + y * y;
+        if (d > 132) continue;
+        let col = d > 110 ? INK : y < 0 ? '#dff3ff' : '#ffe08a';
+        if (d <= 110 && y >= 0 && y < 2) col = '#f3c74f';           // soft seam, no dark band
+        if (d <= 110 && y < 0 && (x - 1) * (x - 1) + (y + 3) * (y + 3) <= 14) col = '#f7c948';   // gold peeking through
+        px(g, 16 + x, 16 + y, 1, 1, col);
+      }
+      px(g, 9, 9, 3, 2, '#ffffff'); px(g, 9, 11, 2, 1, '#ffffff');
+      px(g, 22, 21, 3, 2, '#fff3c0');
+      px(g, 25, 6, 1, 3, '#ffffff'); px(g, 24, 7, 3, 1, '#ffffff');
+    } },
+    capsuleOpen: { name: 'CAPSULE', draw(g) {
+      for (let y = -9; y <= 0; y++) for (let x = -9; x <= 9; x++) if (x * x + y * y <= 81) px(g, 10 + x + Math.round(y * 0.3), 10 + y, 1, 1, x * x + y * y > 64 ? INK : '#dff3ff');
+      for (let y = 0; y <= 9; y++) for (let x = -9; x <= 9; x++) if (x * x + y * y <= 81) px(g, 18 + x, 21 + y, 1, 1, x * x + y * y > 64 ? INK : '#ffe08a');
+      for (const [x, y] of [[16, 14], [24, 10], [27, 16], [14, 18]]) { px(g, x, y - 1, 1, 3, '#f7c948'); px(g, x - 1, y, 3, 1, '#f7c948'); }
+    } },
+
+    // the gacha prize: a tiny golden "Lucky Bun" seen from behind (look at that little butt)
+    luckybun: { name: 'GOLDEN LUCKY BUN', draw(g) {
+      const GOLD = '#e0a93a', LIGHT = '#f7d36b', SHINE = '#fff3b0', DARK = '#a8741a';
+      const blob = (cx, cy, rx, ry, col) => { for (let y = -ry; y <= ry; y++) for (let x = -rx; x <= rx; x++) if ((x * x) / (rx * rx) + (y * y) / (ry * ry) <= 1) px(g, cx + x, cy + y, 1, 1, col); };
+      // round ears
+      blob(11, 6, 3, 3, INK); blob(21, 6, 3, 3, INK); blob(11, 6, 2, 2, GOLD); blob(21, 6, 2, 2, GOLD);
+      // chubby body
+      blob(16, 16, 10, 10, INK); blob(16, 16, 9, 9, GOLD);
+      blob(13, 11, 4, 3, LIGHT); px(g, 11, 9, 2, 2, SHINE);
+      // stubby little arms hanging at the sides
+      blob(7, 19, 2, 3, INK); blob(25, 19, 2, 3, INK); blob(7, 19, 1, 2, GOLD); blob(25, 19, 1, 2, GOLD);
+      // the heart-shaped butt + a tiny tail
+      blob(13, 22, 4, 4, INK); blob(19, 22, 4, 4, INK);
+      blob(13, 22, 3, 3, GOLD); blob(19, 22, 3, 3, GOLD);
+      px(g, 16, 19, 1, 6, DARK);
+      px(g, 12, 20, 2, 1, LIGHT); px(g, 18, 20, 2, 1, LIGHT);
+      blob(16, 18, 2, 2, INK); blob(16, 18, 1, 1, SHINE);
+      // stubby little legs
+      blob(12, 28, 3, 2, INK); blob(20, 28, 3, 2, INK); blob(12, 28, 2, 1, GOLD); blob(20, 28, 2, 1, GOLD);
+      px(g, 11, 29, 3, 1, DARK); px(g, 19, 29, 3, 1, DARK);
+      // sparkles
+      px(g, 4, 5, 1, 3, '#ffffff'); px(g, 3, 6, 3, 1, '#ffffff');
+      px(g, 28, 9, 1, 3, SHINE); px(g, 27, 10, 3, 1, SHINE);
+    } },
+
+    // voucher icons
+    food: { name: 'FOOD', draw(g) {
+      // a takeout bag with a fork and spoon
+      px(g, 7, 10, 18, 19, INK); px(g, 8, 11, 16, 17, '#9b6bd6'); px(g, 8, 11, 16, 3, '#b994e8');
+      px(g, 11, 6, 2, 6, INK); px(g, 19, 6, 2, 6, INK); px(g, 11, 5, 10, 2, INK);       // handle
+      px(g, 12, 17, 8, 7, '#f6efff');
+      px(g, 13, 18, 1, 5, '#6b6b7a'); px(g, 12, 18, 1, 2, '#6b6b7a'); px(g, 14, 18, 1, 2, '#6b6b7a');   // fork
+      px(g, 17, 18, 2, 2, '#6b6b7a'); px(g, 17, 20, 1, 3, '#6b6b7a');                                    // spoon
+      px(g, 22, 4, 1, 3, '#e8eef8'); px(g, 25, 3, 1, 3, '#e8eef8');                                     // steam
+    } },
+    gamepad: { name: 'GAMES', draw(g) {
+      px(g, 4, 11, 24, 13, INK); px(g, 2, 14, 4, 11, INK); px(g, 26, 14, 4, 11, INK);
+      px(g, 5, 12, 22, 11, '#5a3a90'); px(g, 3, 15, 3, 9, '#5a3a90'); px(g, 26, 15, 3, 9, '#5a3a90');
+      px(g, 5, 12, 22, 2, '#7d5ab0');
+      px(g, 8, 16, 6, 2, '#ffffff'); px(g, 10, 14, 2, 6, '#ffffff');                     // d-pad
+      px(g, 21, 15, 2, 2, '#e8d6ff'); px(g, 24, 17, 2, 2, '#c9a8f0'); px(g, 18, 17, 2, 2, '#c9a8f0'); px(g, 21, 19, 2, 2, '#e8d6ff');
+      px(g, 14, 19, 2, 1, '#9a9ab0'); px(g, 17, 19, 2, 1, '#9a9ab0');
+    } },
+    kiss: { name: 'SMOOCHES', draw(g) {
+      // big lips
+      const L = [
+        '...XXX....XXX...',
+        '..XRRRX..XRRRX..',
+        '.XRRRRRXXRRRRRX.',
+        'XRRRRRRRRRRRRRRX',
+        'XDDDDDDDDDDDDDDX',
+        '.XRRRRRRRRRRRRX.',
+        '..XRRRRRRRRRRX..',
+        '...XXRRRRRRXX...',
+        '.....XXXXXX.....',
+      ];
+      const C = { X: INK, R: '#9b6bd6', D: '#5a2a80' };
+      L.forEach((r, j) => [...r].forEach((v, i) => { if (C[v]) px(g, 8 + i, 13 + j, 1, 1, C[v]); }));
+      px(g, 11, 15, 2, 1, '#d6bff5'); px(g, 18, 19, 3, 1, '#d6bff5');
+      // little hearts floating up
+      const heart = (x, y, col) => { px(g, x, y, 2, 2, col); px(g, x + 3, y, 2, 2, col); px(g, x, y + 1, 5, 2, col); px(g, x + 1, y + 3, 3, 1, col); px(g, x + 2, y + 4, 1, 1, col); };
+      heart(5, 4, '#b994e8'); heart(23, 2, '#d6bff5'); heart(15, 5, '#9b6bd6');
+    } },
+
+    // Lenny's secret stash: a HUGE pile of dog treats
+    treats: { name: 'SECRET TREAT STASH', draw(g) {
+      // bone-shaped biscuit at (x, y), horizontal or tilted
+      const bone = (x, y, col, tilt) => {
+        const o = tilt ? 1 : 0;
+        px(g, x - 1, y - 1, 10, 5, INK);
+        px(g, x - 2, y - 2 + o, 4, 4, INK); px(g, x - 2, y + 1 - o, 4, 4, INK);
+        px(g, x + 6, y - 2 - o, 4, 4, INK); px(g, x + 6, y + 1 + o, 4, 4, INK);
+        px(g, x, y, 8, 3, col);
+        px(g, x - 1, y - 1 + o, 2, 2, col); px(g, x - 1, y + 2 - o, 2, 2, col);
+        px(g, x + 7, y - 1 - o, 2, 2, col); px(g, x + 7, y + 2 + o, 2, 2, col);
+        px(g, x + 1, y, 5, 1, 'rgba(255,255,255,0.35)');
+      };
+      // snow dug out around it
+      px(g, 1, 27, 30, 4, '#cfdaf0'); px(g, 3, 26, 26, 2, '#e8eef8');
+      // a mountain of treats, back to front
+      const T1 = '#e8b878', T2 = '#f5d29a', T3 = '#c98a4a', PINK = '#f2a7b3';
+      [[3, 23, T1, 0], [12, 24, T3, 1], [21, 23, T2, 0],
+       [6, 19, T2, 1], [15, 19, PINK, 0], [22, 18, T1, 1],
+       [9, 14, T3, 0], [17, 13, T2, 1],
+       [12, 8, T1, 0]].forEach(([x, y, c, t]) => bone(x, y, c, t));
+      // little round kibble bits
+      for (const [x, y] of [[2, 20], [28, 21], [5, 15], [26, 14], [10, 26], [24, 27], [20, 8]]) {
+        px(g, x, y, 3, 3, INK); px(g, x, y, 2, 2, '#8a5a2b');
+      }
+      // sparkles
+      px(g, 4, 6, 1, 3, '#ffffff'); px(g, 3, 7, 3, 1, '#ffffff');
+      px(g, 27, 4, 1, 3, '#f7c948'); px(g, 26, 5, 3, 1, '#f7c948');
+    } },
+  };
+
+  const cache = {};
+  function canvas(key) {
+    if (!cache[key]) {
+      const a = ART[key] || ART.present, c = mk(32, 32);
+      a.draw(c.getContext('2d'));
+      cache[key] = c;
+    }
+    return cache[key];
+  }
+  const nameOf = key => (ART[key] || ART.present).name;
+  return { canvas, nameOf, keys: Object.keys(ART) };
+})();

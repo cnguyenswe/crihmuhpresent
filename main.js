@@ -1,0 +1,529 @@
+// Screens, controls, dialog boxes and the main loop.
+(() => {
+  'use strict';
+  const { CFG, sfx, snow, px, mk } = XM;
+  const ch = CFG.characters, story = CFG.story;
+  const $ = id => document.getElementById(id);
+
+  const cv = $('scene'), ctx = cv.getContext('2d');
+  let P = 4, W = 0, H = 0;
+  const state = { screen: 'title', busy: false };
+  const world = XM.world;
+
+  // ============ sizing ============
+  let endBand = 60;
+  function resize() {
+    P = Math.max(2, Math.floor(Math.min(innerWidth / 115, innerHeight / 125)));
+    W = Math.ceil(innerWidth / P);
+    H = Math.ceil(innerHeight / P);
+    cv.width = W; cv.height = H;
+    cv.style.width = W * P + 'px';
+    cv.style.height = H * P + 'px';
+    ctx.imageSmoothingEnabled = false;
+    XM.scene.resize(W, H);
+    world.resize(W, H);
+    snow.reset(W, H);
+    // the title text lives only in the space above the characters' heads
+    document.documentElement.style.setProperty('--top-h', Math.max(80, (XM.scene.charTop() - 4) * P) + 'px');
+    // the ending: text in the dark band on top, the cozy room below it
+    endBand = Math.max(40, Math.min(H - 86, 100));
+    document.documentElement.style.setProperty('--end-h', endBand * P + 'px');
+  }
+
+  // ============ titles with waving candy-cane letters ============
+  function wavy(el, text) {
+    el.textContent = '';
+    let n = 0;
+    text.split(' ').forEach((word, wi) => {
+      if (wi) el.appendChild(document.createTextNode(' '));
+      const w = document.createElement('span');
+      w.className = 'word';
+      for (const letter of word) {
+        const s = document.createElement('span');
+        s.className = `ch outlined c${n % 3}`;
+        s.style.animationDelay = `${(n * 0.09).toFixed(2)}s`;
+        s.textContent = letter;
+        w.appendChild(s);
+        n++;
+      }
+      el.appendChild(w);
+    });
+  }
+  document.title = CFG.title;
+  wavy($('game-title'), CFG.title);
+  wavy($('end-title'), CFG.endTitle);
+  $('end-text').textContent = CFG.endText;
+
+  // ============ screens ============
+  function show(screen, after, mid) {
+    if (screen === 'title') { XM.music.play('silent'); playTitleSong(); }
+    if (state.busy) return;
+    state.busy = true;
+    $('wipe').classList.add('on');
+    setTimeout(() => {
+      if (mid) mid();
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      $(`${screen}-screen`).classList.add('active');
+      state.screen = screen;
+      $('wipe').classList.remove('on');
+      setTimeout(() => { state.busy = false; if (after) after(); }, 240);
+    }, 240);
+  }
+
+  // ============ dialog ============
+  const dlg = { open: false, queue: [], done: null, full: '', shown: 0, lastBlip: 0 };
+  const fill = s => s.replace(/\{(\w+)\}/g, (m, k) => {
+    const v = { boy: ch.boy.name, girl: ch.girl.name, dog: ch.dog.name, total: world.total, found: world.found, left: world.total - world.found }[k];
+    return v === undefined ? m : v;
+  });
+  function say(lines, done) {
+    dlg.queue = lines.slice();
+    dlg.done = done || null;
+    dlg.open = true;
+    $('dialog').classList.remove('hidden');
+    $('game-screen').classList.add('talking');
+    nextLine();
+  }
+  // the pixel picture that pops up when he gets something
+  const itemCtx = $('item-canvas').getContext('2d');
+  function showItem(key) {
+    const pop = $('item-pop');
+    if (!key) { pop.classList.add('hidden'); return; }
+    itemCtx.clearRect(0, 0, 32, 32);
+    itemCtx.drawImage(XM.ITEMS.canvas(key), 0, 0);
+    $('item-name').textContent = XM.ITEMS.nameOf(key);
+    pop.classList.add('hidden');
+    void pop.offsetWidth;               // restart the pop animation
+    pop.classList.remove('hidden');
+  }
+  function nextLine() {
+    if (!dlg.queue.length) {
+      dlg.open = false;
+      showItem(null);
+      $('dialog').classList.add('hidden');
+      $('game-screen').classList.remove('talking');
+      const d = dlg.done; dlg.done = null;
+      if (d) d();
+      return;
+    }
+    const line = dlg.queue.shift();
+    const who = $('dlg-who');
+    const label = line.label || (line.who ? ch[line.who].name : '');
+    who.textContent = fill(label);
+    who.className = 'who ' + (line.who || 'gift');
+    who.style.display = label ? '' : 'none';
+    showItem(line.item);
+    dlg.full = fill(line.text);
+    dlg.shown = 0;
+    $('dlg-text').textContent = '';
+    $('dialog').classList.remove('done');
+  }
+  function advance() {
+    if (dlg.shown < dlg.full.length) {
+      // first press: show the whole line right away (don't leave it half typed)
+      dlg.shown = dlg.full.length;
+      $('dlg-text').textContent = dlg.full;
+      $('dialog').classList.add('done');
+      return;
+    }
+    sfx.next();
+    nextLine();
+  }
+  function tickDialog(dt) {
+    if (!dlg.open || dlg.shown >= dlg.full.length) return;
+    dlg.shown = Math.min(dlg.full.length, dlg.shown + dt * 48);
+    $('dlg-text').textContent = dlg.full.slice(0, Math.floor(dlg.shown));
+    if (dlg.shown - dlg.lastBlip > 3 || dlg.shown < dlg.lastBlip) { dlg.lastBlip = dlg.shown; sfx.blip(); }
+    if (dlg.shown >= dlg.full.length) $('dialog').classList.add('done');
+  }
+
+  // ============ game flow ============
+  function updateHud() { $('count').textContent = `${world.found}/${world.total}`; }
+
+  // shops: the H buildings are 'shop0', 'shop1', ... in map order
+  const placeOf = key => (key && key.startsWith('shop') ? story.shops[+key.slice(4)] : null);
+  const keeperLines = (lines, place) => (lines || []).map(l => (l.who === 'keeper' ? { ...l, label: place.keeper } : l));
+  world.on.secretFound = () => say(story.secretFound, () => world.endSecret());
+  world.on.leave = () => { sfx.open(); show('game', null, () => world.leave()); };
+
+  // Lenny runs out to meet him after 3 presents
+  world.on.dogRun = () => say(story.dogRun);
+  world.on.dogMeet = () => say(story.dogMeet);
+
+  // the Spotify song on the title screen: loaded on the title, unloaded (which stops it) on START
+  // ============ the title song (YouTube) ============
+  const song = { player: null, ready: false, want: false };
+  // backup: Spotify's own player, for when YouTube won't play the video here
+  function useSpotify() {
+    song.ready = false;
+    if (!CFG.titleSongSpotify) { $('title-song').classList.add('hidden'); return; }
+    $('title-song').classList.add('spotify');
+    $('title-song').querySelector('.title-song-label').innerHTML = '&#9834; press play!';
+    $('title-song').querySelector('.title-song-screen').innerHTML =
+      `<iframe src="${CFG.titleSongSpotify}" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Song on Spotify"></iframe>`;
+  }
+  // YouTube won't play in a page opened straight from a file, so skip it there
+  if (!location.protocol.startsWith('http')) useSpotify();
+  else if (CFG.titleSongYouTube) {
+    window.onYouTubeIframeAPIReady = () => {
+      song.player = new YT.Player('title-song-player', {
+        videoId: CFG.titleSongYouTube,
+        width: '100%', height: '100%',
+        playerVars: { playsinline: 1, rel: 0, loop: 1, playlist: CFG.titleSongYouTube, origin: location.origin },
+        events: {
+          onReady: () => { song.ready = true; if (song.want) song.player.playVideo(); },
+          // the video refused to play here: hide the TV instead of showing a broken box
+          onError: useSpotify,
+        },
+      });
+    };
+    const api = document.createElement('script');
+    api.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(api);
+  } else useSpotify();
+  $('title-song').addEventListener('click', e => e.stopPropagation());   // clicking the player shouldn't start the game
+  function playTitleSong() {
+    song.want = true;
+    if (song.ready) { song.player.seekTo(0, true); song.player.playVideo(); }
+  }
+  function stopTitleSong() {
+    song.want = false;
+    if (song.ready) song.player.pauseVideo();
+  }
+
+  // the first "tap to open" screen: that tap is what lets the song play
+  let splashOn = true;
+  {
+    const g = $('splash-gift').getContext('2d');
+    g.drawImage(XM.ITEMS.canvas('present'), 0, 0);
+  }
+  function openSplash() {
+    if (!splashOn) return;
+    splashOn = false;
+    $('splash').classList.add('gone');
+    sfx.open();
+    playTitleSong();
+  }
+  $('splash').addEventListener('click', e => { e.stopPropagation(); openSplash(); });
+
+  function startGame() {
+    sfx.start();
+    stopTitleSong();
+    XM.music.play('jingle');
+    world.reset();
+    updateHud();
+    show('game', () => say(story.intro));
+  }
+
+  function interact() {
+    const r = world.interact();
+    if (!r) return;
+    if (r.type === 'present') {
+      updateHud();
+      const msg = story.smallPresents[r.k - 1] || 'A little present!';
+      const lines = [{ label: `PRESENT ${r.n}/${world.total}`, text: msg, item: 'present' }];
+      if (world.found >= world.total) lines.push(...story.allFound);
+      say(lines);
+    } else if (r.type === 'enter') {
+      sfx.open();
+      const place = placeOf(r.to);
+      const lines = r.to === 'home' ? story.enterHome : place && place.enter;
+      show('game', () => { if (lines) say(keeperLines(lines, place)); }, () => world.enter(r.to));
+    } else if (r.type === 'shop') {
+      const place = placeOf(r.place);
+      if (r.first) {
+        updateHud();
+        const lines = [
+          ...keeperLines(place.lines, place),
+          { label: `PRESENT ${r.n}/${world.total}`, text: place.gift, item: place.item || 'present' },
+          ...keeperLines(place.got || [], place),
+        ];
+        if (world.found >= world.total) lines.push(...story.allFound);
+        say(lines);
+      } else {
+        say(keeperLines(place.after || [], place));
+      }
+    } else if (r.type === 'home') {
+      say(story.home, () => { sfx.win(); openGifts(); });
+    } else if (r.type === 'snowman') {
+      const lines = story.snowman;
+      say([lines[r.i % lines.length]]);
+    } else if (r.type === 'gacha') {
+      updateHud();
+      sfx.blip();
+      say(story.gachaStart, () => dropCapsule(r.n));
+    } else if (r.type === 'dogSecret') {
+      say(story.secretStart, () => world.startSecret());
+    } else if (story[r.type]) {
+      say(story[r.type]);
+    }
+  }
+
+  // ============ the gacha capsule ============
+  const capsule = { open: false, n: 0 };
+  const capCtx = $('capsule-canvas').getContext('2d');
+  function drawCapsule(key) { capCtx.clearRect(0, 0, 32, 32); capCtx.drawImage(XM.ITEMS.canvas(key), 0, 0); }
+  function dropCapsule(n) {
+    Object.assign(capsule, { open: true, n });
+    drawCapsule('capsule');
+    $('capsule').classList.remove('opened', 'hidden');
+    sfx.bump();
+  }
+  function crackCapsule() {
+    if (!capsule.open) return;
+    capsule.open = false;
+    sfx.open();
+    drawCapsule('capsuleOpen');
+    $('capsule').classList.add('opened');
+    setTimeout(() => {
+      $('capsule').classList.add('hidden');
+      const lines = [
+        { label: `PRESENT ${capsule.n}/${world.total}`, text: story.gachaPrize, item: 'luckybun' },
+        ...story.gachaGot,
+      ];
+      if (world.found >= world.total) lines.push(...story.allFound);
+      say(lines);
+    }, 550);
+  }
+  $('capsule').addEventListener('click', e => { e.stopPropagation(); crackCapsule(); });
+
+  // ============ opening the real presents (by the fire, in any order) ============
+  const gifts = { sel: 0, opened: [], card: false, last: -1, t: 0, age: 0, landed: 0 };
+  const giftCanvas = $('gift-canvas'), gctx = giftCanvas.getContext('2d');
+  const GW = 96, GH = 44, FLOOR = 40;
+  const BOX_COLORS = [['#d93b45', '#f7c948'], ['#9b6bd6', '#f7c948'], ['#3f9d5d', '#ffffff']];
+  const BOX_SIZE = { small: [14, 10], medium: [20, 14], big: [26, 19] };
+  const boxX = i => Math.round(GW * (i + 0.5) / CFG.realPresents.length);   // center of each box
+
+  function openGifts() {
+    Object.assign(gifts, { sel: 0, opened: CFG.realPresents.map(() => false), card: false, last: -1, t: 0, age: 0, landed: 0, readyAt: performance.now() + 1900 });
+    show('gifts', updateGiftText);
+  }
+  function updateGiftText() {
+    const n = gifts.opened.filter(Boolean).length, total = gifts.opened.length;
+    $('gift-count').textContent = `${n} / ${total} opened`;
+    if (!gifts.card) $('gift-card').classList.add('hidden');
+    $('gift-hint').textContent = gifts.card
+      ? (n === total ? 'SPACE to finish' : 'SPACE to pick the next one')
+      : (n === 0 ? 'pick a present! (click it, or A/D + SPACE)' : 'pick another one!');
+  }
+  function openBox(i) {
+    const list = CFG.realPresents;
+    if (gifts.opened[i]) { sfx.bump(); return; }
+    gifts.sel = i;
+    gifts.opened[i] = true;
+    gifts.last = i;
+    gifts.t = 0;
+    gifts.card = true;
+    sfx.open();
+    const g = list[i];
+    $('gift-name').textContent = fill(g.name);
+    $('gift-note').textContent = fill(g.note);
+    $('gift-value').textContent = g.value || '';
+    $('gift-fine').textContent = fill(g.fine || '');
+    const icon = $('voucher-icon').getContext('2d');
+    icon.clearRect(0, 0, 32, 32);
+    icon.drawImage(XM.ITEMS.canvas(g.icon || 'present'), 0, 0);
+    $('gift-card').classList.remove('hidden');
+    for (let k = 0; k < 40; k++) confetti.push({ x: boxX(i), y: FLOOR - 12, vx: (Math.random() - 0.5) * 50, vy: -20 - Math.random() * 40, c: XM.LIGHT_COLORS[k % 5], life: 1.6 });
+    updateGiftText();
+  }
+  // SPACE / click: put the voucher away, or open the selected present
+  function giftAction(i) {
+    if (performance.now() < gifts.readyAt) return;   // wait until all three have popped in
+    if (gifts.card) {
+      gifts.card = false;
+      if (gifts.opened.every(Boolean)) { sfx.win(); show('end', null, startEnding); return; }
+      sfx.next();
+      gifts.sel = gifts.opened.findIndex(o => !o);
+      updateGiftText();
+      return;
+    }
+    openBox(i === undefined ? gifts.sel : i);
+  }
+  function moveGiftSel(d) {
+    if (gifts.card) return;
+    const n = gifts.opened.length;
+    gifts.sel = (gifts.sel + d + n) % n;
+    sfx.blip();
+  }
+  // clicking a box opens that one
+  giftCanvas.addEventListener('click', e => {
+    e.stopPropagation();
+    if (state.busy) return;
+    if (gifts.card) { giftAction(); return; }
+    const r = giftCanvas.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width * GW;
+    let best = 0;
+    CFG.realPresents.forEach((_, i) => { if (Math.abs(boxX(i) - x) < Math.abs(boxX(best) - x)) best = i; });
+    giftAction(best);
+  });
+
+  // three presents of different sizes; the selected one bobs, opened ones sit open with a glow
+  const confetti = [];
+  function drawGift(dt) {
+    const c = gctx;
+    gifts.t += dt;
+    gifts.age += dt;
+    c.clearRect(0, 0, GW, GH);
+    CFG.realPresents.forEach((g, i) => {
+      // the boxes pop in one at a time, dropping in with a little bounce
+      const start = 0.3 + i * 0.45, k = (gifts.age - start) / 0.35;
+      if (k < 0) return;
+      if (k >= 1 && gifts.landed <= i) { gifts.landed = i + 1; sfx.blip(); }
+      const drop = k < 1 ? -Math.round((1 - k) * (1 - k) * 34) : (k < 1.5 ? -Math.round(Math.sin((k - 1) * 2 * Math.PI) * 2) : 0);
+      const [w, h] = BOX_SIZE[g.size] || BOX_SIZE.medium;
+      const [col, rib] = BOX_COLORS[i % BOX_COLORS.length];
+      const sel = i === gifts.sel && !gifts.card && gifts.landed >= CFG.realPresents.length;
+      const open = gifts.opened[i];
+      const hop = sel && !open ? Math.round(Math.abs(Math.sin(gifts.t * 5)) * -2) : 0;
+      const x = boxX(i) - Math.floor(w / 2), y = FLOOR - h + hop + drop;
+      px(c, x - 1, FLOOR + 1, w + 2, 2, 'rgba(0,0,0,0.25)');
+      // box
+      px(c, x, y, w, h, '#2b1d2a');
+      px(c, x + 1, y + 1, w - 2, h - 2, col);
+      px(c, x + 1, y + h - 4, w - 2, 3, 'rgba(0,0,0,0.15)');
+      px(c, x + Math.floor(w / 2) - 1, y + 1, 2, h - 2, rib);
+      if (!open) {
+        // lid + bow
+        const ly = y - 4;
+        px(c, x - 1, ly, w + 2, 5, '#2b1d2a');
+        px(c, x, ly + 1, w, 3, col);
+        px(c, x + Math.floor(w / 2) - 1, ly + 1, 2, 3, rib);
+        const bx = x + Math.floor(w / 2);
+        px(c, bx - 5, ly - 3, 4, 3, rib); px(c, bx + 1, ly - 3, 4, 3, rib);
+        px(c, bx - 4, ly - 2, 2, 1, '#2b1d2a'); px(c, bx + 2, ly - 2, 2, 1, '#2b1d2a');
+      } else {
+        // lid tipped over beside the box, and a little glow
+        const lx = x + w - 2, ly = FLOOR - 4;
+        px(c, lx, ly, 8, 4, '#2b1d2a'); px(c, lx + 1, ly + 1, 6, 2, col);
+        px(c, x + 1, y + 1, w - 2, 2, '#3a2a30');
+        for (let k = 0; k < 3; k++) px(c, x + 2 + k * Math.floor((w - 4) / 2), y - 2 - ((Math.floor(gifts.t * 6) + k) % 3), 1, 1, '#fff3b0');
+      }
+      // gold arrow over the one he's choosing
+      if (sel && !open) {
+        const ax = boxX(i), ay = y - 12 + Math.round(Math.sin(gifts.t * 6));
+        px(c, ax - 4, ay - 1, 9, 2, '#2b1d2a'); px(c, ax - 3, ay + 1, 7, 1, '#2b1d2a'); px(c, ax - 2, ay + 2, 5, 1, '#2b1d2a'); px(c, ax - 1, ay + 3, 3, 1, '#2b1d2a'); px(c, ax, ay + 4, 1, 1, '#2b1d2a');
+        px(c, ax - 3, ay, 7, 1, '#f7c948'); px(c, ax - 2, ay + 1, 5, 1, '#f7c948'); px(c, ax - 1, ay + 2, 3, 1, '#f7c948'); px(c, ax, ay + 3, 1, 1, '#f7c948');
+      }
+    });
+    for (let i = confetti.length - 1; i >= 0; i--) {
+      const p = confetti[i];
+      p.vy += 60 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+      if (p.life <= 0) { confetti.splice(i, 1); continue; }
+      px(c, Math.round(p.x), Math.round(p.y), 1, 1, p.c);
+    }
+  }
+
+  // ============ input ============
+  const input = { up: false, down: false, left: false, right: false };
+  const KEYS = { w: 'up', a: 'left', s: 'down', d: 'right', arrowup: 'up', arrowleft: 'left', arrowdown: 'down', arrowright: 'right' };
+
+  addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    if (splashOn) { if (!e.repeat) { e.preventDefault(); openSplash(); } return; }
+    if (k === 'm' && !e.repeat) toggleMusic();
+    if (KEYS[k]) { input[KEYS[k]] = true; if (k.startsWith('arrow')) e.preventDefault(); }
+    if (state.busy || e.repeat) return;
+    if (state.screen === 'title' && (k === 'enter' || k === ' ' || k === 'f')) { e.preventDefault(); startGame(); }
+    else if (state.screen === 'game') {
+      if (capsule.open && (k === ' ' || k === 'f' || k === 'enter')) { e.preventDefault(); crackCapsule(); }
+      else if (k === ' ') { e.preventDefault(); if (dlg.open) advance(); }
+      else if (k === 'f' && !dlg.open) interact();
+    } else if (state.screen === 'gifts') {
+      if (k === ' ' || k === 'enter' || k === 'f') { e.preventDefault(); giftAction(); }
+      else if (k === 'a' || k === 'arrowleft') moveGiftSel(-1);
+      else if (k === 'd' || k === 'arrowright') moveGiftSel(1);
+    }
+    else if (state.screen === 'end' && !ending.midnight) { /* wait for midnight */ }
+    else if (state.screen === 'end' && (k === 'enter' || k === ' ')) { e.preventDefault(); show('title'); }
+  });
+  addEventListener('keyup', e => { const k = e.key.toLowerCase(); if (KEYS[k]) input[KEYS[k]] = false; });
+  addEventListener('blur', () => Object.keys(input).forEach(k => (input[k] = false)));
+
+  // touch / mouse buttons
+  document.querySelectorAll('#dpad [data-dir]').forEach(b => {
+    const dir = b.dataset.dir;
+    const on = e => { e.preventDefault(); input[dir] = true; b.classList.add('down'); };
+    const off = () => { input[dir] = false; b.classList.remove('down'); };
+    b.addEventListener('pointerdown', on);
+    b.addEventListener('pointerup', off);
+    b.addEventListener('pointerleave', off);
+    b.addEventListener('pointercancel', off);
+  });
+  $('f-btn').addEventListener('pointerdown', e => { e.preventDefault(); if (!dlg.open && !state.busy) interact(); });
+  $('dialog').addEventListener('pointerdown', e => { e.preventDefault(); if (dlg.open) advance(); });
+  addEventListener('touchstart', () => document.body.classList.add('touch'), { once: true, passive: true });
+
+  $('start-btn').addEventListener('click', e => { e.stopPropagation(); if (!state.busy) startGame(); });
+  $('title-screen').addEventListener('click', () => { if (!state.busy) startGame(); });
+  $('gifts-screen').addEventListener('click', () => { if (!state.busy) giftAction(); });   // anywhere else: open the selected one / continue
+  $('again-btn').addEventListener('click', () => show('title'));
+
+  // ============ music ============
+  function updateMusicBtn() {
+    $('music-btn').classList.toggle('off', XM.music.muted);
+    $('music-label').textContent = XM.music.muted ? 'OFF' : 'ON';
+  }
+  function toggleMusic() {
+    XM.music.toggle();
+    if (!XM.music.muted) XM.music.play(state.screen === 'end' || state.screen === 'title' ? 'silent' : 'jingle');
+    updateMusicBtn();
+  }
+  $('music-btn').addEventListener('click', e => { e.stopPropagation(); toggleMusic(); $('music-btn').blur(); });
+  updateMusicBtn();
+
+  // ============ the cozy ending ============
+  const ending = { t: 0, midnight: false, booms: 0 };
+  const START_SEC = 52;   // the clock starts at 11:59:52
+  function startEnding() {
+    Object.assign(ending, { t: 0, midnight: false, booms: 0 });
+    $('end-screen').classList.add('waiting');
+    $('end-clock').textContent = `11:59:${START_SEC} PM`;
+    XM.music.play('silent');
+  }
+  function tickEnding(dt) {
+    ending.t += dt;
+    const sec = START_SEC + Math.floor(ending.t);
+    if (!ending.midnight) {
+      if (sec < 60) $('end-clock').textContent = `11:59:${sec} PM`;
+      else {
+        ending.midnight = true;
+        $('end-clock').textContent = '12:00 AM';
+        $('end-screen').classList.remove('waiting');
+        sfx.win();
+      }
+    }
+    const fw = ending.midnight ? ending.t - (60 - START_SEC) : -1;
+    if (fw >= 0 && fw < 10 && Math.floor(fw / 0.8) >= ending.booms) { ending.booms++; sfx.boom(); }
+    return fw;
+  }
+
+  // ============ main loop ============
+  let last = performance.now(), T = 0;
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now; T += dt;
+
+    if (state.screen === 'game') {
+      world.update(dt, input, dlg.open || state.busy || capsule.open);
+      world.draw(ctx, T);
+      tickDialog(dt);
+    } else if (state.screen === 'end') {
+      world.drawCozy(ctx, T, tickEnding(dt), endBand);
+    } else if (state.screen === 'gifts') {
+      world.drawCozy(ctx, T, -1, 'bottom');   // presents sit on the floor in front of everyone
+    } else {
+      XM.scene.draw(ctx, T, dt, { characters: state.screen !== 'gifts', hearts: false });
+    }
+    const inside = (state.screen === 'game' && world.indoors) || state.screen === 'end' || state.screen === 'gifts';
+    if (!inside) snow.draw(ctx, dt, T);   // no snow inside!
+    if (state.screen === 'gifts') drawGift(dt);
+
+    requestAnimationFrame(loop);
+  }
+
+  addEventListener('resize', resize);
+  resize();
+  requestAnimationFrame(loop);
+})();
