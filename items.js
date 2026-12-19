@@ -131,23 +131,38 @@ XM.ITEMS = (() => {
       px(g, 4, 9, 1, 1, '#e8d6ff'); px(g, 28, 13, 1, 1, '#e8d6ff');
     } },
 
-    // the Orcust deck, in a purple-and-gold deck box with a few cards fanned out
+    // the Orcust deck: Galatea, Dingirsu and Longirsu fanned out behind a purple-and-gold deck box
     deck: { name: 'ORCUST DECK', draw(g) {
-      // cards fanned out behind the box
-      for (const [x, y, col] of [[3, 6, '#2f5fa8'], [7, 4, '#24305e'], [11, 3, '#2f5fa8']]) {
-        px(g, x, y, 10, 14, INK); px(g, x + 1, y + 1, 8, 12, col); px(g, x + 2, y + 2, 6, 6, '#9b6bd6'); px(g, x + 2, y + 9, 6, 2, '#ece8f6');
-      }
-      // deck box
-      px(g, 11, 9, 18, 21, INK); px(g, 12, 10, 16, 19, '#3a2458');
-      px(g, 12, 10, 16, 4, '#5a3a90'); px(g, 12, 13, 16, 1, '#c9a24a');
-      px(g, 12, 26, 16, 1, '#c9a24a');
+      const card = (x, y, frame, bg) => {
+        px(g, x, y, 11, 17, INK); px(g, x + 1, y + 1, 9, 15, frame);
+        px(g, x + 2, y + 2, 7, 1, '#ece8f6');                         // name bar
+        px(g, x + 1, y + 4, 9, 8, INK); px(g, x + 2, y + 5, 7, 6, bg);   // art window
+        px(g, x + 2, y + 13, 7, 2, '#ece8f6');                        // text box
+      };
+      // Galatea, the Orcust Automaton (Link, blue): the white-haired doll with a gold gear
+      card(1, 2, '#2f5fa8', '#24305e');
+      px(g, 4, 7, 5, 2, '#f4f4f8'); px(g, 4, 9, 1, 3, '#f4f4f8'); px(g, 8, 9, 1, 3, '#f4f4f8');   // white hair
+      px(g, 5, 9, 3, 3, '#f3c9a8'); px(g, 5, 9, 1, 1, '#6cc6ff'); px(g, 7, 9, 1, 1, '#6cc6ff');     // face, blue eyes
+      px(g, 3, 11, 1, 1, '#f7c948'); px(g, 9, 7, 1, 1, '#f7c948');                                    // little gold gears
+      // Dingirsu, the Orcust of the Evening Star (Xyz, black): the dark dragon knight, red eyes, wings spread
+      card(10, 0, '#1e1c24', '#5a1e3a');
+      px(g, 12, 3, 1, 1, '#f7c948'); px(g, 14, 3, 1, 1, '#f7c948'); px(g, 16, 3, 1, 1, '#f7c948');  // rank stars
+      px(g, 12, 6, 2, 3, '#141418'); px(g, 17, 6, 2, 3, '#141418');                                   // wings
+      px(g, 14, 5, 3, 6, '#141418'); px(g, 14, 6, 1, 1, '#ff4a4a'); px(g, 16, 6, 1, 1, '#ff4a4a'); px(g, 15, 9, 1, 1, '#9b6bd6');
+      // Longirsu, the Orcust Orchestrator (Link, blue): the black knight with a glowing cyan visor and gold horns
+      card(20, 2, '#2f5fa8', '#3a2458');
+      px(g, 23, 8, 5, 3, '#141418'); px(g, 24, 7, 3, 1, '#141418'); px(g, 24, 8, 3, 1, '#6cc6ff');
+      px(g, 23, 6, 1, 2, '#f7c948'); px(g, 27, 6, 1, 2, '#f7c948');
+      // deck box in front
+      px(g, 7, 13, 19, 19, INK); px(g, 8, 14, 17, 17, '#3a2458');
+      px(g, 8, 14, 17, 3, '#5a3a90'); px(g, 8, 17, 17, 1, '#c9a24a'); px(g, 8, 29, 17, 1, '#c9a24a');
       // a gold gear emblem
-      const cx = 20, cy = 20;
-      for (let a = 0; a < 8; a++) { const t = a / 8 * Math.PI * 2; px(g, cx + Math.round(Math.cos(t) * 5) - 1, cy + Math.round(Math.sin(t) * 5) - 1, 2, 2, '#f7c948'); }
-      for (let y = -3; y <= 3; y++) for (let x = -3; x <= 3; x++) if (x * x + y * y <= 10) px(g, cx + x, cy + y, 1, 1, '#c9a24a');
+      const cx = 16, cy = 23;
+      for (let a = 0; a < 8; a++) { const t = a / 8 * Math.PI * 2; px(g, cx + Math.round(Math.cos(t) * 4) - 1, cy + Math.round(Math.sin(t) * 4) - 1, 2, 2, '#f7c948'); }
+      for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) if (x * x + y * y <= 5) px(g, cx + x, cy + y, 1, 1, '#c9a24a');
       px(g, cx - 1, cy - 1, 2, 2, '#6cc6ff');
-      px(g, 13, 15, 1, 10, '#7d5aa8');
-      px(g, 29, 6, 1, 3, '#ffffff'); px(g, 28, 7, 3, 1, '#ffffff');
+      px(g, 9, 18, 1, 10, '#7d5aa8');
+      px(g, 29, 18, 1, 3, '#ffffff'); px(g, 28, 19, 3, 1, '#ffffff');   // sparkle
     } },
 
     // a copy of Petit Planet: a game case with a tiny planet on a starry night
