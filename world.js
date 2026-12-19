@@ -2504,6 +2504,7 @@ XM.world = (() => {
       sleepyZ(c, pup.x, pup.y, t);
     } });
     items.sort((p, q) => p.y - q.y).forEach(it => it.draw());
+    if (onCouch) dimRoom(c, a, t);
     // a big heart pops between them while they kiss
     if (kissing) {
       const hx = Math.round(sitCX + 0.5 - cam.x), hy = Math.round(feetY - 32 - cam.y) + (Math.floor(t * 2) % 2 ? -1 : 0);
@@ -2519,6 +2520,38 @@ XM.world = (() => {
       }
     }
   };
+  // the ending: the house lights are off, so the tree, the fire, the TV, the string lights and the windows glow
+  let darkC = null;
+  function dimRoom(c, a, t) {
+    if (!darkC || darkC.width !== viewW || darkC.height !== viewH) darkC = mk(viewW, viewH);
+    const g = darkC.getContext('2d');
+    g.globalCompositeOperation = 'source-over';
+    g.clearRect(0, 0, viewW, viewH);
+    g.fillStyle = 'rgba(14, 8, 32, 0.5)';
+    g.fillRect(0, 0, viewW, viewH);
+    const lights = [];   // [x, y, radius, glow]
+    const tree = a.props.find(p => p.tree);
+    if (tree) lights.push([tree.x + tree.img.width / 2, tree.y - tree.img.height / 2, 34, 'rgba(255,214,120,0.16)']);
+    const f = a.spots.fire;
+    if (f) lights.push([f.x, f.y - 4, 36, 'rgba(255,140,50,0.26)']);
+    const tv = (a.spots.put || {}).tv;
+    if (tv) lights.push([tv.x + 16, tv.y - 3, 22, 'rgba(140,230,150,0.14)']);
+    for (const w of a.spots.windows || []) lights.push([w.x + 11, w.y + 7, 16, 'rgba(140,170,255,0.12)']);
+    for (let tx = 0; tx < a.MW; tx++) if ('wv'.includes(a.map[0][tx])) for (const lx of [4, 12]) lights.push([tx * TS + lx + 0.5, 6.5, 4, null]);   // the garland bulbs
+    const flick = 1 + Math.sin(t * 9) * 0.04;   // a little firelight flicker
+    const blob = (ctx, x, y, r, mid, col) => {
+      const X = x - cam.x, Y = y - cam.y, R = r * flick, gr = ctx.createRadialGradient(X, Y, 0, X, Y, R);
+      gr.addColorStop(0, col(1)); gr.addColorStop(0.5, col(mid)); gr.addColorStop(1, col(0));
+      ctx.fillStyle = gr; ctx.fillRect(X - R, Y - R, 2 * R, 2 * R);
+    };
+    g.globalCompositeOperation = 'destination-out';   // the lights cut through the dark
+    for (const [x, y, r] of lights) blob(g, x, y, r, 0.75, k => `rgba(0,0,0,${k})`);
+    c.drawImage(darkC, 0, 0);
+    c.save();
+    c.globalCompositeOperation = 'lighter';           // and give off a soft colored glow
+    for (const [x, y, r, col] of lights) if (col) blob(c, x, y, r * 1.3, 0.4, k => col.replace(/[\d.]+\)$/, m => (parseFloat(m) * k).toFixed(3) + ')'));
+    c.restore();
+  }
   // little bursts of light inside a window
   function drawFireworks(c, w, fw, wi) {
     const x0 = w.x - cam.x, y0 = w.y - cam.y;
