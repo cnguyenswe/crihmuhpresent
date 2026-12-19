@@ -708,7 +708,7 @@ XM.world = (() => {
   function onRug(x, y) {
     const t = tile(x, y);
     if (t === 'u' || t === '+' || t === '}') return true;
-    return 'c-'.includes(t) && [[0, -1], [0, 1], [-1, 0], [1, 0]].some(([dx, dy]) => tile(x + dx, y + dy) === 'u');
+    return 'c-;0'.includes(t) && [[0, -1], [0, 1], [-1, 0], [1, 0]].some(([dx, dy]) => tile(x + dx, y + dy) === 'u');
   }
   function makeDecor(t, tx, ty) {
     const FLOWER = ['#ff5a5f', '#f7c948', '#ff9ad5', '#b9a3e3', '#ffffff', '#ff8c42'];
@@ -1053,7 +1053,17 @@ XM.world = (() => {
       px(g, 3, 1, 10, 8, INK); px(g, 4, 2, 8, 6, '#f7d48a'); px(g, 5, 2, 6, 1, '#fff3c4'); px(g, 3, 8, 10, 1, '#c8a050');
       px(g, 7, 9, 2, 19, INK); px(g, 8, 9, 1, 18, '#8a8a96');
       px(g, 4, 27, 8, 3, INK); px(g, 5, 27, 6, 2, '#5a5a66');
-    } else if (t === ']') {     // weight bench with a loaded barbell on the rack
+    } else if (t === ']' && tile(tx - 1, ty) === ']') { c = mk(1, 1); return { img: c, tree };
+    } else if (t === ']') {     // bench press from the side: padded bench, rack at the head, a loaded bar (the plate is the big disc)
+      C(32, 24);
+      px(g, 23, 3, 3, 20, INK); px(g, 24, 4, 1, 18, '#8a8a96'); px(g, 20, 6, 4, 2, INK);
+      for (let dy = -6; dy <= 6; dy++) { const w = Math.round(Math.sqrt(36.5 - dy * dy)); px(g, 24 - w, 7 + dy, 2 * w + 1, 1, INK); }
+      for (let dy = -5; dy <= 5; dy++) { const w = Math.round(Math.sqrt(25.5 - dy * dy)); px(g, 24 - w, 7 + dy, 2 * w + 1, 1, '#3a3a44'); }
+      px(g, 21, 3, 2, 1, '#5a5a66'); px(g, 23, 6, 3, 3, '#8a8a96'); px(g, 24, 7, 1, 1, '#e8eef8');
+      px(g, 1, 12, 22, 5, INK); px(g, 2, 13, 20, 3, '#d93b45'); px(g, 2, 13, 20, 1, '#f07a82');
+      px(g, 4, 17, 2, 5, INK); px(g, 17, 17, 2, 5, INK); px(g, 2, 21, 6, 2, INK); px(g, 15, 21, 6, 2, INK); px(g, 21, 21, 8, 2, INK);
+      return { img: c, tree };
+    } else if (t === 'OLD_BENCH') {
       C(16, 24);
       px(g, 2, 3, 2, 11, INK); px(g, 12, 3, 2, 11, INK);                                                    // rack uprights
       px(g, 0, 4, 16, 1, '#c8c8d0');                                                                          // the bar
@@ -1119,12 +1129,13 @@ XM.world = (() => {
       for (const lx of [3, 41]) { px(g, lx, 30, 4, 10, INK); px(g, lx + 1, 30, 2, 9, '#8b5a2b'); }                     // legs
     } else if (t === '}') {     // the coffee table in front of the couch, with popcorn for movie night
       if (tile(tx - 1, ty) === '}') { c = mk(1, 1); return { img: c, tree }; }
-      C(32, 17);
-      px(g, 1, 4, 30, 8, INK); px(g, 2, 5, 28, 6, '#8b5a2b'); px(g, 2, 5, 28, 1, '#a8733f');
-      px(g, 3, 11, 3, 4, INK); px(g, 26, 11, 3, 4, INK);
-      px(g, 6, 2, 9, 5, INK); px(g, 7, 3, 7, 3, '#ffffff'); px(g, 8, 3, 1, 3, '#d93b45'); px(g, 11, 3, 1, 3, '#d93b45');    // popcorn bowl
-      px(g, 7, 1, 7, 2, '#fff3c4'); px(g, 8, 0, 2, 1, '#fff3c4'); px(g, 11, 1, 1, 1, '#f7d48a');
-      px(g, 20, 6, 6, 2, INK); px(g, 21, 6, 1, 1, '#d93b45'); px(g, 23, 6, 1, 1, '#6cc6ff');                               // the remote
+      C(44, 20);   // (44 wide, centered on its two tiles)
+      px(g, 1, 5, 42, 9, INK); px(g, 2, 6, 40, 7, '#8b5a2b'); px(g, 2, 6, 40, 1, '#a8733f'); px(g, 2, 12, 40, 1, '#6b4226');
+      px(g, 3, 14, 3, 5, INK); px(g, 38, 14, 3, 5, INK);
+      px(g, 7, 2, 11, 6, INK); px(g, 8, 3, 9, 4, '#ffffff'); px(g, 10, 3, 1, 4, '#d93b45'); px(g, 14, 3, 1, 4, '#d93b45');   // popcorn bowl
+      px(g, 8, 1, 9, 2, '#fff3c4'); px(g, 9, 0, 3, 1, '#fff3c4'); px(g, 13, 1, 1, 1, '#f7d48a');
+      px(g, 23, 8, 7, 2, INK); px(g, 24, 8, 1, 1, '#d93b45'); px(g, 26, 8, 1, 1, '#6cc6ff');                               // the remote
+      px(g, 34, 4, 5, 5, INK); px(g, 35, 5, 3, 3, '#d93b45'); px(g, 35, 5, 3, 1, '#6b4226'); px(g, 39, 5, 1, 2, INK);      // a mug of cocoa
     } else if (t === ';') {     // Lenny's water bowl
       C(16, 12);
       px(g, 2, 4, 12, 6, INK); px(g, 3, 5, 10, 4, '#4f7fd9'); px(g, 3, 5, 10, 1, '#8aa6e8'); px(g, 4, 4, 8, 1, '#3a5aa8');
@@ -1315,6 +1326,13 @@ XM.world = (() => {
       drawFloorTile(g, tx, ty);
     }
   }
+  // a stocking with an initial on its white cuff
+  function initialStocking(g, x, y, col, ch) {
+    px(g, x + 1, y + 6, 6, 5, INK); px(g, x + 1, y + 10, 9, 4, INK);
+    px(g, x + 2, y + 6, 4, 5, col); px(g, x + 2, y + 11, 7, 2, col); px(g, x + 8, y + 11, 1, 2, '#ffffff');
+    px(g, x, y, 8, 7, INK); px(g, x + 1, y + 1, 6, 5, '#ffffff');
+    text(g, ch, x + 2, y + 1, col);
+  }
   function stocking(g, x, y, col) {
     px(g, x, y + 2, 4, 6, col); px(g, x, y + 7, 6, 3, col);
     px(g, x, y, 4, 2, '#ffffff');
@@ -1346,8 +1364,8 @@ XM.world = (() => {
         for (let x = -2; x < W + 2; x += 2) px(g, X + x, Y + 27, 2, 1, '#2f7d52');
         px(g, X + 3, Y + 19, 2, 4, '#f4f8ff'); px(g, X + 3, Y + 18, 2, 1, '#f7c948');
         px(g, X + 59, Y + 19, 2, 4, '#f4f8ff'); px(g, X + 59, Y + 18, 2, 1, '#f7c948');
-        stocking(g, X + 4, Y + 28, '#d93b45'); stocking(g, X + 52, Y + 28, '#3f9d5d');
-        px(g, X + 18, Y + 29, 28, 16, INK); px(g, X + 19, Y + 30, 26, 15, '#1e1418');
+        initialStocking(g, X + 1, Y + 27, '#d93b45', 'A'); initialStocking(g, X + 11, Y + 27, '#b07ad9', 'C'); initialStocking(g, X + 50, Y + 27, '#3f9d5d', 'L');
+        px(g, X + 21, Y + 29, 22, 16, INK); px(g, X + 22, Y + 30, 20, 15, '#1e1418');
         px(g, X - 2, Y + 44, W + 4, 4, '#8a8a96'); px(g, X - 2, Y + 44, W + 4, 1, '#b0b0bc'); px(g, X - 2, Y + 47, W + 4, 1, INK);   // stone hearth
         // warm glow on the floor in front of it
         for (let dy = -8; dy <= 8; dy++) for (let dx = -26; dx <= 26; dx++) {
@@ -1514,9 +1532,10 @@ XM.world = (() => {
         } else if (!indoor && t === '/') {
           props.push({ img: makeDecor(t, tx, ty).img, x: X, y: Y + TS - 1 });
         } else if (indoor && DECOR.includes(t)) {
+          const lift = 'wvh'.includes(tile(tx, ty - 1)) ? 8 : 0;   // right under the wall: pushed back flat against it
           if (kind === 'home') {
             // spots where things from town get put away (any order)
-            const put = (spot, box) => { spots.put[spot] = { x: X, y: Y }; spots.things.push({ type: 'putaway', spot, x: (box[0] + box[2]) / 2, y: Y + TS + 6, bubbleY: Y - 16, box }); };
+            const put = (spot, box) => { spots.put[spot] = { x: X, y: Y - lift }; spots.things.push({ type: 'putaway', spot, x: (box[0] + box[2]) / 2, y: Y + TS + 6, bubbleY: Y - 16, box }); };
             if (t === '0') put('bowl', [X - TS, Y, X + TS, Y + TS]);
             else if (t === '4') put('kitchen', [X, Y, X + 3 * TS, Y + TS]);
             else if (t === '>' && tile(tx - 1, ty) !== '>') put('tv', [X, Y, X + 2 * TS, Y + TS]);
@@ -1526,7 +1545,7 @@ XM.world = (() => {
             if (t === '+' && tile(tx - 1, ty) !== '+') spots.bed = { x: X + 12, y: Y + 9, sortY: Y + TS };
           }
           const d = makeDecor(t, tx, ty);
-          props.push({ img: d.img, x: X, y: Y + TS - 1 + (t === '{' ? TS : 0), tree: d.tree, bed: t === '+' && tile(tx - 1, ty) !== '+' });
+          props.push({ img: d.img, x: X + (t === '}' ? -6 : 0), y: Y + TS - 1 + (t === '{' ? TS : 0) - lift, tree: d.tree, bed: t === '+' && tile(tx - 1, ty) !== '+' });
           // things in a shop have a little line when he looks at it (story.look); the clerk wins ties.
           // (the florist's dog gets his hello in her shop dialog, so he has no F of his own)
           // only one or two things per shop have a line (the first one of each kind in LOOK_PICKS)
