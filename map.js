@@ -8,7 +8,7 @@
 //  X  big Christmas tree (3 wide x 2 tall block)
 //  F  Tegridy Farms barn (4 wide x 3 tall, closed for the holidays!)
 //  P  little present D  where the dog waits   S  where the boy starts
-//  Z  the gacha machine (one pull, one prize!)
+//  Z  the gacha machine (one pull, one prize!)   Q  a guy frozen solid by the pond
 //
 // He starts at work (bottom-left) and walks home (top-right).
 // The front door stays locked until every little present is found.
@@ -16,32 +16,42 @@
 // The number of P's should match the number of smallPresents in config.js.
 // You can walk into every building: walk onto the door mat to leave.
 window.GAME_MAP = [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT..T......T.....TTHHHH...T....OOOO....T",
-  "T.......T.....T....HHHH.m......OOOO.XXXT",
-  "T....T.....T.....TTHHHH........OOOO.XXXT",
-  "T.T.....T......T.............l...,D...mT",
-  "T....m.....T........HHHH.........,.....T",
-  "T..T....T...........HHHH......fff,ffff.T",
-  "T........,,,,,,,,,,,HHHH,,,,,,,,,,.l...T",
-  "T..~~~~..,..........,,,,,.......,......T",
-  "T.~~~~~~.,..m...HHHH,.....HHHH..,......T",
-  "T.~~~~~~.,....l.HHHH,.....HHHH..,...T..T",
-  "T..~~~~..,......HHHH,.....HHHH,,,......T",
-  "T........,..HHHH....,,,,,,,,,,,....m...T",
-  "Tm.......,..HHHH....,HHHH......T.......T",
-  "T........,..HHHH,,,,,HHHH.m.........T..T",
-  "T.HHHH...,......,....HHHH....T.........T",
-  "TTHHHH...,,,,,,,,..................T..TT",
-  "T.HHHHT..,........T...m.......T........T",
-  "T.T......,...........fffffffff....HHHH.T",
-  "T........,.HHHH..l...f.FFFF..f...THHHHZT",
-  "T..WWWW..,.HHHH......f.FFFF..f....HHHH.T",
-  "T..WWWW..,.HHHH......f.FFFF..f....m....T",
-  "T..WWWW,,,,,,,,,,,,,,,,,,,,,,f..T......T",
-  "T.....S.m........m..................T..T",
-  "TT..........T.........T............T..TT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "T......................................................T",
+  "T..T.......T..........T.......T.......T..............T.T",
+  "T....m........T...................T.................T..T",
+  "T.......HHHH.....HHHH.....m...............OOOO.........T",
+  "T.......HHHH.....HHHH.....................OOOO.XXX.....T",
+  "T.......HHHH.....HHHH.....................OOOO.XXX.....T",
+  "T.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..T",
+  "T.,...l........l.........l..,....l........l...D...l.,..T",
+  "T.,.........................,.......................,..T",
+  "T.,..T.................T....,...T.................T.,..T",
+  "T.,...........T.............,...........T...........,..T",
+  "T.,.....HHHH.....HHHH.......,..m...HHHH.....HHHHm...,..T",
+  "T.,.T...HHHH.....HHHH.......,......HHHH.....HHHH....,..T",
+  "T.,.....HHHH.....HHHH.......,......HHHH.....HHHH....,..T",
+  "T.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..T",
+  "T.,...l........l.........l..,....l........l.......l.,..T",
+  "T.,.............~~~~~~....T.,.......................,..T",
+  "T.,............~~~~~~~~~....,....T................T.,..T",
+  "T.,.m.......T..~~~~~~~~~Q...,..............T........,..T",
+  "T.,.....HHHH...~~~~~~~~~....,.m....HHHH........m....,..T",
+  "T.,.....HHHH....~~~~~~......,......HHHH.............,..T",
+  "T.,.....HHHH................,......HHHHZ............,..T",
+  "T.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..T",
+  "T.,...l........l.........l..,....l........l.......l.,..T",
+  "T.,..T......................,......................T,..T",
+  "T.,................T.......T,.................T.....,..T",
+  "T.,..................m......,..T..ffffffff..........,..T",
+  "T.,.WWWW....HHHH............,.....f.FFFF.f......m...,..T",
+  "T.,.WWWW....HHHH............,.....f.FFFF.f..........,..T",
+  "T.,.WWWW....HHHH............,.....f.FFFF.f..........,..T",
+  "T.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..T",
+  "T....S.................................................T",
+  "T................T.......m...............T..........T..T",
+  "T.T......T.......................T...........T.........T",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
 ];
 
 // Inside the buildings. Walk onto the door mat (=) to go back outside.

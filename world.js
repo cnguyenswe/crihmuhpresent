@@ -6,7 +6,7 @@ XM.world = (() => {
   let MAP, MW, MH;           // the area you're in right now (the town, or inside home)
   const TS = 16;
   // Lenny's spot (D) is walkable: he leaves it! Lower-case w v h | _ = c are inside home.
-  const SOLID = new Set('THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIE');   // the door mat (=) is the way out
+  const SOLID = new Set('THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIEQ');   // the door mat (=) is the way out
   const DECOR = 'bodnpytagijszeqJMNBAUVYRLIE';   // shop things (see map.js)
   const DOG_RUN = 105;       // how fast Lenny runs out to meet you
   const DOG_GAP = 16;        // how far behind you he trots
@@ -240,6 +240,39 @@ XM.world = (() => {
   }
 
   // the barn at Tegridy Farms (closed for the holidays!)
+  // a guy frozen solid in a snowdrift by the pond: frosty hair, icicles, intense stare
+  function makeFrozenGuy() {
+    const ROWS = [
+      '.......KKKKK........',
+      '.....KKHWHHHKK......',
+      '....KHHWHHWHHHK.....',
+      '...KHWHHHHHHWHHK....',
+      '...KHHFFFFFFFHWK....',
+      '...KWHWWFFFWWHHK....',
+      '...KHHEEFFFEEFHK....',
+      '...KHFFFFNFFFFWK....',
+      '...KHFWFFNFFWFHK....',
+      '....KFFMMMMMFFK.....',
+      '....KFFFMMMFFFK.....',
+      '.....KIFFFFFIK......',
+      '..KKKCKIWWWIKCKKK...',
+      '.KCWCCCKCCCKCCWCCK..',
+      'KCCCWWCCCWCCCWWCCCK.',
+      'KCWCCCCWCCCCWCCCWCK.',
+      'KSSSCCWCCCCWCCCSSSSK',
+      'KSSSSSSSSSSSSSSSSSSK',
+      'KSsSSSSSSsSSSSSSsSSK',
+      '.KSSSSSSSSSSSSSSSSK.',
+      '..KKKKKKKKKKKKKKKK..',
+    ];
+    const C = { K: INK, H: '#c3cad6', W: '#f4f8ff', F: '#aab7c8', E: '#2b2433', N: '#8e9cb0', M: '#4a3440',
+                I: '#dff1ff', C: '#5a2a3a', S: '#f4f8ff', s: '#d4e0f2' };
+    const c = mk(20, 22), g = c.getContext('2d');
+    ROWS.forEach((r, j) => [...r].forEach((v, i) => { if (C[v]) px(g, i, j, 1, 1, C[v]); }));
+    px(g, 7, 13, 1, 3, '#3e1c29'); px(g, 12, 13, 1, 3, '#3e1c29');   // coat collar shadow
+    return c;
+  }
+
   function makeBarn() {
     const c = mk(64, 64), g = c.getContext('2d');
     const RED = '#b8353a', RED_D = '#962a30', TRIM = '#f4f0e6', ROOF = '#3a2f3a';
@@ -822,6 +855,9 @@ XM.world = (() => {
           props.push({ img: makeGacha(), x: X, y: Y + TS - 1 });
           spots.gacha = { x: X + 8, y: Y + TS + 8, bubbleY: Y - 16 };
           spots.things.push({ type: 'gacha', ...spots.gacha });
+        } else if (t === 'Q' && !indoor) {
+          props.push({ img: makeFrozenGuy(), x: X - 2, y: Y + TS + 1 });
+          spots.things.push({ type: 'frozen', x: X + 8, y: Y + TS + 6, bubbleY: Y - 8 });
         } else if (isTopLeft(tx, ty, 'F')) {
           props.push({ img: makeBarn(), x: X, y: Y + 3 * TS });
           spots.things.push({ type: 'tegridy', x: X + 37, y: Y + 3 * TS + 6, bubbleY: Y + 2 * TS + 2 });

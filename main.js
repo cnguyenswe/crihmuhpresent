@@ -502,7 +502,7 @@
   // ============ main loop ============
   let last = performance.now(), T = 0;
   function loop(now) {
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));   // the first frame's timestamp can be a hair before 'last'
     last = now; T += dt;
 
     if (state.screen === 'game') {

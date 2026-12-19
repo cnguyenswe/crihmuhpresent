@@ -75,7 +75,7 @@ window.XM = (() => {
   function frameOf(id, t, flip) {
     const a = ANIM[id], f = (flip ? FRONT_FLIP : FRONT)[id];
     const blinking = (t + a.blinkOff) % a.period < 0.15;
-    const wag = f.open.length > 1 ? Math.floor(t * 6) % f.open.length : 0;
+    const n = f.open.length, wag = n > 1 ? ((Math.floor(t * 6) % n) + n) % n : 0;   // never negative
     return (blinking ? f.blink : f.open)[wag];
   }
   const bobOf = (id, t, amp = 1) => (Math.floor(t * 2 + ANIM[id].bob * 2) % 2 ? -amp : 0);

@@ -39,7 +39,7 @@ window.GAME_CONFIG = {
       { who: "boy", text: "Finally! No more spotting people until after Christmas. Time to head home." },
       { who: "boy", text: "I need to pick up some stuff on the way home before dinner." },
       { who: "boy", text: "I can't wait to unwrap presents with my love at midnight for Christmas!" },
-      { who: null, text: "Stop by the shops in town, and keep an eye out for little presents. {total} things to get!" },
+      { who: null, text: "Stop by the shops in town. {total} things to get!" },
     ],
 
     // One message per little present hidden outside, in the order he opens them.
@@ -249,6 +249,13 @@ window.GAME_CONFIG = {
     gachaPrize: "A tiny golden Lucky Bun! Look at that little butt!",
     gachaGot: [{ who: "boy", text: "Shiny, round, and all butt. She is going to LOVE this." }],
     gachaAgain: [{ who: "boy", text: "Out of coins. One perfect pull was enough anyway." }],
+
+    frozen: [
+      { who: "boy", text: "Uh... sir? You doing okay?" },
+      { who: null, text: "(He's frozen solid. Frost in his hair, icicles on his chin, and a VERY intense stare.)" },
+      { who: "boy", text: "Bet he tried to take a shortcut through a hedge maze." },
+      { who: "boy", text: "All work and no hot cocoa... Stay warm, buddy!" },
+    ],
 
     shopdog: [
       { who: "boy", text: "Hi doggy!" },
