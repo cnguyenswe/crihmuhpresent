@@ -645,7 +645,7 @@ window.GAME_CONFIG = {
     {
       size: "long",
       name: "LIEFERANDO GIFT CARD",
-      value: "$50",
+      value: "$75",
       icon: "food",
       note: "Dinner's on me! Order whatever you're craving. (The real card is coming soon, the website's being slow!)",
       fine: "valid for one very happy tummy",
@@ -661,9 +661,9 @@ window.GAME_CONFIG = {
     {
       size: "square",
       name: "GAME VOUCHER",
-      value: "$50",
+      value: "$75",
       icon: "gamepad",
-      note: "$50 for any game you want: Zenless, Yu-Gi-Oh!, anything. Your pick!",
+      note: "$75 for any game you want: Zenless, Yu-Gi-Oh!, anything. Your pick!",
       fine: "valid for any game, any time",
     },
   ],
