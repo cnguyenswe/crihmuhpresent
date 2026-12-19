@@ -710,7 +710,23 @@ XM.world = (() => {
     if (t === 'u' || t === '+' || t === '}') return true;
     return 'c-;0'.includes(t) && [[0, -1], [0, 1], [-1, 0], [1, 0]].some(([dx, dy]) => tile(x + dx, y + dy) === 'u');
   }
-  function makeDecor(t, tx, ty) {
+  // every piece of furniture gets a crisp dark outline: any empty pixel touching a light one is inked in
+  // (sprites that already have their outline are left as they are)
+  function inkOutline(c) {
+    if (!c || c.width < 3) return c;
+    const w = c.width, h = c.height, g = c.getContext('2d'), im = g.getImageData(0, 0, w, h), d = im.data;
+    const solid = i => d[i + 3] >= 200, light = i => solid(i) && 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2] >= 60;
+    const add = [];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4; if (solid(i)) continue;
+      if ((x > 0 && light(i - 4)) || (x < w - 1 && light(i + 4)) || (y > 0 && light(i - w * 4)) || (y < h - 1 && light(i + w * 4))) add.push(i);
+    }
+    for (const i of add) { d[i] = 0x2b; d[i + 1] = 0x1d; d[i + 2] = 0x2a; d[i + 3] = 255; }
+    g.putImageData(im, 0, 0);
+    return c;
+  }
+  function makeDecor(t, tx, ty) { const d = makeDecorRaw(t, tx, ty); inkOutline(d.img); return d; }
+  function makeDecorRaw(t, tx, ty) {
     const FLOWER = ['#ff5a5f', '#f7c948', '#ff9ad5', '#b9a3e3', '#ffffff', '#ff8c42'];
     const pick = k => FLOWER[Math.floor(hash(tx * 3 + k, ty * 5 - k) * FLOWER.length)];
     let c, g, tree = null;
@@ -979,13 +995,40 @@ XM.world = (() => {
       px(g, 17, 7, 9, 1, '#8aa6e8'); for (let y = 8; y < 15; y += 3) px(g, 17, y, 9, 1, '#3f5fb0'); px(g, 21, 7, 1, 8, '#3f5fb0');
       px(g, 8, 10, 6, 2, '#ffffff'); px(g, 7, 9, 2, 2, '#ffffff'); px(g, 7, 12, 2, 1, '#ffffff'); px(g, 13, 9, 2, 2, '#ffffff'); px(g, 13, 12, 2, 1, '#ffffff');   // his bone
       px(g, 8, 12, 6, 1, '#d8d0c4');
-    } else if (t === '^') {     // a guitar leaning on the wall
-      C(16, 28);
-      px(g, 7, 1, 2, 13, INK); px(g, 7, 2, 1, 11, '#8b5a2b');                                     // neck
-      px(g, 6, 0, 4, 3, INK); px(g, 7, 0, 2, 2, '#2b2b2b');                                        // headstock
-      for (let y = 12; y < 26; y++) { const w = y < 18 ? 4 + Math.round((y - 12) / 3) : 6 - Math.max(0, Math.round((y - 23) * 1.2)); px(g, 8 - w, y, 2 * w, 1, INK); px(g, 9 - w, y, 2 * w - 2, 1, '#d93b45'); }
-      px(g, 7, 17, 2, 4, '#2b1d2a'); px(g, 6, 18, 4, 2, '#2b1d2a'); px(g, 6, 23, 4, 1, '#2b2b2b');                                // sound hole + bridge
-      px(g, 5, 14, 1, 3, '#ff7a85');
+    } else if (t === '^') {     // an acoustic guitar leaning on the wall: pegs, fretted neck, rosette, bridge
+      C(16, 31);
+      g.drawImage(XM.rowsToCanvas([
+        '......KKKK......',
+        '.....PKHHKP.....',
+        '.....KKHHKK.....',
+        '.....PKHHKP.....',
+        '......KHHK......',
+        '......KNNK......',
+        '......KFFK......',
+        '......KNNK......',
+        '......KNNK......',
+        '......KFFK......',
+        '......KNNK......',
+        '......KNNK......',
+        '......KFFK......',
+        '....KKKNNKKK....',
+        '...KrrrNNRRRK...',
+        '..KrrRRNNRRRDK..',
+        '..KrRRWWWWRRDK..',
+        '..KrRWOOOOWRDK..',
+        '...KRWOOOOWRK...',
+        '...KRRWWWWRRK...',
+        '..KrRRRSSRRRDK..',
+        '.KrRRRRSSRRRRDK.',
+        '.KrRRRRSSRRRRDK.',
+        '.KrRRBBBBBBRRDK.',
+        '.KrRRRRRRRRRRDK.',
+        '.KrRRRRRRRRRRDK.',
+        '..KRRRRRRRRRDK..',
+        '..KDRRRRRRRDDK..',
+        '...KKDDDDDDKK...',
+        '.....KKKKKK.....',
+      ], { K: INK, H: '#3a2418', P: '#d8dde6', N: '#8b5a2b', F: '#c9a06a', R: '#d93b45', r: '#f07a82', D: '#a8283a', O: '#1e1418', W: '#fff3c4', B: '#3a2418', S: '#e8eef8' }), 0, 0);
     } else if (t === '1') {     // PC desk from the side, against the wall: monitor glowing toward the chair, tower underneath
       C(16, 24);
       px(g, 1, 0, 6, 10, INK); px(g, 2, 1, 3, 8, '#2b2b33'); px(g, 5, 1, 1, 8, '#9ad0ff'); px(g, 5, 2, 1, 2, '#ffffff');   // monitor, side on
@@ -1325,10 +1368,13 @@ XM.world = (() => {
       for (let i = 0; i < TS; i += 4) for (let j = 0; j < TS; j += 4) {
         if ((i + j) % 8 === 0) px(g, X + i + 1, Y + j + 1, 2, 2, '#bf4453');
       }
-      if (e(0, -1)) { px(g, X, Y, TS, 2, gold); px(g, X, Y + 3, TS, 1, gold); }
-      if (e(0, 1)) { px(g, X, Y + TS - 2, TS, 2, gold); px(g, X, Y + TS - 4, TS, 1, gold); }
-      if (e(-1, 0)) { px(g, X, Y, 2, TS, gold); px(g, X + 3, Y, 1, TS, gold); }
-      if (e(1, 0)) { px(g, X + TS - 2, Y, 2, TS, gold); px(g, X + TS - 4, Y, 1, TS, gold); }
+      // a thick outer border and a thin inner line that meets itself at the corners (a neat double frame)
+      const T = e(0, -1), B = e(0, 1), L = e(-1, 0), R = e(1, 0);
+      const ix0 = L ? 3 : 0, ix1 = R ? TS - 3 : TS, iy0 = T ? 3 : 0, iy1 = B ? TS - 3 : TS;
+      if (T) { px(g, X, Y, TS, 2, gold); px(g, X + ix0, Y + 3, ix1 - ix0, 1, gold); }
+      if (B) { px(g, X, Y + TS - 2, TS, 2, gold); px(g, X + ix0, Y + TS - 4, ix1 - ix0, 1, gold); }
+      if (L) { px(g, X, Y, 2, TS, gold); px(g, X + 3, Y + iy0, 1, iy1 - iy0, gold); }
+      if (R) { px(g, X + TS - 2, Y, 2, TS, gold); px(g, X + TS - 4, Y + iy0, 1, iy1 - iy0, gold); }
     } else {
       drawFloorTile(g, tx, ty);
     }

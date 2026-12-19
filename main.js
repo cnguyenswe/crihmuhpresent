@@ -311,7 +311,7 @@
     if (r.type === 'present') {
       updateHud();
       const msg = story.smallPresents[r.k - 1] || 'A little present!';
-      const lines = [{ label: `PRESENT ${r.n}/${world.total}`, text: msg, item: 'present', inv: 'present' }];
+      const lines = [{ label: `ITEM ${r.n}/${world.total}`, text: msg, item: 'present', inv: 'present' }];
       if (world.found >= world.total) lines.push(...story.allFound);
       say(lines);
     } else if (r.type === 'enter') {
@@ -325,7 +325,7 @@
         updateHud();
         const lines = [
           ...keeperLines(place.lines, place),
-          { label: `PRESENT ${r.n}/${world.total}`, text: place.gift, item: place.item || 'present', inv: place.item || 'present' },
+          { label: `ITEM ${r.n}/${world.total}`, text: place.gift, item: place.item || 'present', inv: place.item || 'present' },
           ...keeperLines(place.got || [], place),
         ];
         if (world.found >= world.total) lines.push(...story.allFound);
@@ -402,7 +402,7 @@
     setTimeout(() => {
       $('capsule').classList.add('hidden');
       const lines = [
-        { label: `PRESENT ${capsule.n}/${world.total}`, text: story.gachaPrize, item: 'luckybun', inv: 'luckybun' },
+        { label: `ITEM ${capsule.n}/${world.total}`, text: story.gachaPrize, item: 'luckybun', inv: 'luckybun' },
         ...story.gachaGot,
       ];
       if (world.found >= world.total) lines.push(...story.allFound);

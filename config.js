@@ -319,7 +319,7 @@ window.GAME_CONFIG = {
       blindbox: [null, { label: "Kai", text: "Seven boxes and still no secret one. Okay. Just ONE more..." }],
       cards: [{ label: "Iris", text: "I've been holding this card for twenty minutes. Trade it or keep it... I can't decide." }, null],
       games: [null, { label: "Leo", text: "Shh, I'm on the last boss! Don't look at the screen!" }],
-      pets: [{ label: "Ruby", text: "That goldfish has been staring at me this whole time. I think we're friends now." }, null],
+      pets: [null, { label: "Ruby", text: "That goldfish has been staring at me this whole time. I think we're friends now." }],
       music: [{ label: "Ash", text: "Do they have anything on cassette? Asking for a friend. The friend is me." }, null],
       movies: [{ label: "Sam", text: "Is it weird to cry at Christmas movies? Asking for me." }, null],
     },
