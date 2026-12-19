@@ -240,6 +240,16 @@
   // the Spotify song on the title screen: loaded on the title, unloaded (which stops it) on START
   // ============ the title song (YouTube) ============
   const song = { player: null, ready: false, want: false };
+  // our own volume slider under the TV (YouTube's own one hides as soon as the mouse leaves its speaker icon)
+  const songVol = () => { const v = parseInt(localStorage.getItem('xmas-title-vol'), 10); return isNaN(v) ? (CFG.titleSongVolume ?? 25) : v; };
+  $('title-vol').value = songVol();
+  $('title-vol').addEventListener('input', e => {
+    const v = +e.target.value;
+    localStorage.setItem('xmas-title-vol', String(v));
+    if (song.ready) { song.player.setVolume(v); if (v > 0 && song.player.isMuted()) song.player.unMute(); }
+  });
+  for (const ev of ['click', 'pointerdown', 'keydown']) $('title-vol').addEventListener(ev, e => e.stopPropagation());   // (so it doesn't start the game)
+  $('title-vol').addEventListener('change', e => e.target.blur());
   // backup: Spotify's own player, for when YouTube won't play the video here
   function useSpotify() {
     song.ready = false;
@@ -258,7 +268,7 @@
         width: '100%', height: '100%',
         playerVars: { playsinline: 1, rel: 0, loop: 1, playlist: CFG.titleSongYouTube, origin: location.origin },
         events: {
-          onReady: () => { song.ready = true; song.player.setVolume(CFG.titleSongVolume ?? 25); if (song.want) song.player.playVideo(); },
+          onReady: () => { song.ready = true; song.player.setVolume(songVol()); if (song.want) song.player.playVideo(); },
           // the video refused to play here: hide the TV instead of showing a broken box
           onError: useSpotify,
         },
@@ -271,7 +281,7 @@
   $('title-song').addEventListener('click', e => e.stopPropagation());   // clicking the player shouldn't start the game
   function playTitleSong() {
     song.want = true;
-    if (song.ready) { song.player.setVolume(CFG.titleSongVolume ?? 25); song.player.seekTo(0, true); song.player.playVideo(); }
+    if (song.ready) { song.player.setVolume(songVol()); song.player.seekTo(0, true); song.player.playVideo(); }
   }
   function stopTitleSong() {
     song.want = false;

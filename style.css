@@ -671,6 +671,10 @@ body.touch .music-vol { bottom: 202px; }
 @keyframes wiggle { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 .title-song.spotify .title-song-screen { flex: none; height: 80px; min-height: 0; background: none; }
 .title-song.spotify iframe { border-radius: 12px; }
+/* the song's volume slider, under the TV */
+.title-vol { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 8px; color: var(--gold); }
+.title-vol input { flex: 1; margin: 0; height: 16px; accent-color: #f7c948; cursor: pointer; }
+.title-song.spotify .title-vol { display: none; }   /* Spotify's player has its own */
 
 /* ---------- the funky eye-patch ---------- */
 .patch-btn { position: absolute; bottom: 58px; }
