@@ -27,7 +27,7 @@
     // the title text lives only in the space above the characters' heads
     document.documentElement.style.setProperty('--top-h', Math.max(80, (XM.scene.charTop() - 4) * P) + 'px');
     // the ending: text in the dark band on top, the cozy room below it
-    endBand = Math.max(26, Math.min(H - 178, 100));   // only as tall as it can be while the room still fits below
+    endBand = Math.max(26, Math.min(H - 190, 100));   // only as tall as it can be while the room (and a little gap) still fits below
     document.documentElement.style.setProperty('--end-h', endBand * P + 'px');
   }
 
@@ -646,7 +646,7 @@
       world.draw(ctx, T);
       tickDialog(dt);
     } else if (state.screen === 'end') {
-      world.drawCozy(ctx, T, tickEnding(dt), endBand, true);   // waiting for midnight on the couch
+      world.drawCozy(ctx, T, tickEnding(dt), endBand + 12, true);   // waiting for midnight on the couch (a little gap under the button)
     } else if (state.screen === 'gifts') {
       world.drawCozy(ctx, T, -1, 'bottom');   // presents sit on the floor in front of everyone
     } else {

@@ -341,31 +341,31 @@ XM.world = (() => {
   }
 
   function makeCouch() {
-    // a comfy 3-seat couch: tufted back cushions, rolled arms, seat cushions, little wooden legs, pillows and a throw
+    // the couch seen from behind (it faces the TV over the fireplace): the tufted back, rolled arms,
+    // two pillows peeking over the top and a striped throw tossed over the back
     const c = mk(48, 26), g = c.getContext('2d');
     const col = '#3f7a5a', dark = '#2e5c43', light = '#559a73', lighter = '#6cb088';
     px(g, 2, 24, 44, 2, 'rgba(0,0,0,0.18)');
-    // back
-    px(g, 5, 0, 38, 1, INK); px(g, 4, 1, 40, 13, INK); px(g, 5, 1, 38, 12, col); px(g, 5, 1, 38, 2, light);
-    for (const x of [17, 30]) px(g, x, 3, 1, 9, dark);
-    for (const x of [11, 24, 37]) { px(g, x, 6, 1, 1, dark); px(g, x, 9, 1, 1, dark); }
-    // seat cushions
-    px(g, 6, 12, 36, 10, INK); px(g, 7, 12, 34, 4, lighter); px(g, 7, 16, 34, 5, col); px(g, 7, 20, 34, 1, dark);
-    px(g, 24, 12, 1, 9, dark); px(g, 7, 15, 34, 1, light);
-    // rolled arms
+    // pillows peeking over the top
+    px(g, 9, 0, 10, 5, INK); px(g, 10, 1, 8, 4, '#d93b45'); px(g, 11, 2, 6, 1, '#f7c948');
+    px(g, 30, 0, 10, 5, INK); px(g, 31, 1, 8, 4, '#b9a3e3'); px(g, 33, 2, 4, 1, '#ffffff');
+    // rolled arms at each end
     for (const ax of [0, 40]) {
-      px(g, ax, 6, 8, 17, INK); px(g, ax + 1, 7, 6, 15, col); px(g, ax + 1, 7, 6, 2, lighter); px(g, ax + 1, 9, 6, 1, light);
-      px(g, ax + 1, 19, 6, 3, dark); px(g, ax + 3, 11, 2, 1, dark);
+      px(g, ax, 8, 8, 16, INK); px(g, ax + 1, 9, 6, 14, col); px(g, ax + 1, 9, 6, 2, lighter); px(g, ax + 1, 11, 6, 1, light);
+      px(g, ax + 1, 20, 6, 3, dark);
     }
-    // base + legs
-    px(g, 2, 22, 44, 2, INK); px(g, 3, 22, 42, 1, dark);
+    // the back
+    px(g, 5, 3, 38, 21, INK); px(g, 6, 4, 36, 19, col); px(g, 6, 4, 36, 2, lighter); px(g, 6, 6, 36, 1, light);
+    for (const x of [18, 30]) px(g, x, 7, 1, 13, dark);
+    for (const x of [12, 24, 36]) { px(g, x, 10, 1, 1, dark); px(g, x, 15, 1, 1, dark); }
+    px(g, 6, 20, 36, 3, dark);
+    // a red and white throw over the back
+    px(g, 8, 3, 8, 16, INK); px(g, 9, 4, 6, 14, '#d94a55');
+    for (let y = 6; y < 18; y += 3) px(g, 9, y, 6, 1, '#f3eee6');
+    px(g, 9, 18, 1, 2, '#d94a55'); px(g, 12, 18, 1, 2, '#d94a55'); px(g, 14, 18, 1, 1, '#d94a55');
+    // base + little legs
+    px(g, 2, 22, 44, 2, INK);
     px(g, 4, 24, 2, 2, '#5a3a22'); px(g, 42, 24, 2, 2, '#5a3a22');
-    // pillows
-    px(g, 8, 6, 9, 8, INK); px(g, 9, 7, 7, 6, '#d93b45'); px(g, 10, 8, 5, 1, '#f7c948'); px(g, 10, 11, 5, 1, '#f7c948');
-    px(g, 31, 6, 9, 8, INK); px(g, 32, 7, 7, 6, '#b9a3e3'); heart(g, 33, 8, '#ffffff');
-    // a cozy red-and-white throw over the left arm
-    px(g, 1, 7, 6, 12, '#d94a55'); for (let y = 9; y < 19; y += 3) px(g, 1, y, 6, 1, '#f3eee6'); px(g, 3, 7, 1, 12, '#f3eee6');
-    px(g, 1, 19, 1, 2, '#d94a55'); px(g, 4, 19, 1, 2, '#d94a55'); px(g, 6, 19, 1, 1, '#d94a55');
     return c;
   }
 
@@ -708,7 +708,7 @@ XM.world = (() => {
   function onRug(x, y) {
     const t = tile(x, y);
     if (t === 'u' || t === '+' || t === '}') return true;
-    return t === 'c' && [[0, -1], [0, 1], [-1, 0], [1, 0]].some(([dx, dy]) => tile(x + dx, y + dy) === 'u');
+    return 'c-'.includes(t) && [[0, -1], [0, 1], [-1, 0], [1, 0]].some(([dx, dy]) => tile(x + dx, y + dy) === 'u');
   }
   function makeDecor(t, tx, ty) {
     const FLOWER = ['#ff5a5f', '#f7c948', '#ff9ad5', '#b9a3e3', '#ffffff', '#ff8c42'];
@@ -986,17 +986,22 @@ XM.world = (() => {
       for (let y = 12; y < 26; y++) { const w = y < 18 ? 4 + Math.round((y - 12) / 3) : 6 - Math.max(0, Math.round((y - 23) * 1.2)); px(g, 8 - w, y, 2 * w, 1, INK); px(g, 9 - w, y, 2 * w - 2, 1, '#d93b45'); }
       px(g, 7, 17, 2, 4, '#2b1d2a'); px(g, 6, 18, 4, 2, '#2b1d2a'); px(g, 6, 23, 4, 1, '#2b2b2b');                                // sound hole + bridge
       px(g, 5, 14, 1, 3, '#ff7a85');
-    } else if (t === '1') {     // PC desk: glowing monitor, keyboard, RGB strip
+    } else if (t === '1') {     // PC desk from the side, against the wall: monitor glowing toward the chair, tower underneath
       C(16, 24);
-      px(g, 2, 1, 12, 10, INK); px(g, 3, 2, 10, 7, '#2a4fb8'); px(g, 4, 3, 5, 2, '#9ad0ff'); px(g, 4, 6, 8, 1, '#5bc0be'); px(g, 10, 3, 2, 2, '#f7c948');
-      px(g, 7, 11, 2, 2, INK);
-      px(g, 0, 12, 16, 3, INK); px(g, 1, 12, 14, 2, '#8b5a2b'); px(g, 3, 12, 7, 1, '#cfd6e0'); px(g, 12, 12, 2, 1, '#cfd6e0');
-      px(g, 1, 15, 14, 1, '#b04ad9'); px(g, 1, 15, 2, 7, INK); px(g, 13, 15, 2, 7, INK); px(g, 4, 16, 6, 3, '#6b4320');
-    } else if (t === '2') {     // gaming chair, seen from behind
-      C(16, 20);
-      px(g, 3, 0, 10, 12, INK); px(g, 4, 1, 8, 10, '#2b2b2b'); px(g, 6, 1, 1, 10, '#d93b45'); px(g, 9, 1, 1, 10, '#d93b45');
-      px(g, 2, 11, 12, 3, INK); px(g, 3, 12, 10, 1, '#2b2b2b');
-      px(g, 7, 14, 2, 3, '#55555f'); px(g, 3, 17, 10, 1, '#55555f'); px(g, 3, 18, 2, 1, INK); px(g, 11, 18, 2, 1, INK); px(g, 7, 18, 2, 1, INK);
+      px(g, 1, 0, 6, 10, INK); px(g, 2, 1, 3, 8, '#2b2b33'); px(g, 5, 1, 1, 8, '#9ad0ff'); px(g, 5, 2, 1, 2, '#ffffff');   // monitor, side on
+      px(g, 3, 9, 2, 3, INK); px(g, 1, 11, 6, 1, INK);                                                                    // its stand
+      px(g, 6, 11, 3, 1, 'rgba(154,208,255,0.6)');                                                                          // screen glow on the desk
+      px(g, 8, 10, 5, 2, INK); px(g, 9, 10, 3, 1, '#cfd6e0'); px(g, 14, 10, 2, 2, INK);                                   // keyboard, mouse
+      px(g, 0, 12, 16, 3, INK); px(g, 1, 12, 14, 2, '#8b5a2b'); px(g, 1, 12, 14, 1, '#a8733f');                          // desktop
+      px(g, 1, 15, 2, 8, INK); px(g, 13, 15, 2, 8, INK);                                                                  // legs
+      px(g, 4, 15, 7, 8, INK); px(g, 5, 16, 5, 6, '#2b2b33'); px(g, 9, 16, 1, 6, '#b04ad9'); px(g, 6, 17, 2, 2, '#5bc0be');   // the tower, RGB and all
+    } else if (t === '2') {     // gaming chair from the side, turned toward the desk
+      C(16, 24);
+      px(g, 10, 0, 5, 16, INK); px(g, 11, 1, 3, 14, '#2b2b2b'); px(g, 12, 1, 1, 14, '#d93b45'); px(g, 11, 2, 3, 2, '#3a3a44');   // tall back + headrest
+      px(g, 2, 13, 13, 4, INK); px(g, 3, 14, 11, 2, '#2b2b2b'); px(g, 3, 14, 11, 1, '#d93b45');                                 // seat
+      px(g, 4, 9, 7, 2, INK); px(g, 5, 9, 5, 1, '#3a3a44'); px(g, 8, 11, 2, 2, INK);                                             // armrest
+      px(g, 7, 17, 2, 4, '#55555f'); px(g, 2, 21, 12, 1, '#55555f');                                                             // gas lift + base
+      px(g, 2, 22, 2, 2, INK); px(g, 7, 22, 2, 2, INK); px(g, 12, 22, 2, 2, INK);                                                // wheels
     } else if (t === '3') {     // fridge with magnets and a photo
       C(16, 30);
       px(g, 1, 0, 14, 29, INK); px(g, 2, 1, 12, 27, '#f0f2f6'); px(g, 2, 10, 12, 1, '#b8c0cc');
@@ -1329,22 +1334,31 @@ XM.world = (() => {
         px(g, X + 1, Y + 3, 5, 22, theme.curtain[0]); px(g, X + 26, Y + 3, 5, 22, theme.curtain[0]);
         px(g, X + 1, Y + 3, 30, 3, theme.curtain[1]);
       } else if (isTopLeft(tx, ty, 'h')) {
-        px(g, X + 1, Y + 8, 30, 24, INK); px(g, X + 2, Y + 9, 28, 23, '#a04a3a');
-        for (let y = 12; y < 32; y += 4) {
-          px(g, X + 2, Y + y, 28, 1, '#7e3328');
-          for (let x = 2 + ((y / 4) % 2) * 4; x < 30; x += 8) px(g, X + x, Y + y - 3, 1, 3, '#7e3328');
+        // a big brick fireplace (4 wide), with the TV mounted on the chimney above the mantel
+        const W = 64;
+        px(g, X, Y, W, 45, INK); px(g, X + 1, Y + 1, W - 2, 44, '#a04a3a');
+        for (let y = 4; y < 45; y += 4) {
+          px(g, X + 1, Y + y, W - 2, 1, '#7e3328');
+          for (let x = 2 + ((y / 4) % 2) * 4; x < W - 1; x += 8) px(g, X + x, Y + y - 3, 1, 3, '#7e3328');
         }
-        px(g, X + 8, Y + 16, 16, 16, INK); px(g, X + 9, Y + 17, 14, 15, '#1e1418');
-        px(g, X - 1, Y + 6, 34, 4, WOOD); px(g, X - 1, Y + 6, 34, 1, '#8b5a2b');
-        for (let x = 0; x < 32; x += 2) px(g, X + x, Y + 10, 2, 1, '#2f7d52');
-        stocking(g, X + 3, Y + 11, '#d93b45'); stocking(g, X + 24, Y + 11, '#3f9d5d');
-        px(g, X + 11, Y + 2, 2, 4, '#f4f8ff'); px(g, X + 11, Y + 1, 2, 1, '#f7c948');
-        px(g, X + 19, Y + 2, 2, 4, '#f4f8ff'); px(g, X + 19, Y + 1, 2, 1, '#f7c948');
+        px(g, X + 13, Y + 2, 38, 20, INK); px(g, X + 15, Y + 4, 34, 16, '#1a2030'); px(g, X + 16, Y + 5, 6, 1, '#2e3850'); px(g, X + 47, Y + 20, 1, 1, '#d93b45');
+        px(g, X - 2, Y + 23, W + 4, 4, WOOD); px(g, X - 2, Y + 23, W + 4, 1, '#8b5a2b'); px(g, X - 2, Y + 26, W + 4, 1, INK);
+        for (let x = -2; x < W + 2; x += 2) px(g, X + x, Y + 27, 2, 1, '#2f7d52');
+        px(g, X + 3, Y + 19, 2, 4, '#f4f8ff'); px(g, X + 3, Y + 18, 2, 1, '#f7c948');
+        px(g, X + 59, Y + 19, 2, 4, '#f4f8ff'); px(g, X + 59, Y + 18, 2, 1, '#f7c948');
+        stocking(g, X + 4, Y + 28, '#d93b45'); stocking(g, X + 52, Y + 28, '#3f9d5d');
+        px(g, X + 18, Y + 29, 28, 16, INK); px(g, X + 19, Y + 30, 26, 15, '#1e1418');
+        px(g, X - 2, Y + 44, W + 4, 4, '#8a8a96'); px(g, X - 2, Y + 44, W + 4, 1, '#b0b0bc'); px(g, X - 2, Y + 47, W + 4, 1, INK);   // stone hearth
         // warm glow on the floor in front of it
-        for (let dy = -8; dy <= 8; dy++) for (let dx = -22; dx <= 22; dx++) {
-          if ((dx / 22) ** 2 + (dy / 8) ** 2 < 1 && (dx + dy) % 2 === 0) px(g, X + 16 + dx, Y + 38 + dy, 1, 1, 'rgba(255,170,80,0.16)');
+        for (let dy = -8; dy <= 8; dy++) for (let dx = -26; dx <= 26; dx++) {
+          if ((dx / 26) ** 2 + (dy / 8) ** 2 < 1 && (dx + dy) % 2 === 0) px(g, X + 32 + dx, Y + 56 + dy, 1, 1, 'rgba(255,170,80,0.16)');
         }
-        spots.fire = { x: X, y: Y };
+        spots.fire = { x: X + 16, y: Y + 13 };
+        // the movie goes in the TV up here
+        if (spots.put) {
+          spots.put.tv = { x: X + 16, y: Y + 14 };
+          spots.things.push({ type: 'putaway', spot: 'tv', x: X + 32, y: Y + 3 * TS + 6, bubbleY: Y + 24, box: [X, Y, X + W, Y + 3 * TS] });
+        }
       }
     }
   }
@@ -1377,7 +1391,7 @@ XM.world = (() => {
       if (SKIP.has(s.type)) continue;
       const b = s.type === 'keeper' ? [0, spots.keeper.y - 4, 0, spots.keeper.y - 2] : s.box || [s.x - 8, s.y - 20, s.x + 8, s.y - 4];
       let top = Infinity;
-      for (const [x0, x1, bot, tp] of tops) if (s.x >= x0 + 1 && s.x <= x1 - 1 && bot > b[1] + 2 && bot <= b[3] + 4) top = Math.min(top, tp);
+      for (const [x0, x1, bot, tp] of tops) if (s.x >= x0 && s.x <= x1 && bot > b[1] + 2 && bot <= b[3] + 4) top = Math.min(top, tp);
       if (top < Infinity) s.bubbleY = top - (s.type === 'fan' ? 7 : s.type === 'keeper' ? 4 : 3);   // fans wave glow sticks; keepers bob
     }
     const gt = spots.things.find(s => s.type === 'gacha');
@@ -1502,7 +1516,7 @@ XM.world = (() => {
         } else if (indoor && DECOR.includes(t)) {
           if (kind === 'home') {
             // spots where things from town get put away (any order)
-            const put = (spot, box) => { spots.put[spot] = { x: X, y: Y }; spots.things.push({ type: 'putaway', spot, x: X + 8, y: Y + TS + 6, bubbleY: Y - 16, box }); };
+            const put = (spot, box) => { spots.put[spot] = { x: X, y: Y }; spots.things.push({ type: 'putaway', spot, x: (box[0] + box[2]) / 2, y: Y + TS + 6, bubbleY: Y - 16, box }); };
             if (t === '0') put('bowl', [X - TS, Y, X + TS, Y + TS]);
             else if (t === '4') put('kitchen', [X, Y, X + 3 * TS, Y + TS]);
             else if (t === '>' && tile(tx - 1, ty) !== '>') put('tv', [X, Y, X + 2 * TS, Y + TS]);
@@ -1538,13 +1552,13 @@ XM.world = (() => {
     }
     // at home, nearly everything has a line when he looks at it (story.homeLook, then story.look)
     if (kind === 'home') {
-      const HL = { ...LOOKS, ...(STORY.homeLook || {}) }, done = new Set();
+      const HL = STORY.homeLook || {}, done = new Set();
       for (let ty = 0; ty < MH; ty++) for (let tx = 0; tx < MW; tx++) {
         const t = tile(tx, ty);
         if (done.has(tx + ',' + ty) || !HL[t] || !SOLID.has(t) || t === 'G') continue;
         const box = blobBox(tx, ty, t);   // each separate thing gets its own line (every plant, lamp, chair...)
         for (let y = box[1] / TS; y < box[3] / TS; y++) for (let x = box[0] / TS; x < box[2] / TS; x++) done.add(x + ',' + y);
-        const tall = t === 'X' ? 34 : t === 'h' ? -2 : 16;
+        const tall = t === 'X' ? 34 : t === 'h' ? -24 : 16;
         spots.things.push({ type: 'look', look: t, home: true, i: tx + ty, x: (box[0] + box[2]) / 2, y: box[3] + 4, bubbleY: box[1] - tall, pen: 1, box });
       }
     }
@@ -2177,6 +2191,7 @@ XM.world = (() => {
     // bubbles on top
     if (secret && secret.phase === 'run' && secret.t < 1.6) bubble(c, dog.x, dog.y - 24, t, '!');
     if (target) bubble(c, target.x, target.bubbleY, t, 'F');
+    for (const s of spots.things) if (s.type === 'putaway' && canPut(s.spot) && target !== s) bubble(c, s.x, s.bubbleY, t, '!');
     if (dog.heartT > 0 && dog.area === area.key) bubble(c, dog.x, dog.y - 24, t, 'heart');
     else if (dog.sniff && !(target && target.type === 'dog')) bubble(c, dog.x, dog.y - 24, t, '!');
     // shopkeepers with an errand waiting for him
@@ -2185,6 +2200,13 @@ XM.world = (() => {
     if (spots.girl && found >= api.total && api.allPut() && !(target && target.type === 'girl')) bubble(c, spots.girl.x, spots.girl.y - frameOf('girl', 0, false).height - 3, t, '!');
   };
 
+  // Christine from behind: her long hair down her back, under the Santa hat
+  const GIRL_BACK = (() => {
+    const r = XM.SPR.girl.rows.slice();
+    for (let y = 6; y <= 13; y++) r[y] = '.KAAAAAAAAAAAAK.';
+    r[14] = '.KKAAAAAAAAAAKK.';
+    return XM.rowsToCanvas(r, XM.PAL.girl);
+  })();
   // ---------- the cozy ending: by the fire, waiting for midnight ----------
   // fw = seconds since midnight (or -1 before it)
   api.drawCozy = (c, t, fw, band, onCouch) => {
@@ -2212,27 +2234,23 @@ XM.world = (() => {
     const turned = fw >= 0.6, step = fw < 0 ? 0 : Math.max(0, Math.min(1, (fw - 0.6) / 0.8)), kissing = step >= 1;
     // the ending: the two of them on the couch and Lenny curled up in his bed; the presents: standing by the fire
     const couchP = onCouch && a.props.find(p => p.img === ART.couch), bedP = onCouch && a.props.find(p => p.bed);
-    const seatY = couchP ? couchP.y - 8 : 0;   // where they sit on the cushions
-    const sitCX = couchP ? couchP.x + 24 : 128 + OX, feetY = couchP ? seatY + 6 : 62, gap = couchP ? 17 : 19, move = couchP ? 3 : 4;
+    // (on the couch they face the TV, so we see the backs of their heads over the back of the couch)
+    const sitCX = couchP ? couchP.x + 24 : 128 + OX, feetY = couchP ? couchP.y - 14 : 62, gap = couchP ? 17 : 19, move = couchP ? 3 : 4;
     const boy = { x: sitCX - Math.floor(gap / 2) + Math.round(step * move), y: feetY }, girl = { x: sitCX + Math.ceil(gap / 2) - Math.round(step * move), y: feetY };
     const pup = bedP ? { x: bedP.x + 12, y: bedP.y - 6 } : { x: 128 + OX, y: 76 };
     // sitting: only the part above the cushion shows, with little legs hanging over the front
     // (their legs are their own front-facing feet, tucked right under them, even while they turn to kiss)
-    const seated = (draw, x, front) => {
-      if (!couchP) return draw();
-      c.save(); c.beginPath(); c.rect(0, 0, viewW, Math.round(seatY - cam.y)); c.clip(); draw(); c.restore();
-      const sx = Math.round(x - cam.x), sy = Math.round(seatY - cam.y), H = front.height, W = front.width;
-      c.drawImage(front, 0, H - 5, W, 5, sx - Math.floor(W / 2), sy - 1, W, 5);
-    };
-    const sortY = couchP ? couchP.y + 1 : null;
+    const seated = draw => draw();
+    const sortY = couchP ? couchP.y - 1 : null;   // drawn before the couch, which covers them from the shoulders down
     items.push({ y: sortY || boy.y, draw: () => seated(() => {
       const A = api.eyepatch ? BOY_PATCH : BOY;
-      const img = turned ? (kissing && !api.eyepatch ? KISS.boyShut : A.right[0]) : (t % 3.3 < 0.15 ? A.blink : A.down[0]);
+      const img = turned ? (kissing && !api.eyepatch ? KISS.boyShut : A.right[0]) : couchP ? A.up[0] : (t % 3.3 < 0.15 ? A.blink : A.down[0]);
       const x = Math.round(boy.x - cam.x), y = Math.round(boy.y - cam.y);
       if (!couchP) px(c, x - 5, y - 2, 10, 2, 'rgba(0,0,0,0.15)');
       c.drawImage(img, x - 8, y - img.height);
     }, boy.x, (api.eyepatch ? BOY_PATCH : BOY).down[0]) });
     items.push({ y: sortY || girl.y, draw: () => seated(() => {
+      if (!turned && couchP) { const x = Math.round(girl.x - cam.x), y = Math.round(girl.y - cam.y); return c.drawImage(GIRL_BACK, x - 8, y - GIRL_BACK.height); }
       if (!turned) return drawNpc(c, 'girl', girl, t, false, false);
       const img = kissing ? KISS.girlShut : KISS.girl;
       const x = Math.round(girl.x - cam.x), y = Math.round(girl.y - cam.y);

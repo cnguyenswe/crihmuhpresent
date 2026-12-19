@@ -196,7 +196,6 @@ window.GAME_CONFIG = {
     // Talking to her once everything is found: he hands over her gifts, then she gives him his
     home: [
       { who: "girl", text: "You're home! Merry Christmas!" },
-      { who: "dog", text: "WOOF WOOF! ({dog} is so happy you're both home)" },
       { who: "boy", text: "Merry Christmas, my love! I got you some things..." },
       { label: "FOR {girl}", text: "A dozen red roses!", item: "roses" },
       { who: "girl", text: "They're so pretty!! Thank you!" },
@@ -262,31 +261,11 @@ window.GAME_CONFIG = {
     // things to look at inside the house (F). The ones he puts stuff into are written for after it's put away.
     homeLook: {
       "3": [{ who: "boy", text: "The fridge. Mostly leftovers and hot sauce." }],
-      "4": [{ who: "boy", text: "The pizza's baking. Must... not... open... the oven." }],
-      "5": [{ who: "boy", text: "The kitchen counter. Clean, for once." }],
-      "6": [{ who: "boy", text: "Dumbbells. Christmas calories don't stand a chance." }],
-      "8": [{ who: "boy", text: "The cable machine. Best thing I ever bought." }],
-      "9": [{ who: "boy", text: "Bookshelves. Manga on top, everything else on the bottom." }],
-      ">": [{ who: "boy", text: "The Grinch is all queued up for movie night. His heart's about to grow three sizes." }],
-      "c": [{ who: "boy", text: "The couch. Best seat in the house... when {dog} isn't hogging it." }],
-      "}": [{ who: "boy", text: "Popcorn's ready for movie night. Don't tell {girl} I already ate some." }],
-      "{": [{ who: "boy", text: "Fresh bread for Christmas breakfast. Breakfast hits different on Christmas." }],
-      ":": [{ who: "boy", text: "Our dinner chairs. {dog} always tries to sit in one." }],
-      "0": [{ who: "boy", text: "{dog}'s food bowl, all filled up. And his candy cane chew, for later." }],
-      ";": [{ who: "boy", text: "{dog}'s water bowl. He's a very messy drinker." }],
-      "P": [{ who: "boy", text: "Ziggy's spinning. Bowie on Christmas Eve. Perfect." }],
-      "%": [{ who: "boy", text: "My records. The Dir En Grey CD fits right in." }],
-      "J": [{ who: "boy", text: "My game shelf. I'll finish them all someday. Someday." }],
       "X": [{ who: "boy", text: "Our Christmas tree. We decorated it together. Every ornament has a story." }],
-      "h": [{ who: "boy", text: "The fireplace. Warm, crackly, perfect." }],
-      "[": [{ who: "boy", text: "A cozy little lamp. Perfect reading light." }],
-      "]": [{ who: "boy", text: "My bench. Chest day after Christmas. Probably." }],
-      "(": [{ who: "boy", text: "The comfy chair. Best spot for listening to records." }],
-      "<": [{ who: "boy", text: "The coat rack. My scarf is still a little snowy." }],
+      "h": [{ who: "boy", text: "The fire's crackling and the TV's right above it. Best spot in the house." }],
+      "c": [{ who: "boy", text: "The couch, aimed right at the TV. Movie night HQ... when {dog} isn't hogging it." }],
       "-": [{ who: "boy", text: "{dog}'s toy basket. Half of these squeak. All of them are destroyed." }],
-      "p": [{ who: "boy", text: "A little plant. It's still alive. I'm very proud of us." }],
-      "t": [{ who: "boy", text: "Candles. It smells like cinnamon in here." }],
-      "2": [{ who: "boy", text: "My gaming chair. Very ergonomic. Very comfy." }],
+      "<": [{ who: "boy", text: "The coat rack. My scarf is still a little snowy." }],
     },
     // putting things away at home (any order)
     putaway: {
