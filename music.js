@@ -110,7 +110,9 @@ XM.music = (() => {
     },
   };
 
-  const VOL = 0.5;   // background music at half volume (sound effects stay as they are)
+  // the music's own volume (the slider by the music button; sound effects stay as they are). Starts at half.
+  let VOL = Math.min(1, Math.max(0, parseFloat(localStorage.getItem('xmas-music-vol') ?? '0.5')));
+  if (isNaN(VOL)) VOL = 0.5;
   let ctx = null, master = null, timer = null, song = null, voices = [];
   // the town playlist: every carol once, in a shuffled order, then reshuffle (never the same one twice in a row)
   const TOWN = ['jingle', 'deck', 'wish', 'joy', 'wenceslas'];
@@ -189,5 +191,10 @@ XM.music = (() => {
     localStorage.setItem('xmas-music-muted', m ? '1' : '0');
     if (master) master.gain.setTargetAtTime(m ? 0 : VOL, ctx.currentTime, 0.05);
   }
-  return { play, stop, toggle: () => setMuted(!muted), get muted() { return muted; } };
+  function setVolume(v) {
+    VOL = v;
+    localStorage.setItem('xmas-music-vol', String(v));
+    if (master && !muted) master.gain.setTargetAtTime(v, ctx.currentTime, 0.05);
+  }
+  return { play, stop, setVolume, toggle: () => setMuted(!muted), get muted() { return muted; }, get volume() { return VOL; } };
 })();

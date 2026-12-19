@@ -633,6 +633,15 @@
   }
   $('music-btn').addEventListener('click', e => { e.stopPropagation(); toggleMusic(); $('music-btn').blur(); });
   updateMusicBtn();
+  // the volume slider: drag it to set how loud the music is (all the way left is silent)
+  const vol = $('music-vol');
+  vol.value = Math.round(XM.music.volume * 100);
+  vol.addEventListener('input', () => {
+    XM.music.setVolume(vol.value / 100);
+    if (XM.music.muted && vol.value > 0) toggleMusic();   // turning it up switches the music back on
+  });
+  for (const ev of ['click', 'pointerdown', 'keydown']) vol.addEventListener(ev, e => e.stopPropagation());   // (so it doesn't also skip dialog or move him)
+  vol.addEventListener('change', () => vol.blur());
 
   // ============ the cozy ending ============
   const ending = { t: 0, midnight: false, booms: 0 };

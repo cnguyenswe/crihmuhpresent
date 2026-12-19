@@ -470,6 +470,21 @@ body.touch .f-btn { display: grid; }
 .music-btn svg { width: 12px; height: 14px; display: block; }
 #title-screen.active ~ .music-btn, #end-screen.active ~ .music-btn { top: 14px; bottom: auto; }
 body.touch .music-btn { bottom: 196px; }   /* above the d-pad */
+/* the music volume slider, right next to the music button */
+.music-vol {
+  position: fixed;
+  left: 100px;
+  bottom: 20px;
+  z-index: 20;
+  width: clamp(70px, 9vw, 110px);
+  height: 18px;
+  margin: 0;
+  accent-color: #f7c948;
+  cursor: pointer;
+}
+#title-screen.active ~ .music-vol { display: none; }
+#end-screen.active ~ .music-vol { top: 20px; bottom: auto; }
+body.touch .music-vol { bottom: 202px; }
 
 
 /* ---------- gacha capsule ---------- */
