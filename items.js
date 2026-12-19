@@ -186,6 +186,22 @@ XM.ITEMS = (() => {
     } },
 
     // a DVD of The Nightmare Before Christmas (my own little cover: moon, hill, pumpkins in Santa hats)
+    vinyl: { name: 'VINYL RECORDS', draw(g) {
+      // record peeking out of the back sleeve
+      dot(g, 22, 12, 9, INK); dot(g, 22, 12, 8, '#1e1a22');
+      for (const r of [6, 4]) for (let a = 0; a < 6.28; a += 0.4) px(g, Math.round(22 + Math.cos(a) * r), Math.round(12 + Math.sin(a) * r), 1, 1, '#3a3440');
+      dot(g, 22, 12, 2, '#d93b45'); px(g, 22, 12, 1, 1, INK);
+      // back sleeve: Dir En Grey, dark and moody
+      px(g, 3, 2, 18, 18, INK); px(g, 4, 3, 16, 16, '#1a1418');
+      for (let y = 5; y < 17; y++) px(g, 7 + (y % 3), y, 1, 1, '#7a1a24');
+      dot(g, 12, 10, 3, '#a4202e'); px(g, 11, 9, 2, 2, '#1a1418');
+      px(g, 5, 15, 13, 2, '#d0c8cc'); px(g, 6, 15, 2, 1, '#1a1418'); px(g, 10, 15, 2, 1, '#1a1418'); px(g, 14, 16, 2, 1, '#1a1418');
+      // front sleeve: David Bowie, white with a red and blue lightning bolt
+      px(g, 9, 11, 20, 20, INK); px(g, 10, 12, 18, 18, '#f4f0e6');
+      const BOLT = [[19, 13], [18, 14], [17, 15], [16, 16], [15, 17], [14, 18], [15, 19], [16, 19], [17, 19], [18, 19], [17, 20], [16, 21], [15, 22], [14, 23], [13, 24], [12, 25]];
+      for (const [x, y] of BOLT) { px(g, x, y, 3, 1, '#d93b45'); px(g, x + 2, y, 1, 1, '#4a7ad9'); }
+      px(g, 11, 28, 16, 1, '#e0d8cc');
+    } },
     movie: { name: 'MOVIE NIGHT DVD', draw(g) {
       px(g, 5, 1, 22, 30, INK); px(g, 6, 2, 20, 28, '#141a3a');
       px(g, 6, 2, 2, 28, '#2b2b2b');                                   // spine

@@ -6,8 +6,8 @@ XM.world = (() => {
   let MAP, MW, MH;           // the area you're in right now (the town, or inside home)
   const TS = 16;
   // Lenny's spot (D) is walkable: he leaves it! Lower-case w v h | _ = c are inside home.
-  const SOLID = new Set('THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIEQC');   // the door mat (=) is the way out
-  const DECOR = 'bodnpytagijszeqJMNBAUVYRLIE';   // shop things (see map.js)
+  const SOLID = new Set('THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIEQC%P');   // the door mat (=) is the way out
+  const DECOR = 'bodnpytagijszeqJMNBAUVYRLIE%P';   // shop things (see map.js)
   const DOG_RUN = 105;       // how fast Lenny runs out to meet you
   const DOG_GAP = 16;        // how far behind you he trots
   const SNIFF = 60;          // how close a present has to be for Lenny to smell it
@@ -472,6 +472,7 @@ XM.world = (() => {
     cards:    { wall: '#e6e1f5', stripe: '#d8d0ee', panel: '#4a3a7a', floor: 'tile', tile: ['#f0eef8', '#dcd6ee'], curtain: ['#3f4fa8', '#2f3c88'], sign: '#4a3a7a' },
     games:    { wall: '#dff0ff', stripe: '#cde4fa', panel: '#2f5fa8', floor: 'tile', tile: ['#f4f7ff', '#dde6f6'], curtain: ['#f7c948', '#e0a93a'], sign: '#2f5fa8' },
     pets:     { wall: '#e4f4ee', stripe: '#d2ebe1', panel: '#2f8a7a', floor: 'wood', fl: ['#d8b483', '#bf9763', '#e6c597'], curtain: ['#f08a24', '#d06a10'], sign: '#2f8a7a' },
+    music:    { wall: '#efe4d6', stripe: '#e2d3c0', panel: '#2b2b3a', floor: 'tile', tile: ['#f2ebe0', '#ddd0bd'], curtain: ['#7d50b8', '#5a3a8a'], sign: '#2b2b3a' },
     movies:   { wall: '#e9e2f2', stripe: '#dcd2ea', panel: '#3a2f5a', floor: 'tile', tile: ['#efeaf6', '#ddd4ea'], curtain: ['#d93b45', '#a8283a'], sign: '#3a2f5a' },
     blindbox: { wall: '#fde4ef', stripe: '#f9d2e4', panel: '#b46aa0', floor: 'tile', tile: ['#ffffff', '#f1e6f7'], curtain: ['#9b6bd6', '#7d50b8'], sign: '#9b6bd6' },
   };
@@ -717,6 +718,26 @@ XM.world = (() => {
       px(g, 11, 4, 3, 2, '#f4f0e6'); px(g, 10, 3, 1, 1, '#f4f0e6'); px(g, 10, 6, 1, 1, '#f4f0e6');
       px(g, 1, 7, 14, 7, INK); px(g, 2, 8, 12, 5, '#c98a4a');
       for (let x = 3; x < 14; x += 3) px(g, x, 8, 1, 5, '#a0623a');
+    } else if (t === '%') {     // wall rack of vinyl records
+      C(16, 26);
+      px(g, 0, 0, 16, 24, INK); px(g, 1, 1, 14, 22, '#3a2a22');
+      for (const sy of [7, 14, 21]) px(g, 1, sy, 14, 2, '#6b4a32');
+      const SLEEVE = ['#d93b45', '#2b2b2b', '#f7c948', '#4a7ad9', '#f4f0e6', '#7d50b8', '#3f9d5d', '#f08a24'];
+      [1, 8, 15].forEach((sy, row) => {
+        for (let i = 0; i < 6; i++) {
+          const x = 2 + i * 2, col = SLEEVE[Math.floor(hash(tx * 7 + i, ty * 3 + row) * SLEEVE.length)];
+          px(g, x, sy, 2, 6, col); px(g, x, sy, 1, 6, 'rgba(0,0,0,0.25)');
+        }
+      });
+      px(g, 5, 2, 6, 4, INK); px(g, 6, 3, 4, 2, '#2b2b2b'); px(g, 7, 3, 2, 2, '#d93b45');   // one record on display
+    } else if (t === 'P') {     // record player on a little stand
+      C(16, 20);
+      px(g, 1, 6, 14, 12, INK); px(g, 2, 7, 12, 10, '#8a5a3a'); px(g, 2, 12, 12, 1, '#6b4232');
+      px(g, 4, 14, 3, 2, '#6b4232'); px(g, 9, 14, 3, 2, '#6b4232');
+      px(g, 0, 2, 16, 5, INK); px(g, 1, 3, 14, 3, '#c98a4a');
+      px(g, 2, 1, 9, 4, INK); px(g, 3, 2, 7, 2, '#1e1a22'); px(g, 6, 2, 1, 2, '#d93b45');   // spinning record
+      px(g, 12, 0, 1, 4, '#d0d0d0'); px(g, 11, 3, 2, 1, '#d0d0d0');                        // tone arm
+      tree = null;
     } else if (t === 'V') {     // shelf of movies
       C(16, 26);
       px(g, 0, 0, 16, 24, INK); px(g, 1, 1, 14, 22, '#e6e0f0');
@@ -758,6 +779,7 @@ XM.world = (() => {
     flowers:  { base: 'girl', pal: { A: '#a4462c', Q: '#5fa86a', M: '#ff9ad5' } },
     cafe:     { base: 'boy',  pal: { H: '#1e1a1a', F: '#1e1a1a', G: '#7a4a2a', R: '#3f7a5a' } },
     blindbox: { base: 'girl', pal: { A: '#2b2b2b', Q: '#9b6bd6', M: '#f7c948' } },
+    music:    { base: 'boy',  pal: { H: '#2b2b2b', F: '#2b2b2b', G: '#2b2b3a', R: '#d93b45' } },
     movies:   { base: 'boy',  pal: { H: '#3a2a20', F: '#3a2a20', G: '#3a2f5a', R: '#f7c948' } },
     pets:     { base: 'girl', pal: { A: '#e0a93a', Q: '#2f8a7a', M: '#f08a24' } },
     cards:    { base: 'boy',  pal: { H: '#2b2b2b', F: '#2b2b2b', G: '#4a3a7a', R: '#f7c948' } },

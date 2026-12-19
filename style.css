@@ -257,6 +257,36 @@ body.touch .keys-hint { display: none; }
 .dialog.done .more { visibility: visible; }
 
 /* phone controls (shown on touch screens) */
+/* inventory bar, bottom middle (top middle on phones, out of the way of the buttons) */
+.inventory {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 5px;
+  padding: 6px;
+  background: rgba(43, 29, 42, 0.75);
+  box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink);
+  pointer-events: none;
+}
+.inventory:empty { display: none; }
+.inv-slot {
+  width: clamp(22px, 3.4vw, 38px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.16);
+}
+.inv-slot.full { background: rgba(255, 246, 200, 0.16); box-shadow: inset 0 0 0 2px var(--gold); }
+.inv-slot canvas { width: 84%; height: 84%; image-rendering: pixelated; }
+.inv-slot.new { animation: inv-pop 0.5s ease-out; }
+@keyframes inv-pop { 0% { transform: scale(0.3); } 60% { transform: scale(1.3); } 100% { transform: scale(1); } }
+#game-screen.talking .inventory { display: none; }
+body.touch .inventory { bottom: auto; top: 62px; gap: 3px; padding: 4px; }
+body.touch .inv-slot { width: clamp(18px, 6.5vw, 30px); }
+
 .dpad, .f-btn { display: none; }
 body.touch .dpad,
 body.touch .f-btn { display: grid; }

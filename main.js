@@ -113,6 +113,7 @@
     who.className = 'who ' + (line.who || 'gift');
     who.style.display = label ? '' : 'none';
     showItem(line.item);
+    if (line.inv) addToInv(line.inv);
     dlg.full = fill(line.text);
     dlg.shown = 0;
     $('dlg-text').textContent = '';
@@ -139,6 +140,28 @@
 
   // ============ game flow ============
   function updateHud() { $('count').textContent = `${world.found}/${world.total}`; }
+
+  // the inventory bar: one slot per thing to pick up, filled in as he gets them
+  const inv = [];
+  function renderInv(popLast) {
+    const el = $('inventory');
+    el.innerHTML = '';
+    for (let i = 0; i < world.total; i++) {
+      const slot = document.createElement('div');
+      slot.className = 'inv-slot';
+      if (inv[i]) {
+        slot.classList.add('full');
+        if (popLast && i === inv.length - 1) slot.classList.add('new');
+        const c = document.createElement('canvas');
+        c.width = c.height = 32;
+        c.getContext('2d').drawImage(XM.ITEMS.canvas(inv[i]), 0, 0);
+        slot.title = XM.ITEMS.nameOf(inv[i]);
+        slot.appendChild(c);
+      }
+      el.appendChild(slot);
+    }
+  }
+  function addToInv(key) { inv.push(key); renderInv(true); }
 
   // shops: the H buildings are 'shop0', 'shop1', ... in map order
   const placeOf = key => (key && key.startsWith('shop') ? story.shops[+key.slice(4)] : null);
@@ -212,6 +235,8 @@
     XM.music.play('jingle');
     world.reset();
     updateHud();
+    inv.length = 0;
+    renderInv();
     show('game', () => say(story.intro));
   }
 
@@ -221,7 +246,7 @@
     if (r.type === 'present') {
       updateHud();
       const msg = story.smallPresents[r.k - 1] || 'A little present!';
-      const lines = [{ label: `PRESENT ${r.n}/${world.total}`, text: msg, item: 'present' }];
+      const lines = [{ label: `PRESENT ${r.n}/${world.total}`, text: msg, item: 'present', inv: 'present' }];
       if (world.found >= world.total) lines.push(...story.allFound);
       say(lines);
     } else if (r.type === 'enter') {
@@ -235,7 +260,7 @@
         updateHud();
         const lines = [
           ...keeperLines(place.lines, place),
-          { label: `PRESENT ${r.n}/${world.total}`, text: place.gift, item: place.item || 'present' },
+          { label: `PRESENT ${r.n}/${world.total}`, text: place.gift, item: place.item || 'present', inv: place.item || 'present' },
           ...keeperLines(place.got || [], place),
         ];
         if (world.found >= world.total) lines.push(...story.allFound);
@@ -281,7 +306,7 @@
     setTimeout(() => {
       $('capsule').classList.add('hidden');
       const lines = [
-        { label: `PRESENT ${capsule.n}/${world.total}`, text: story.gachaPrize, item: 'luckybun' },
+        { label: `PRESENT ${capsule.n}/${world.total}`, text: story.gachaPrize, item: 'luckybun', inv: 'luckybun' },
         ...story.gachaGot,
       ];
       if (world.found >= world.total) lines.push(...story.allFound);

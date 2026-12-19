@@ -872,3 +872,5 @@ window.SPRITES.keepers = {
   }
  }
 };
+// the record store clerk
+window.SPRITES.keepers.music = {"rows": ["................", ".......KK.......", "......KWWK......", "....KKKWWKKK....", "...KYYYYYYYYK...", "..KYYYYYYYYYYK..", "..KWWWWWWWWWWK..", ".KHHSSSSSSSSHHK.", ".KHSSEWSSEWSSHK.", ".KHSSEESSEESSHK.", ".KHSPSSSSSSPSHK.", ".KHHKSSKKSSKHHK.", ".KHHHKSSSSKHHHK.", ".KHHCKKKKKKCHHK.", "..KCCXXXXXXCCK..", ".KCCCKXXXXKCCCK.", ".KCCKCCXCCCKCCK.", ".KCCKCCXCCCKCCK.", ".KSSKCCCCCCKSSK.", "..KKKCCCCCCKKK..", "....KBBBBBBK....", "....KBBKKBBK....", "...KbbbKKbbbK...", "...KKKKKKKKKK..."], "blink": {"8": ".KHSSSSSSSSSSHK.", "9": ".KHSSKKSSKKSSHK."}, "pal": {"H": "#2b2b2b", "S": "#f5d5b8", "C": "#2b2b3a", "X": "#d93b45", "Y": "#2b2b2b", "W": "#d93b45", "B": "#3a3a4a", "b": "#2b1d2a"}};

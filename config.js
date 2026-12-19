@@ -58,7 +58,7 @@ window.GAME_CONFIG = {
     //   after: what they say if he talks to them again
     //   item:  the pixel picture that pops up (drinks, roses, bread, pizza, skullpanda, present, treats)
     // The buildings, in map order (top to bottom). kind picks the room design:
-    // bakery, flowers, cafe, blindbox or grocery. sign is the word on the building.
+    // bakery, flowers, cafe, blindbox, grocery, music, movies, cards, games or pets. sign is the word on the building.
     shops: [
       {
         item: "game",
@@ -160,6 +160,20 @@ window.GAME_CONFIG = {
         gift: "I got her a gift: Skullpanda's The Budding Fable for {girl}!",
         got: [{ who: "boy", text: "She's going to freak out when she sees this. Best. Pull. Ever." }],
         after: [{ who: "keeper", text: "Lucky pull! Merry Christmas!" }],
+      },
+      {
+        item: "vinyl",
+        kind: "music", sign: "MUSIC STORE", keeper: "Record Clerk",
+        lines: [
+          { who: "keeper", text: "Hey, welcome in! Looking for anything in particular?" },
+          { who: "boy", text: "Do you have any Dir En Grey on vinyl?" },
+          { who: "keeper", text: "You're in luck, we just got one in. Anything else?" },
+          { who: "boy", text: "And some David Bowie, please." },
+          { who: "keeper", text: "Dir En Grey AND Bowie? Man, you've got great taste." },
+        ],
+        gift: "Got a Dir En Grey vinyl and a David Bowie vinyl!",
+        got: [{ who: "boy", text: "Can't wait to put these on the record player tonight." }],
+        after: [{ who: "keeper", text: "Rock on! Merry Christmas!" }],
       },
       {
         item: "dogfood",
