@@ -186,21 +186,29 @@ XM.ITEMS = (() => {
     } },
 
     // a DVD of The Nightmare Before Christmas (my own little cover: moon, hill, pumpkins in Santa hats)
-    vinyl: { name: 'VINYL RECORDS', draw(g) {
-      // record peeking out of the back sleeve
-      dot(g, 22, 12, 9, INK); dot(g, 22, 12, 8, '#1e1a22');
-      for (const r of [6, 4]) for (let a = 0; a < 6.28; a += 0.4) px(g, Math.round(22 + Math.cos(a) * r), Math.round(12 + Math.sin(a) * r), 1, 1, '#3a3440');
-      dot(g, 22, 12, 2, '#d93b45'); px(g, 22, 12, 1, 1, INK);
-      // back sleeve: Dir En Grey, dark and moody
-      px(g, 3, 2, 18, 18, INK); px(g, 4, 3, 16, 16, '#1a1418');
-      for (let y = 5; y < 17; y++) px(g, 7 + (y % 3), y, 1, 1, '#7a1a24');
-      dot(g, 12, 10, 3, '#a4202e'); px(g, 11, 9, 2, 2, '#1a1418');
-      px(g, 5, 15, 13, 2, '#d0c8cc'); px(g, 6, 15, 2, 1, '#1a1418'); px(g, 10, 15, 2, 1, '#1a1418'); px(g, 14, 16, 2, 1, '#1a1418');
-      // front sleeve: David Bowie, white with a red and blue lightning bolt
-      px(g, 9, 11, 20, 20, INK); px(g, 10, 12, 18, 18, '#f4f0e6');
-      const BOLT = [[19, 13], [18, 14], [17, 15], [16, 16], [15, 17], [14, 18], [15, 19], [16, 19], [17, 19], [18, 19], [17, 20], [16, 21], [15, 22], [14, 23], [13, 24], [12, 25]];
-      for (const [x, y] of BOLT) { px(g, x, y, 3, 1, '#d93b45'); px(g, x + 2, y, 1, 1, '#4a7ad9'); }
-      px(g, 11, 28, 16, 1, '#e0d8cc');
+    vinyl: { name: 'ZIGGY + DIR EN GREY', draw(g) {
+      // the record sliding out of the sleeve, orange label
+      dot(g, 21, 12, 10, INK); dot(g, 21, 12, 9, '#141216');
+      for (const r of [7, 5]) for (let a = 0; a < 6.28; a += 0.35) px(g, Math.round(21 + Math.cos(a) * r), Math.round(12 + Math.sin(a) * r), 1, 1, '#2e2a33');
+      dot(g, 21, 12, 3, '#f08a24'); px(g, 21, 12, 1, 1, INK); px(g, 19, 11, 2, 1, '#ffd08a');
+      // Ziggy Stardust sleeve: purple night sky, brick street, yellow lamp, Ziggy with his guitar
+      px(g, 1, 3, 21, 21, INK); px(g, 2, 4, 19, 19, '#5a4f6e');
+      for (let y = 4; y < 10; y++) px(g, 2, y, 19, 1, y < 7 ? '#6d6384' : '#5f5676');
+      px(g, 2, 9, 6, 14, '#4a3a34'); px(g, 3, 11, 1, 1, '#f7e08a'); px(g, 5, 11, 1, 1, '#f7e08a'); px(g, 3, 14, 1, 1, '#f7e08a');   // left houses + lit windows
+      px(g, 13, 7, 8, 16, '#6b4a3a'); for (let y = 9; y < 22; y += 2) px(g, 13, y, 8, 1, '#5a3c30');                           // brick building
+      px(g, 14, 6, 4, 3, '#f7d948'); px(g, 15, 5, 2, 1, '#2b2b2b');                                                              // the lamp
+      px(g, 14, 11, 5, 2, '#f4f0e6'); px(g, 15, 11, 3, 1, '#2b2b2b');                                                            // K. WEST sign
+      px(g, 2, 20, 19, 3, '#3a3440'); px(g, 3, 21, 4, 1, '#6d6384');                                                            // wet street
+      px(g, 10, 13, 2, 2, '#e0a93a'); px(g, 9, 15, 4, 4, '#4a7ad9'); px(g, 9, 19, 1, 2, '#4a7ad9'); px(g, 12, 19, 1, 2, '#4a7ad9');   // Ziggy
+      px(g, 11, 16, 4, 1, '#c98a4a');                                                                                            // guitar
+      px(g, 3, 5, 7, 1, '#f7d948'); px(g, 3, 7, 9, 1, '#d0c0e0');                                                                // DAVID BOWIE / ZIGGY STARDUST
+      // Dir En Grey CD single in its jewel case
+      px(g, 15, 17, 15, 14, INK); px(g, 16, 18, 13, 12, '#cfd6e0'); px(g, 17, 19, 11, 10, '#1a1418');
+      px(g, 16, 18, 1, 12, '#8a94a6');                                                                                           // case hinge
+      for (let y = 20; y < 28; y++) px(g, 18 + ((y * 3) % 7), y, 2, 1, '#6a1520');                                              // red smears
+      dot(g, 23, 24, 2, '#a4202e'); px(g, 22, 23, 2, 2, '#1a1418');
+      px(g, 18, 27, 8, 1, '#d0c8cc'); px(g, 19, 27, 1, 1, '#1a1418'); px(g, 22, 27, 1, 1, '#1a1418');                           // title
+      px(g, 27, 18, 1, 5, 'rgba(255,255,255,0.5)');                                                                              // shine on the case
     } },
     movie: { name: 'MOVIE NIGHT DVD', draw(g) {
       px(g, 5, 1, 22, 30, INK); px(g, 6, 2, 20, 28, '#141a3a');
