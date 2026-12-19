@@ -1097,17 +1097,13 @@ XM.world = (() => {
       px(g, 2, 8, 12, 1, '#6b6b7a');
       px(g, 4, 11, 8, 1, '#f7c948'); px(g, 4, 13, 6, 1, '#f7c948');
       px(g, 1, 1, 14, 4, INK); for (let x = 2; x < 14; x += 4) px(g, x, 2, 2, 2, '#ffffff');
-    } else if (t === '+') {     // Lenny's bed: a big round plush bed (2 tiles wide), his blue blanket and a bone
+    } else if (t === '+') {     // Lenny's bed: a big round plush bed (2 tiles wide); his blanket's on him (see tuckIn)
       if (tile(tx - 1, ty) === '+') { c = mk(1, 1); return { img: c, tree }; }   // the right half is drawn with the left
       C(32, 20);
       const oval = (cx, cy, rx, ry, col) => { for (let y = -ry; y <= ry; y++) { const w = Math.round(rx * Math.sqrt(1 - (y * y) / (ry * ry))); px(g, cx - w, cy + y, 2 * w + 1, 1, col); } };
       oval(16, 10, 15, 8, INK); oval(16, 10, 14, 7, '#b8323f'); oval(16, 9, 14, 6, '#d94a55');      // the puffy red rim
       for (let x = 4; x < 29; x += 4) px(g, x, 4, 1, 2, '#f07a82');                                    // stitching on the rim
       oval(16, 11, 10, 4, INK); oval(16, 11, 9, 3, '#f3e6d0'); px(g, 8, 13, 17, 1, '#e0cdb0');       // the soft cushion
-      for (let y = 7; y < 15; y++) { const x0 = 17 + Math.round(Math.sin(y) * 1.2); px(g, x0, y, 26 - x0, 1, '#5b7fd6'); px(g, x0 - 1, y, 1, 1, INK); }   // blanket over one side
-      px(g, 17, 7, 9, 1, '#8aa6e8'); for (let y = 8; y < 15; y += 3) px(g, 17, y, 9, 1, '#3f5fb0'); px(g, 21, 7, 1, 8, '#3f5fb0');
-      px(g, 8, 10, 6, 2, '#ffffff'); px(g, 7, 9, 2, 2, '#ffffff'); px(g, 7, 12, 2, 1, '#ffffff'); px(g, 13, 9, 2, 2, '#ffffff'); px(g, 13, 12, 2, 1, '#ffffff');   // his bone
-      px(g, 8, 12, 6, 1, '#d8d0c4');
     } else if (t === '^') {     // an acoustic guitar leaning on the wall: pegs, fretted neck, rosette, bridge
       C(16, 31);
       g.drawImage(XM.rowsToCanvas([
@@ -1831,13 +1827,19 @@ XM.world = (() => {
   api.allPut = () => Object.keys(PUT).every(k => api.placed.has(k) || !api.inv.includes(PUT[k]));
   api.place = spot => api.placed.add(spot);
   // his blue blanket pulled up over his back, so just his head pokes out
-  function tuckIn(c, x, y) {   // wrapped up in his blue blanket like a little burrito: a hood over his head, just his face peeking out
-    const ROWS = ['........KKKKKKKKK...', '......KKLLLLBBBBBK..', '.....KBBBWWWWWWWWWK.', '....KBBBBBW.........', '...KBBBBBBW.........', '..KBBBBBbBW.........', '.KBBBBBbBBW.........', 'KBBBBBbBBBWWWWWWK...', 'KBBBbBBBBBBBBBbBK...', 'KBBBBbBBBBBBbBBBK...', 'KBBBBBbBBBBBbBBK....', 'KBBBBBBBBBBBBBBK....'];   // over his sprite, from its 3rd row down
+  // fast asleep on his cushion: his body tucked under the blue blanket, his head resting on the edge, eyes shut
+  let sleepyHead = null;
+  function tuckIn(c, x, y) {
+    const BODY = ['...KKKKKKKKKKKK.....', '..KLLLLLLLLLLLLKK...', '.KLBBBBBBBBBBBBBBK..', '.KBBBbBBBBBbBBBBBBK.', 'KBBBBBbBBBBBbBBBBBK.', 'KBBbBBBBBBBBBBBBBBBK', 'KWWWWWWWWWWWWWWWWWWK', '.KKKKKKKKKKKKKKKKKK.'];
     const COL = { K: INK, B: '#5b7fd6', b: '#3f5fb0', L: '#8aa6e8', W: '#f4f4f8' };
-    const sx = Math.round(x - cam.x) - 10, sy = Math.round(y - cam.y) - 17 + bobOf('dog', SLEEPY_T) + 2;
-    ROWS.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (COL[r[i]]) px(c, sx + i, sy + j, 1, 1, COL[r[i]]); });
+    if (!sleepyHead) sleepyHead = XM.rowsToCanvas(['....L...L....', '...LL..LL....', '....L...L....', '..KKKKKKKK...', '.KdDDDhhhDK..', 'KddKDDhhhhDK.', 'KddKDDhKKhgNN', 'KddKDDDhhgggK', '.KdKDDDDgKKK.'], XM.PAL.dog);   // his head from his sprite, eyes closed
+    const sx = Math.round(x - cam.x) - 13, by = Math.round(y - cam.y) - 1 - BODY.length + 1;
+    const paint = (rows, ox, oy) => rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (COL[r[i]]) px(c, ox + i, oy + j, 1, 1, COL[r[i]]); });
+    paint(BODY, sx, by);
+    c.drawImage(sleepyHead, sx + 13, by - 3);
+    paint(['K', 'BK', 'BWK', 'BWK', 'BWK', 'BWK', 'WWK', 'KK'].map(r => r.padEnd(3, '.')), sx + 12, by - 1 + 1);   // the blanket pulled up to his neck
   }
-  const SLEEPY_T = 1.6;   // a moment when Lenny's eyes are shut (his blink frame)
+
   function sleepyZ(c, x, y, t) {
     for (let k = 0; k < 3; k++) {
       const ph = (t * 0.5 + k / 3) % 1, zx = Math.round(x + 6 + ph * 8 - cam.x), zy = Math.round(y - 22 - ph * 14 - cam.y);
@@ -2409,9 +2411,7 @@ XM.world = (() => {
     const hop = dog.moving || (dog.mode !== 'home' && dog.sniff) || (dog.mode === 'home' && Math.hypot(player.x - dog.x, player.y - dog.y) < 70);
     if (dog.area === area.key && dog.mode === 'asleep' && spots.bed) items.push({ y: spots.bed.sortY, draw: () => {
       // curled up in his bed, paws tucked into the cushion, with little z's
-      c.save(); c.beginPath(); c.rect(0, 0, viewW, Math.round(dog.y - 3 - cam.y)); c.clip();
-      drawNpc(c, 'dog', dog, SLEEPY_T, false, false); c.restore();   // eyes closed
-      tuckIn(c, dog.x, dog.y);
+      tuckIn(c, spots.bed.x + 4, spots.bed.y + 2);   // centered on the cushion
       sleepyZ(c, dog.x, dog.y, t);
     } });
     else if (dog.area === area.key) items.push({ y: dog.y, draw: () => drawNpc(c, 'dog', dog, t, dog.faceLeft, hop) });
@@ -2500,10 +2500,7 @@ XM.world = (() => {
       if (!bedP) return drawNpc(c, 'dog', pup, t, false, fw >= 0 && fw < 3);
       // snuggled into the cushion, so his paws are hidden
       // he sleeps right through the fireworks
-      c.save(); c.beginPath(); c.rect(0, 0, viewW, Math.round(pup.y - 3 - cam.y)); c.clip();
-      drawNpc(c, 'dog', pup, SLEEPY_T, false, false);
-      c.restore();
-      tuckIn(c, pup.x, pup.y);
+      tuckIn(c, bedP.x + 16, bedP.y - 4);   // centered on the cushion
       sleepyZ(c, pup.x, pup.y, t);
     } });
     items.sort((p, q) => p.y - q.y).forEach(it => it.draw());

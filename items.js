@@ -114,32 +114,38 @@ XM.ITEMS = (() => {
       px(g, 4, 6, 5, 3, '#2f7d52'); px(g, 5, 5, 3, 1, '#3f9d5d'); px(g, 9, 9, 4, 3, '#3f9d5d');
     } },
 
-    // the Skullpanda blind box pull: a sleepy little figure curled up in lilac petals
-    skullpanda: { name: 'THE BUDDING FABLE', draw(g) {
-      // opened blind box at the bottom
-      px(g, 5, 22, 22, 9, INK); px(g, 6, 23, 20, 7, '#3a2458'); px(g, 6, 23, 20, 2, '#5a3a90');
-      px(g, 2, 19, 8, 4, INK); px(g, 3, 20, 6, 2, '#5a3a90');      // flaps
-      px(g, 22, 19, 8, 4, INK); px(g, 23, 20, 6, 2, '#5a3a90');
-      px(g, 14, 26, 4, 2, '#c9a24a');
-      // big lilac petals wrapped around
-      const petal = (cx, cy, r, col) => { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y * 1.6 <= r * r) px(g, cx + x, cy + y, 1, 1, col); };
-      petal(9, 17, 6, INK); petal(23, 17, 6, INK);
-      petal(9, 17, 5, '#8a6ac8'); petal(23, 17, 5, '#8a6ac8');
-      px(g, 6, 15, 3, 1, '#b9a3e3'); px(g, 22, 15, 3, 1, '#b9a3e3');
-      // the little sleepy head, resting on its hands
-      petal(16, 14, 7, INK); petal(16, 14, 6, '#f4f0f6');
-      px(g, 11, 13, 10, 7, '#f6e4dc');
-      px(g, 10, 9, 12, 4, '#ece6f2'); px(g, 10, 12, 2, 5, '#ece6f2'); px(g, 20, 12, 2, 5, '#ece6f2');   // pale hair
-      px(g, 12, 15, 3, 1, '#7d50b8'); px(g, 17, 15, 3, 1, '#7d50b8');                                  // closed eyes
-      px(g, 15, 18, 2, 1, '#e07a8a');
-      px(g, 13, 20, 3, 2, '#f6e4dc'); px(g, 17, 20, 3, 2, '#f6e4dc');                                  // hands
-      // flower crown
-      for (const [x, y, col] of [[11, 7, '#e8d6ff'], [15, 6, '#f4ecff'], [19, 7, '#e8d6ff'], [13, 8, '#c9a8f0'], [17, 8, '#c9a8f0']]) {
-        px(g, x - 1, y - 1, 4, 4, INK); px(g, x, y, 2, 2, col);
-      }
-      // sparkles
-      px(g, 27, 5, 1, 3, '#ffffff'); px(g, 26, 6, 3, 1, '#ffffff');
-      px(g, 4, 9, 1, 1, '#e8d6ff'); px(g, 28, 13, 1, 1, '#e8d6ff');
+    // the Skullpanda blind box pull: the Kuromi one, a plush keychain in a little Kuromi hoodie
+    skullpanda: { name: 'KUROMI SKULLPANDA', draw(g) {
+      const HOOD = '#2e2a3a', HOOD2 = '#46405a', LILAC = '#b9a3e3', SILVER = '#a8a6b8';
+      // silver wings behind
+      dot(g, 7, 21, 3, SILVER); dot(g, 25, 21, 3, SILVER); px(g, 6, 19, 2, 1, '#d4d2e0'); px(g, 24, 19, 2, 1, '#d4d2e0');
+      // the hood: a round black head with Kuromi's two horn ears (round tips)
+      px(g, 9, 10, 15, 12, HOOD); px(g, 8, 12, 1, 8, HOOD); px(g, 24, 12, 1, 8, HOOD);
+      px(g, 6, 7, 3, 5, HOOD); px(g, 7, 9, 3, 3, HOOD); dot(g, 6, 6, 1, HOOD);
+      px(g, 24, 7, 3, 5, HOOD); px(g, 23, 9, 3, 3, HOOD); dot(g, 27, 6, 1, HOOD);
+      px(g, 10, 10, 6, 1, HOOD2); px(g, 7, 8, 1, 2, HOOD2);
+      px(g, 14, 11, 5, 2, '#c86aa8'); px(g, 15, 12, 1, 1, HOOD); px(g, 17, 12, 1, 1, HOOD);   // the pink skull
+      px(g, 10, 12, 2, 2, '#d4d2e0');                                                           // silver Kuromi pin
+      px(g, 26, 10, 1, 3, LILAC); px(g, 25, 11, 3, 1, LILAC);                                   // lilac star
+      // her face, with pink-to-purple hair
+      px(g, 12, 15, 9, 6, '#f8e8e4');
+      px(g, 12, 13, 9, 1, '#d93b7a'); px(g, 11, 14, 11, 1, '#d93b7a');                                   // wavy bangs, pink fading to purple
+      px(g, 11, 15, 4, 1, '#b45aa8'); px(g, 16, 15, 2, 1, '#b45aa8'); px(g, 19, 15, 3, 1, '#b45aa8');
+      px(g, 11, 16, 2, 3, '#9b6bd6'); px(g, 20, 16, 2, 3, '#9b6bd6'); px(g, 12, 16, 1, 1, '#9b6bd6'); px(g, 14, 16, 1, 1, '#9b6bd6'); px(g, 19, 16, 1, 1, '#9b6bd6');
+      px(g, 13, 17, 2, 2, '#7d50b8'); px(g, 18, 17, 2, 2, '#7d50b8'); px(g, 13, 17, 1, 1, '#ffffff'); px(g, 18, 17, 1, 1, '#ffffff');   // big purple eyes
+      px(g, 12, 19, 1, 1, '#f0a0b0'); px(g, 20, 19, 1, 1, '#f0a0b0'); px(g, 16, 20, 1, 1, '#d9566a');
+      // black body, lilac petal collar, pink pom-poms
+      px(g, 11, 21, 11, 6, HOOD);
+      px(g, 10, 21, 13, 2, LILAC); px(g, 11, 23, 2, 1, LILAC); px(g, 15, 23, 3, 1, LILAC); px(g, 20, 23, 2, 1, LILAC);
+      dot(g, 9, 24, 1, '#c86aa8'); dot(g, 23, 24, 1, '#c86aa8');
+      // fluffy legs (one white, one lilac) and black feet
+      px(g, 10, 26, 6, 3, '#f4f4f8'); px(g, 17, 26, 6, 3, LILAC);
+      px(g, 10, 28, 6, 3, HOOD); px(g, 17, 28, 6, 3, HOOD); px(g, 11, 28, 2, 1, HOOD2); px(g, 18, 28, 2, 1, HOOD2);
+      outline(g);
+      // key ring and the purple strap (after the outline, so the ring stays hollow)
+      px(g, 14, 0, 5, 1, INK); px(g, 13, 1, 1, 3, INK); px(g, 19, 1, 1, 3, INK); px(g, 14, 4, 5, 1, INK); px(g, 14, 1, 1, 1, '#5a5468');
+      px(g, 14, 5, 5, 5, INK); px(g, 15, 5, 3, 5, '#7d5ad6'); px(g, 16, 5, 1, 5, '#9b7ae8');
+      px(g, 4, 14, 1, 3, '#ffffff'); px(g, 3, 15, 3, 1, '#ffffff'); px(g, 29, 26, 1, 1, LILAC);   // sparkles
     } },
 
     // the Orcust deck: Galatea, Dingirsu and Longirsu fanned out behind a purple-and-gold deck box
