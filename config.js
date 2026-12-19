@@ -251,10 +251,8 @@ window.GAME_CONFIG = {
     gachaAgain: [{ who: "boy", text: "Out of coins. One perfect pull was enough anyway." }],
 
     frozen: [
-      { who: "boy", text: "Uh... sir? You doing okay?" },
-      { who: null, text: "(He's frozen solid. Frost in his hair, icicles on his chin, and a VERY intense stare.)" },
-      { who: "boy", text: "Bet he tried to take a shortcut through a hedge maze." },
-      { who: "boy", text: "All work and no hot cocoa... Stay warm, buddy!" },
+      { label: "Jack", text: "..." },
+      { who: "boy", text: "I wonder how long he's been out here for." },
     ],
 
     shopdog: [
