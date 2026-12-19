@@ -77,7 +77,7 @@ window.INTERIORS = {
   home: [
     "wwvvwwwwvvhhhhvvwwwwvvww",
     "wwvvwwwwvvhhhhvvwwwwvvww",
-    "|3455.pXXXhhhh.^9998.7[|",
+    "|3455.pXXXhhhh.^999[.78|",
     "|......XXX...G.........|",
     "|.{{{..............]].6|",
     "|:{{{:.uuuu}}uuuu.....6|",

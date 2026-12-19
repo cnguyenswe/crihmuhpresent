@@ -1020,11 +1020,18 @@ XM.world = (() => {
       px(g, 7, 9, 1, 10, '#8b5a2b'); px(g, 5, 13, 1, 1, INK); px(g, 9, 13, 1, 1, INK);
       if (tx % 2) { px(g, 3, 4, 9, 2, '#8a94a6'); px(g, 6, 0, 1, 4, '#8a94a6'); px(g, 6, 0, 3, 1, '#8a94a6'); }
       else { px(g, 3, 2, 9, 2, '#a8743a'); px(g, 5, 0, 3, 2, '#d93b45'); px(g, 9, 1, 2, 1, '#4a9a3a'); }
-    } else if (t === '6') {     // dumbbell rack
-      C(16, 18);
-      px(g, 1, 3, 14, 14, INK); px(g, 2, 4, 12, 12, '#3a3a44');
-      for (const y of [5, 11]) for (const x of [3, 8]) { px(g, x + 1, y + 1, 3, 1, '#b8c0cc'); px(g, x, y, 1, 3, '#141418'); px(g, x + 4, y, 1, 3, '#141418'); }
-      px(g, 6, 0, 4, 4, INK); px(g, 7, 1, 2, 2, '#d93b45');
+    } else if (t === '6' && tile(tx, ty + 1) === '6') { c = mk(1, 1); return { img: c, tree };   // the rack is drawn from its bottom tile
+    } else if (t === '6') {     // dumbbell rack: a tall frame with three shelves, bigger dumbbells further down
+      C(16, 34);
+      px(g, 1, 0, 14, 2, INK); px(g, 1, 0, 3, 32, INK); px(g, 12, 0, 3, 32, INK);
+      px(g, 2, 1, 1, 30, '#8a8a96'); px(g, 13, 1, 1, 30, '#8a8a96'); px(g, 3, 1, 10, 1, '#5a5a66');
+      px(g, 0, 31, 6, 3, INK); px(g, 10, 31, 6, 3, INK);
+      for (const [sy, h, col, hi] of [[11, 4, '#4a8fd9', '#8cc4ff'], [20, 5, '#d93b45', '#f07a82'], [29, 6, '#3a3a44', '#6a6a76']]) {
+        px(g, 1, sy, 14, 2, INK); px(g, 2, sy, 12, 1, '#5a5a66');
+        const top = sy - h, mid = top + (h >> 1) - 1;
+        px(g, 5, mid, 6, 2, INK); px(g, 5, mid, 6, 1, '#d8dde6');                // the handle
+        for (const x of [1, 10]) { px(g, x, top, 5, h, INK); px(g, x + 1, top + 1, 3, h - 2, col); px(g, x + 1, top + 1, 3, 1, hi); }
+      }
     } else if (t === '7') {     // pull-up tower
       C(16, 34);
       px(g, 1, 2, 2, 30, INK); px(g, 13, 2, 2, 30, INK); px(g, 2, 3, 1, 28, '#6a6a76'); px(g, 13, 3, 1, 28, '#6a6a76');
