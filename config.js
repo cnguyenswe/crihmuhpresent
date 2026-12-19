@@ -558,7 +558,7 @@ window.GAME_CONFIG = {
     doorLocked: [{ who: "boy", text: "Not yet... I still need to pick up {left} more things before dinner!" }],
     // Walking in the front door once everything is found
     enterHome: [
-      { who: null, text: "You open the door. It's warm and cozy, and it smells like dinner..." },
+      { who: null, text: "You open the door. It's warm and cozy, and the fire is crackling..." },
       { who: "boy", text: "I'm home!" },
     ],
   },

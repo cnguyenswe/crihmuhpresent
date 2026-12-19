@@ -422,6 +422,8 @@
     $('gift-note').textContent = fill(g.note);
     $('gift-value').textContent = g.value || '';
     $('gift-fine').textContent = fill(g.fine || '');
+    $('gift-serial').textContent = `No. 1225-0${i + 1}`;
+    $('gift-card').dataset.theme = g.theme || g.icon || 'food';
     const icon = $('voucher-icon').getContext('2d');
     icon.clearRect(0, 0, 32, 32);
     icon.drawImage(XM.ITEMS.canvas(g.icon || 'present'), 0, 0);
@@ -586,7 +588,7 @@
 
   // ============ the cozy ending ============
   const ending = { t: 0, midnight: false, booms: 0 };
-  const START_SEC = 52;   // the clock starts at 11:59:52
+  const START_SEC = 50;   // the clock starts at 11:59:50, a 10 second countdown
   function startEnding() {
     Object.assign(ending, { t: 0, midnight: false, booms: 0 });
     $('end-screen').classList.add('waiting');
@@ -621,7 +623,7 @@
       world.draw(ctx, T);
       tickDialog(dt);
     } else if (state.screen === 'end') {
-      world.drawCozy(ctx, T, tickEnding(dt), endBand);
+      world.drawCozy(ctx, T, tickEnding(dt), endBand, true);   // waiting for midnight on the couch
     } else if (state.screen === 'gifts') {
       world.drawCozy(ctx, T, -1, 'bottom');   // presents sit on the floor in front of everyone
     } else {

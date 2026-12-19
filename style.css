@@ -498,64 +498,113 @@ body.touch .f-btn { display: grid; }
 @keyframes capsule-wiggle { 50% { transform: rotate(-8deg); } }
 
 
-/* ---------- the real presents: little vouchers ---------- */
+/* ---------- the real presents: cute love coupons ---------- */
 .gift-card.voucher {
-  --notch: 12px;
+  --paper: #ff6f9f; --frame: #ffe1ec; --ink2: #2f2552; --title: #2f2552; --accent: #ffd34d; --blob: rgba(255, 255, 255, 0.16);
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
   z-index: 2;
-  animation: voucher-pop 0.3s steps(3);
-  width: min(90vw, 600px);
+  animation: voucher-pop 0.35s steps(4);
+  width: min(90vw, 620px);
   padding: 0;
-  background: #f6efff;
-  /* notches cut into both sides, like a ticket */
-  -webkit-mask: radial-gradient(circle var(--notch) at 0 58%, transparent 98%, #000) left / 51% 100% no-repeat,
-                radial-gradient(circle var(--notch) at 100% 58%, transparent 98%, #000) right / 51% 100% no-repeat;
-          mask: radial-gradient(circle var(--notch) at 0 58%, transparent 98%, #000) left / 51% 100% no-repeat,
-                radial-gradient(circle var(--notch) at 100% 58%, transparent 98%, #000) right / 51% 100% no-repeat;
+  background: none;
   box-shadow: none;
-  outline: 4px solid #3a2458;
-  outline-offset: -4px;
+  /* a chunky pixel outline that follows the wavy edges */
+  filter: drop-shadow(3px 0 0 #2b1d2a) drop-shadow(-3px 0 0 #2b1d2a) drop-shadow(0 3px 0 #2b1d2a) drop-shadow(0 -3px 0 #2b1d2a) drop-shadow(0 6px 0 rgba(0, 0, 0, 0.35));
 }
+.gift-card.voucher[data-theme="gamepad"] { --paper: #ffc43d; --frame: #fff4c9; --title: #2f2552; --accent: #ff6f9f; --blob: rgba(255, 140, 60, 0.22); }
+.gift-card.voucher[data-theme="kiss"]    { --paper: #2f2552; --frame: #ffb3cd; --ink2: #ffffff; --title: #ffffff; --accent: #ff6f9f; --blob: rgba(255, 111, 159, 0.14); }
+.voucher-paper {
+  display: flex;
+  background:
+    radial-gradient(circle at 12% 18%, var(--blob) 0 34px, transparent 35px),
+    radial-gradient(circle at 88% 85%, var(--blob) 0 46px, transparent 47px),
+    radial-gradient(circle at 70% 8%, var(--blob) 0 22px, transparent 23px),
+    var(--paper);
+  /* little round bites all down both sides, like a real ticket */
+  -webkit-mask: radial-gradient(circle 7px at 0 50%, transparent 96%, #000) left / 51% 20px repeat-y,
+                radial-gradient(circle 7px at 100% 50%, transparent 96%, #000) right / 51% 20px repeat-y;
+          mask: radial-gradient(circle 7px at 0 50%, transparent 96%, #000) left / 51% 20px repeat-y,
+                radial-gradient(circle 7px at 100% 50%, transparent 96%, #000) right / 51% 20px repeat-y;
+  padding: 14px 22px;
+}
+.voucher-stub {
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0 0.7em 0 0.2em;
+  margin-right: 0.9em;
+  border-right: 3px double var(--frame);
+}
+.voucher-stub span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: var(--ink2);
+  font-size: clamp(8px, min(1.3vw, 2.1vh), 13px);
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+.voucher-main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border: 3px solid var(--frame);
+  padding: 0.9em 1.2em 0.7em;
+}
+.voucher-hearts { position: absolute; right: 0.8em; bottom: 2.2em; color: var(--accent); font-size: clamp(10px, 1.6vw, 16px); opacity: 0.9; pointer-events: none; }
+.voucher-hearts i { position: absolute; font-style: normal; right: 1.6em; bottom: 1.1em; font-size: 0.7em; }
+.voucher-hearts b { position: absolute; font-weight: normal; right: -0.2em; bottom: 1.8em; font-size: 0.55em; color: var(--frame); }
 .voucher-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1em;
-  padding: 0.9em 1.4em;
-  background: #7d50b8;
-  color: #fff;
-  border-bottom: 3px dashed #f6efff;
+  padding-bottom: 0.6em;
+  border-bottom: 2px dashed var(--frame);
 }
-.voucher-tag { font-size: clamp(8px, min(1.3vw, 2.2vh), 13px); letter-spacing: 3px; }
-.voucher-value { font-size: clamp(16px, min(4vw, 6vh), 40px); color: #f3e6ff; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.3); line-height: 1; }
+.voucher-tag { font-size: clamp(7px, min(1.2vw, 2vh), 12px); letter-spacing: 2px; color: var(--ink2); white-space: nowrap; }
+.voucher-value {
+  font-size: clamp(13px, min(3vw, 4.4vh), 29px);
+  flex: none;
+  margin-right: 0.15em;
+  line-height: 1;
+  color: #2f2552;
+  background: var(--accent);
+  padding: 0.18em 0.4em 0.12em;
+  transform: rotate(-4deg);
+  box-shadow: 3px 3px 0 #2b1d2a;
+}
 .voucher-body {
   display: flex;
   align-items: center;
-  gap: 1.2em;
-  padding: 1.1em 1.6em 0.6em;
+  gap: 1.1em;
+  padding: 0.9em 0 0.5em;
   text-align: left;
 }
-#voucher-icon {
+.voucher-icon-wrap {
   flex: none;
-  width: clamp(48px, min(9vw, 12vh), 88px);
-  height: auto;
+  display: grid;
+  place-items: center;
+  width: clamp(54px, min(10vw, 13vh), 92px);
   aspect-ratio: 1;
-  image-rendering: pixelated;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--frame), 3px 4px 0 3px rgba(0, 0, 0, 0.18);
 }
-.voucher-text .gift-name { margin-bottom: 0.6em; color: #7d50b8; line-height: 1.5; }
-.gift-card.voucher p { color: #3a2458; }
+#voucher-icon { width: 72%; height: auto; aspect-ratio: 1; image-rendering: pixelated; }
+.voucher-text .gift-name { margin-bottom: 0.5em; color: var(--title); line-height: 1.4; font-size: clamp(11px, min(2vw, 3vh), 20px); text-shadow: 2px 2px 0 var(--accent); }
+.gift-card.voucher p { color: var(--ink2); margin: 0; line-height: 1.6; }
 .voucher-fine {
-  margin: 0 1.6em 1em;
-  padding-top: 0.6em;
-  border-top: 2px dashed #d2bff0;
-  color: #8a6ac8;
+  padding-top: 0.5em;
+  border-top: 2px dashed var(--frame);
+  color: var(--ink2);
+  opacity: 0.85;
   font-size: clamp(7px, min(1.1vw, 1.8vh), 11px);
   text-align: right;
 }
-@keyframes voucher-pop { from { transform: translate(-50%, -50%) scale(0.6); } to { transform: translate(-50%, -50%) scale(1); } }
+@keyframes voucher-pop { from { transform: translate(-50%, -50%) scale(0.5) rotate(-6deg); } 70% { transform: translate(-50%, -50%) scale(1.06) rotate(1deg); } to { transform: translate(-50%, -50%) scale(1); } }
 
 /* ---------- the song on the title screen (a little YouTube TV) ---------- */
 #title-screen .top-area { gap: 5cqh; }

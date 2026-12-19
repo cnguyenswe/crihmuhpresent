@@ -63,7 +63,7 @@ window.GAME_MAP = [
 //  |  side wall      _  bottom wall     =  door mat (way out)
 //  .  floor          u  rug             c  couch (3 wide)   &  a shopper (story.shoppers)
 //  +  Lenny's dog bed   ^  guitar   1 PC desk  2 desk chair  3 fridge  4 stove  5 kitchen counter
-//  6  dumbbell rack  7 pull-up tower  8 cable machine
+//  6  dumbbell rack  7 pull-up tower  8 cable machine  9 bookshelf
 //  k  shop counter   K  shopkeeper (stands behind the counter)
 //  X  big Christmas tree (3x2)   x  little Christmas tree
 //  G  the girl       S  where he walks in
@@ -75,12 +75,12 @@ window.INTERIORS = {
   home: [
     "wwvvwwwwvvwhhwvvwwwwvvww",
     "wwvvwwwwvvwhhwvvwwwwvvww",
-    "|3455.p.XXX...ccc^.8.7.|",
-    "|.......XXX..G.t.......|",
+    "|3455.p.XXX...999^.8.7.|",
+    "|.......XXX..G.........|",
     "|..t..................6|",
     "|.......uuuuuuuu......6|",
-    "|.......u+uuuuuu.......|",
-    "|.......uuuuuuuu.......|",
+    "|.......++uuuuuu.......|",
+    "|.......uuucccuu.......|",
     "|J.1..................%|",
     "|J.2..p....S.....p...P%|",
     "___________==___________",

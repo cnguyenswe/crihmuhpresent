@@ -78,18 +78,24 @@
     <p id="gift-count" class="subtitle"></p>
     <canvas id="gift-canvas" width="96" height="44"></canvas>
     <div id="gift-card" class="gift-card voucher hidden">
-      <div class="voucher-top">
-        <span class="voucher-tag">VOUCHER</span>
-        <span id="gift-value" class="voucher-value"></span>
-      </div>
-      <div class="voucher-body">
-        <canvas id="voucher-icon" width="32" height="32"></canvas>
-        <div class="voucher-text">
-          <div id="gift-name" class="gift-name"></div>
-          <p id="gift-note"></p>
+      <div class="voucher-paper">
+        <div class="voucher-stub"><span id="gift-serial"></span></div>
+        <div class="voucher-main">
+          <span class="voucher-hearts" aria-hidden="true">&hearts;<i>&hearts;</i><b>&hearts;</b></span>
+          <div class="voucher-top">
+            <span class="voucher-tag">&hearts; LOVE COUPON &hearts;</span>
+            <span id="gift-value" class="voucher-value"></span>
+          </div>
+          <div class="voucher-body">
+            <div class="voucher-icon-wrap"><canvas id="voucher-icon" width="32" height="32"></canvas></div>
+            <div class="voucher-text">
+              <div id="gift-name" class="gift-name"></div>
+              <p id="gift-note"></p>
+            </div>
+          </div>
+          <div id="gift-fine" class="voucher-fine"></div>
         </div>
       </div>
-      <div id="gift-fine" class="voucher-fine"></div>
     </div>
     <p id="gift-hint" class="hint"></p>
   </div>
