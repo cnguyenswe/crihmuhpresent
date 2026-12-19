@@ -353,6 +353,7 @@ window.GAME_CONFIG = {
 
     // looking at things in the shops (press F): one line each, by the map letter (see map.js)
     look: {
+      "/": [{ "who": "boy", "text": "Rows of very... leafy plants, all tucked in under the snow. Pretty sure that's not oregano." }],
       "+": [{ "who": "boy", "text": "Lenny's bed and his favorite blanket. He never sleeps in it. He sleeps on ours." }],
       "1": [{ "who": "boy", "text": "My PC. My game backlog is longer than this whole street." }],
       "7": [{ "who": "boy", "text": "The pull-up bar. Also a coat rack on lazy days." }],
@@ -424,7 +425,7 @@ window.GAME_CONFIG = {
         },
         {
           "who": "boy",
-          "text": "Marshmallows AND whipped cream? Respect."
+          "text": "Who left their unfinished drink here? Gross."
         }
       ],
       "a": [

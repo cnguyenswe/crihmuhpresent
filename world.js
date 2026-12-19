@@ -1584,6 +1584,11 @@ XM.world = (() => {
           spots.things.push({ type: 'keeper', x: X + 8, y: Y + 2 * TS + 10, bubbleY: Y - 6 });
         } else if (!indoor && t === '/') {
           props.push({ img: makeDecor(t, tx, ty).img, x: X, y: Y + TS - 1 });
+          if (tile(tx - 1, ty) !== '/' && tile(tx, ty - 1) !== '/') {   // one look for the whole field (its box takes in the fence in front)
+            let w = 1, h = 1; while (tile(tx + w, ty) === '/') w++; while (tile(tx, ty + h) === '/') h++;
+            const box = [X, Y, X + w * TS, Y + (h + 1) * TS];
+            spots.things.push({ type: 'look', look: '/', i: 0, x: (box[0] + box[2]) / 2, y: box[3] + 4, bubbleY: Y - 18, box });
+          }
         } else if (indoor && DECOR.includes(t)) {
           const lift = 'wvh'.includes(tile(tx, ty - 1)) ? 8 : 0;   // right under the wall: pushed back flat against it
           if (kind === 'home') {
