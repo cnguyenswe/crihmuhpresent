@@ -88,7 +88,7 @@ XM.ITEMS = (() => {
     } },
 
     // pizza ingredients: dough, tomato, cheese, basil
-    pizza: { name: 'PIZZA STUFF', draw(g) {
+    pizza: { name: 'MARGHERITA', draw(g) {
       // dough ball
       outlinedDot(g, 10, 21, 7, '#f0dcb4'); px(g, 6, 17, 3, 2, '#fff3d8');
       // tomato

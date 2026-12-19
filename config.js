@@ -38,7 +38,7 @@ window.GAME_CONFIG = {
       { who: null, text: "Christmas Eve. You just finished your last shift at the gym before the holidays." },
       { who: "boy", text: "Finally! No more spotting people until after Christmas. Time to head home." },
       { who: "boy", text: "I need to pick up some stuff on the way home before dinner." },
-      { who: "boy", text: "Oh! Lenny's dog food first. The pet shop's right next door." },
+      { who: "boy", text: "Oh! Lenny's dog food first. The pet shop's just down the street." },
       { who: null, text: "Tip: get the dog food first, and {dog} will tag along with you for the rest of the trip!" },
       { who: "boy", text: "I can't wait to unwrap presents with my love at midnight for Christmas!" },
       { who: null, text: "Stop by the shops in town. {total} things to get!" },
@@ -141,11 +141,12 @@ window.GAME_CONFIG = {
         kind: "grocery", sign: "GROCERY", keeper: "Cashier",
         lines: [
           { who: "keeper", text: "Found everything for tonight?" },
-          { who: "boy", text: "Yep! We're making pizza for Christmas dinner." },
+          { who: "boy", text: "Yep! We're making a Margherita pizza for Christmas dinner." },
+          { who: "boy", text: "Pizza dough, San Marzano tomatoes, fresh mozzarella, basil and olive oil. That's everything!" },
         ],
-        gift: "Pizza ingredients: dough, sauce, mozzarella and all the toppings!",
+        gift: "Margherita pizza ingredients: dough, tomatoes, fresh mozzarella, basil and olive oil!",
         got: [{ who: "boy", text: "Homemade pizza night with my love. Can't wait to make it together!" }],
-        after: [{ who: "keeper", text: "Happy holidays! Enjoy the pizza!" }],
+        after: [{ who: "keeper", text: "Happy holidays! Enjoy the Margherita!" }],
       },
       {
         item: "skullpanda",
@@ -262,6 +263,11 @@ window.GAME_CONFIG = {
     frozen: [
       { label: "Jack", text: "..." },
       { who: "boy", text: "I wonder how long he's been out here for." },
+    ],
+
+    // trying another shop before the pet shop
+    needPets: [
+      { who: "boy", text: "Dog food first! {dog} would never forgive me. The pet shop's by the gym." },
     ],
 
     shopdog: [

@@ -1273,8 +1273,17 @@ XM.world = (() => {
   };
 
   // returns what happened so main.js can show the right dialog
+  // the dog food comes first: other doors and the gacha wait until he's been to the pet shop
+  const needPets = to => {
+    const p = SHOPS.findIndex(s => s.kind === 'pets');
+    return p >= 0 && !given.has('shop' + p) && to !== 'shop' + p;
+  };
   api.interact = () => {
     if (!target) return null;
+    if ((target.type === 'door' && needPets(target.to)) || (target.type === 'gacha' && !gachaDone && needPets('gacha'))) {
+      sfx.bump();
+      return { type: 'needPets' };
+    }
     if (target.type === 'present') {
       target.ref.got = true;
       found++;
