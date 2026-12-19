@@ -83,7 +83,7 @@ XM.scene = (() => {
     }
     tree = null;
     const tx = cx + 44;
-    if (tx + 12 < W + 4) tree = paintTree(c, tx, groundY + 3);
+    if (tx + 12 < W + 4) tree = paintTree(c, tx, groundY + 3, 1, true);
   }
 
   function drawStars(c, t) {

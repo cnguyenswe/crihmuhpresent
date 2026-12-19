@@ -141,35 +141,80 @@ window.XM = (() => {
 
   // Draws a decorated tree with its base centered at (tx, baseY). k scales its size.
   // Returns light positions so they can blink every frame.
-  function paintTree(c, tx, baseY, k = 1) {
-    const tiers = [[0, 8, 1, 4], [5, 15, 2, 7], [11, 22, 3, 10]]
-      .map(t => t.map(v => Math.round(v * k)));
-    const rows = Math.round(22 * k), trunkH = Math.round(5 * k);
+  function paintTree(c, tx, baseY, k = 1, snowy = false) {
+    // four droopy layers, a gold garland swooping across each, shiny baubles, a tree skirt and presents
+    const R = v => Math.round(v * k);
+    const tiers = [[0, 6, 0, 4], [4, 13, 2, 7], [10, 20, 4, 10], [16, 28, 6, 14]].map(t => t.map(R));
+    const rows = R(28), trunkH = Math.max(3, R(4));
     const top = baseY - rows - trunkH;
     const lights = [];
-    shadow(c, tx, baseY, Math.round(12 * k));
-    px(c, tx - 2, baseY - trunkH, 5, trunkH, '#2b1d2a');
-    px(c, tx - 1, baseY - trunkH, 3, trunkH - 1, '#6b4226');
+    const OUT = '#173b27', LITE = '#43a568', MID = '#2f8050', DARK = '#226440', TIP = '#5cbf7c';
+    shadow(c, tx, baseY, R(12), snowy ? '#dbe5f7' : 'rgba(0,0,0,0.18)');
+    px(c, tx - 2, baseY - trunkH - 1, 5, trunkH + 1, '#2b1d2a');
+    px(c, tx - 1, baseY - trunkH - 1, 3, trunkH, '#6b4226');
+    const widths = [];
     for (let y = 0; y <= rows; y++) {
-      let half = -1, edge = false;
-      tiers.forEach(([s, e, h0, h1]) => {
-        if (y >= s && y <= e) {
-          const h = Math.round(h0 + ((y - s) / (e - s)) * (h1 - h0));
-          if (h > half) { half = h; edge = y === e; }
+      let half = -1, tier = -1, edge = false;
+      tiers.forEach(([s0, e, h0, h1], i) => {
+        if (y >= s0 && y <= e) {
+          const h = Math.round(h0 + ((y - s0) / Math.max(1, e - s0)) * (h1 - h0));
+          if (h > half) { half = h; tier = i; edge = y === e; }
         }
       });
+      widths[y] = half;
       if (half < 0) continue;
       const yy = top + y;
-      px(c, tx - half - 1, yy, half * 2 + 3, 1, '#1b3f2c');
-      px(c, tx - half, yy, half * 2 + 1, 1, edge ? '#e8f0ff' : '#2f8050');
-      if (!edge) px(c, tx - half, yy, Math.max(1, Math.floor(half / 2)), 1, '#3d9a62');
-      if (!edge && y > 2 && y % 3 === 0) {
-        for (let lx = -half + 1 + (y % 2); lx < half; lx += 4) lights.push({ x: tx + lx, y: yy, i: lights.length });
+      if (edge) {
+        // the bottom of each layer droops into little points
+        for (let x = -half - 1; x <= half + 1; x++) {
+          const tipCol = ((x + half + tier) % 4) < 2;
+          if (!tipCol) continue;
+          px(c, tx + x, yy, 1, 1, Math.abs(x) > half ? OUT : (snowy ? '#e8f0ff' : TIP));
+          px(c, tx + x, yy + 1, 1, 1, OUT);
+        }
+        continue;
+      }
+      px(c, tx - half - 1, yy, half * 2 + 3, 1, OUT);
+      px(c, tx - half, yy, half * 2 + 1, 1, MID);
+      px(c, tx - half, yy, Math.max(1, Math.round(half * 0.6)), 1, LITE);
+      px(c, tx + Math.round(half * 0.45), yy, Math.max(1, half - Math.round(half * 0.45) + 1), 1, DARK);
+      if (snowy && y === tiers[tier][0] + 1) px(c, tx - Math.max(0, half - 1), yy, Math.max(1, half), 1, '#e8f0ff');
+      if (y > 2 && y % 3 === 0) for (let lx = -half + 1 + (y % 2); lx < half; lx += 4) lights.push({ x: tx + lx, y: yy, i: lights.length });
+    }
+    // gold garland: one sagging swoop across each of the lower three layers
+    tiers.slice(1).forEach(([s0, e], i) => {
+      const mid = s0 + Math.round((e - s0) * 0.45);
+      for (let x = -20; x <= 20; x++) {
+        const t01 = (x + 20) / 40;
+        const y = mid + Math.round((i % 2 ? -1 : 1) * (t01 - 0.5) * (e - s0) * 0.5 + Math.sin(t01 * Math.PI) * 2 * k);
+        const w = widths[y];
+        if (w == null || w < 0 || Math.abs(x) > w) continue;
+        px(c, tx + x, top + y, 1, 1, (x & 1) ? '#f7c948' : '#fff3b0');
+      }
+    });
+    // shiny baubles
+    const BAUBLE = ['#e2364a', '#4f7fd9', '#b9a3e3', '#f7c948', '#ff8fb1'];
+    const size = k >= 1 ? 2 : 1;
+    let n = 0;
+    for (let y = R(5); y < rows - 2; y += Math.max(3, R(4))) {
+      const w = widths[y];
+      if (w < 3) continue;
+      for (let x = -w + 2 + ((y * 3) % 5); x < w - 1; x += Math.max(5, R(6))) {
+        const col = BAUBLE[n++ % BAUBLE.length];
+        px(c, tx + x, top + y, size, size, col);
+        if (size > 1) { px(c, tx + x, top + y, 1, 1, '#ffffff'); px(c, tx + x + 1, top + y + 1, 1, 1, 'rgba(0,0,0,0.25)'); }
+        if (size > 1) px(c, tx + x, top + y - 1, 1, 1, '#9a9aa6');   // tiny hook
       }
     }
-    present(c, tx - Math.round(9 * k), baseY - 4, 6, 5, '#d93b45', '#f7c948');
-    present(c, tx + Math.round(5 * k), baseY - 3, 5, 4, '#4f7fd9', '#ffffff');
-    return { x: tx, top, lights };
+    // a red tree skirt with white trim, and presents
+    const sk = R(9);
+    px(c, tx - sk, baseY - 3, sk * 2 + 1, 3, '#2b1d2a');
+    px(c, tx - sk + 1, baseY - 3, sk * 2 - 1, 2, '#c8323f');
+    px(c, tx - sk + 1, baseY - 2, sk * 2 - 1, 1, '#f3eee6');
+    present(c, tx - R(10), baseY - 5, Math.max(4, R(6)), Math.max(4, R(5)), '#d93b45', '#f7c948');
+    present(c, tx + R(5), baseY - 4, Math.max(3, R(5)), Math.max(3, R(4)), '#4f7fd9', '#ffffff');
+    if (k >= 1) present(c, tx - R(3), baseY - 3, R(4), R(3), '#3f9d5d', '#ff8fb1');
+    return { x: tx, top, lights, k };
   }
 
   function drawTreeLights(c, tree, ox, oy, t) {
@@ -177,6 +222,14 @@ window.XM = (() => {
     for (const l of tree.lights) px(c, l.x + ox, l.y + oy, 1, 1, LIGHT_COLORS[(l.i + step) % LIGHT_COLORS.length]);
     const glow = step % 2 ? '#fff3b0' : '#f7c948';
     const sx = tree.x + ox, sy = tree.top - 2 + oy;
+    if ((tree.k || 1) >= 1) {
+      // a proper 5-point star
+      const STAR = ['..X..', '.XXX.', 'XXXXX', '.XXX.', 'X...X'];
+      STAR.forEach((r, j) => [...r].forEach((v, i) => { if (v === 'X') px(c, sx - 2 + i, sy - 3 + j, 1, 1, '#f7c948'); }));
+      px(c, sx, sy - 1, 1, 1, '#ffffff');
+      if (step % 2) { px(c, sx - 4, sy - 1, 1, 1, glow); px(c, sx + 4, sy - 1, 1, 1, glow); px(c, sx, sy - 5, 1, 1, glow); }
+      return;
+    }
     px(c, sx - 1, sy, 3, 1, glow); px(c, sx, sy - 1, 1, 3, glow);
     px(c, sx, sy, 1, 1, '#ffffff');
     if (step % 2) { px(c, sx - 2, sy, 1, 1, glow); px(c, sx + 2, sy, 1, 1, glow); px(c, sx, sy - 2, 1, 1, glow); }

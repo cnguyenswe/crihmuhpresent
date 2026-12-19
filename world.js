@@ -1089,9 +1089,9 @@ XM.world = (() => {
           spots.things.push({ type: 'tegridy', x: X + 37, y: Y + 3 * TS + 6, bubbleY: Y + 2 * TS + 2 });
         } else if (isTopLeft(tx, ty, 'X')) {
           const c = mk(48, 64);
-          const info = paintTree(c.getContext('2d'), 24, 62, 1.5);
+          const info = paintTree(c.getContext('2d'), 24, 62, 1.5, !indoor);
           props.push({ img: c, x: X, y: Y + 2 * TS, tree: info });
-        } else if (t === 'c' && tile(tx - 1, ty) !== 'c') props.push({ img: ART.couch, x: X, y: Y + TS - 1 });
+        } else if (t === 'c' && tile(tx - 1, ty) !== 'c') { let n = 1; while (tile(tx + n, ty) === 'c') n++; props.push({ img: ART.couch, x: X + (n * TS - ART.couch.width) / 2, y: Y + TS - 1 }); }   // centered on its tiles
         else if (t === 'k') props.push({ img: makeCounter(theme, !'kE'.includes(tile(tx + 1, ty))), x: X, y: Y + TS - 1 });
         else if (indoor && t === 'E' && tile(tx - 1, ty) === 'k') {
           // the florist's dog, sitting up on the end of the counter
@@ -1237,8 +1237,13 @@ XM.world = (() => {
       if (ghost.state === 'in') ghost.a = Math.min(1, ghost.a + dt * 1.5);
       else { ghost.a -= dt * 0.8; ghost.rise += dt * 18; if (ghost.a <= 0) ghost = null; }
     }
+    const lennyComing = dog.mode === 'run' && dog.area === area.key;   // Lenny's running over: Andy stops and waits for him
+    if (lennyComing && !secret) {
+      const dx = dog.x - player.x, dy = dog.y - player.y;
+      player.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+    }
     if (secret) updateSecret(dt);
-    else if (!paused) {
+    else if (!paused && !lennyComing) {
       let vx = (input.right ? 1 : 0) - (input.left ? 1 : 0);
       let vy = (input.down ? 1 : 0) - (input.up ? 1 : 0);
       if (vx || vy) {
@@ -1327,6 +1332,8 @@ XM.world = (() => {
       return;
     }
     if (dog.mode === 'run') {
+      dog.runT = (dog.runT || 0) + dt;
+      if (dog.runT > 6 && !paused) { dog.x = player.x + 14; dog.y = player.y; dog.path = []; }   // safety: never leave Andy frozen
       dog.repath -= dt;
       if (dog.repath <= 0 || !dog.path.length) {
         dog.path = findPath(dogTile(dog.x, dog.y), dogTile(player.x, player.y));
@@ -1689,12 +1696,12 @@ XM.world = (() => {
     const boy = { x: sitCX - Math.floor(gap / 2) + Math.round(step * move), y: feetY }, girl = { x: sitCX + Math.ceil(gap / 2) - Math.round(step * move), y: feetY };
     const pup = bedP ? { x: bedP.x + 12, y: bedP.y - 6 } : { x: 128 + OX, y: 76 };
     // sitting: only the part above the cushion shows, with little legs hanging over the front
-    const seated = (draw, x, legs) => {
+    // (their legs are their own front-facing feet, tucked right under them, even while they turn to kiss)
+    const seated = (draw, x, front) => {
       if (!couchP) return draw();
       c.save(); c.beginPath(); c.rect(0, 0, viewW, Math.round(seatY - cam.y)); c.clip(); draw(); c.restore();
-      const sx = Math.round(x - cam.x), sy = Math.round(seatY - cam.y);
-      px(c, sx - 4, sy, 3, 5, legs); px(c, sx + 1, sy, 3, 5, legs);
-      px(c, sx - 4, sy + 5, 3, 2, INK); px(c, sx + 1, sy + 5, 3, 2, INK);
+      const sx = Math.round(x - cam.x), sy = Math.round(seatY - cam.y), H = front.height, W = front.width;
+      c.drawImage(front, 0, H - 5, W, 5, sx - Math.floor(W / 2), sy - 1, W, 5);
     };
     const sortY = couchP ? couchP.y + 1 : null;
     items.push({ y: sortY || boy.y, draw: () => seated(() => {
@@ -1703,14 +1710,14 @@ XM.world = (() => {
       const x = Math.round(boy.x - cam.x), y = Math.round(boy.y - cam.y);
       if (!couchP) px(c, x - 5, y - 2, 10, 2, 'rgba(0,0,0,0.15)');
       c.drawImage(img, x - 8, y - img.height);
-    }, boy.x, '#3a3a4a') });
+    }, boy.x, (api.eyepatch ? BOY_PATCH : BOY).down[0]) });
     items.push({ y: sortY || girl.y, draw: () => seated(() => {
       if (!turned) return drawNpc(c, 'girl', girl, t, false, false);
       const img = kissing ? KISS.girlShut : KISS.girl;
       const x = Math.round(girl.x - cam.x), y = Math.round(girl.y - cam.y);
       if (!couchP) px(c, x - 6, y - 2, 12, 2, '#cfd9ec');
       c.drawImage(img, x - 8, y - img.height);
-    }, girl.x, '#f5d5b8') });
+    }, girl.x, frameOf('girl', 0, false)) });
     items.push({ y: bedP ? bedP.y + 1 : pup.y, draw: () => {
       if (!bedP) return drawNpc(c, 'dog', pup, t, false, fw >= 0 && fw < 3);
       // snuggled into the cushion, so his paws are hidden
