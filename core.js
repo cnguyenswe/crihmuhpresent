@@ -307,7 +307,7 @@ window.XM = (() => {
       "KAAAAAAASSSEWK..",
       "KAAAAAAASSSEESK.",
       "KAAAAAAASPSSSK..",
-      "KAAAAAAAASSPK...",
+      "KAAAAAAAASSSK...",
       "KAAAAAAAAKSSK...",
       "KAAAAAAAKQQQK...",
       "KAAAAAKQQQQQK...",
