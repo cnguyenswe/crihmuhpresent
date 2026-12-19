@@ -8,6 +8,8 @@ XM.world = (() => {
   // Lenny's spot (D) is walkable: he leaves it! Lower-case w v h | _ = c are inside home.
   const SOLID = new Set('THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIEQC%P#');   // the door mat (=) is the way out
   const DECOR = 'bodnpytagijszeqJMNBAUVYRLIE%P';   // shop things (see map.js)
+  // which shop things you can press F on (just a couple per shop, so it stays a little surprise)
+  const LOOK_PICKS = { grocery: 'is', bakery: 'oL', flowers: 'n', cafe: 'yt', blindbox: 'ga', cards: 'qe', games: 'MJ', pets: 'AU', music: 'P%', movies: 'RV' };
   const LOOKS = XM.CFG.story.look || {};   // what he says when he looks at them (config.js)
   const DOG_RUN = 105;       // how fast Lenny runs out to meet you
   const DOG_GAP = 16;        // how far behind you he trots
@@ -937,6 +939,7 @@ XM.world = (() => {
     const g = ground.getContext('2d');
     const lamps = [];
     let houseN = 0, snowmanN = 0, shopN = 0, npcN = 0;
+    const looked = new Set();
     for (let ty = 0; ty < MH; ty++) {
       for (let tx = 0; tx < MW; tx++) {
         const t = tile(tx, ty), X = tx * TS, Y = ty * TS;
@@ -1011,7 +1014,12 @@ XM.world = (() => {
           props.push({ img: d.img, x: X, y: Y + TS - 1, tree: d.tree });
           // things in a shop have a little line when he looks at it (story.look); the clerk wins ties.
           // (the florist's dog gets his hello in her shop dialog, so he has no F of his own)
-          if (t !== 'E' && LOOKS[t]) spots.things.push({ type: 'look', look: t, i: tx + ty, x: X + 8, y: Y + TS + 4, bubbleY: Y + TS - d.img.height - 4, pen: 6 });
+          // only one or two things per shop have a line (the first one of each kind in LOOK_PICKS)
+          const picks = LOOK_PICKS[kind];
+          if (t !== 'E' && LOOKS[t] && (!picks || (picks.includes(t) && !looked.has(t)))) {
+            looked.add(t);
+            spots.things.push({ type: 'look', look: t, i: tx + ty, x: X + 8, y: Y + TS + 4, bubbleY: Y + TS - d.img.height - 4, pen: 6 });
+          }
         }
         else if (t === 'P') spots.presents.push({ x: X + 8, y: Y + 12 });
         else if (t === 'S') spots.start = { x: X + 8, y: Y + 14 };

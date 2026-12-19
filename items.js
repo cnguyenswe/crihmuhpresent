@@ -185,7 +185,6 @@ XM.ITEMS = (() => {
       px(g, 27, 12, 2, 2, '#d93b45'); px(g, 29, 13, 1, 2, '#ffffff');
     } },
 
-    // a DVD of The Nightmare Before Christmas (my own little cover: moon, hill, pumpkins in Santa hats)
     vinyl: { name: 'ZIGGY + DIR EN GREY', draw(g) {
       // the record sliding out of the sleeve, orange label
       dot(g, 21, 12, 10, INK); dot(g, 21, 12, 9, '#141216');
@@ -218,24 +217,25 @@ XM.ITEMS = (() => {
       dot(g, 12, 15, 2, '#3a3442'); px(g, 11, 14, 2, 1, '#5a5266');
       for (let a = 0.4; a < 2.6; a += 0.25) px(g, Math.round(16 + Math.cos(a) * 6), Math.round(18 + Math.sin(a) * 6), 1, 1, '#2a2430');   // stitching
     } },
+    // a DVD of How the Grinch Stole Christmas (my own little cover: snowy mountain, a sleigh piled with stolen presents)
     movie: { name: 'MOVIE NIGHT DVD', draw(g) {
-      px(g, 5, 1, 22, 30, INK); px(g, 6, 2, 20, 28, '#141a3a');
+      const GREEN = '#7cbf3a', DGREEN = '#4a8a24';
+      px(g, 5, 1, 22, 30, INK); px(g, 6, 2, 20, 28, '#16285a');
       px(g, 6, 2, 2, 28, '#2b2b2b');                                   // spine
-      // night sky + moon
-      for (let y = 3; y < 20; y++) px(g, 8, y, 18, 1, y < 9 ? '#1a2048' : '#232a5a');
-      for (let y = -5; y <= 5; y++) for (let x = -5; x <= 5; x++) if (x * x + y * y <= 26) px(g, 17 + x, 10 + y, 1, 1, '#f7c948');
-      px(g, 14, 8, 2, 2, '#ffe08a'); px(g, 19, 12, 1, 1, '#e0a93a');
-      // a dark rolling hill
-      for (let x = 8; x < 26; x++) { const h = Math.round(4 + Math.sin((x - 8) / 3) * 2); px(g, x, 21 - h, 1, h + 4, '#2a2a3e'); }
-      // pumpkins wearing little Santa hats
-      for (const [x, y] of [[10, 21], [19, 22]]) {
-        px(g, x - 1, y, 6, 4, INK); px(g, x, y + 1, 4, 3, '#f08a24'); px(g, x + 1, y + 2, 1, 1, '#ffe08a'); px(g, x + 3, y + 2, 1, 1, '#ffe08a');
-        px(g, x, y - 2, 4, 2, '#d93b45'); px(g, x + 3, y - 3, 1, 1, '#d93b45'); px(g, x + 4, y - 3, 1, 1, '#ffffff'); px(g, x, y - 1, 4, 1, '#ffffff');
-      }
-      // snow
-      for (const [x, y] of [[9, 5], [24, 4], [11, 14], [23, 16], [25, 9]]) px(g, x, y, 1, 1, '#ffffff');
-      // title strip
-      px(g, 8, 26, 18, 3, '#f7c948'); px(g, 10, 27, 14, 1, '#141a3a');
+      // night sky
+      for (let y = 3; y < 22; y++) px(g, 8, y, 18, 1, y < 10 ? '#1a2f6e' : '#24408a');
+      // the tall twisty snowy mountain
+      for (let y = 9; y < 24; y++) { const w = Math.round((y - 9) * 0.75); px(g, 17 - w, y, 2 * w + 1, 1, y < 13 ? '#ffffff' : '#dbe6f7'); }
+      px(g, 13, 18, 3, 1, '#a9bde0'); px(g, 20, 20, 3, 1, '#a9bde0');
+      // the sleigh at the very top, piled high with presents
+      px(g, 13, 8, 9, 2, INK); px(g, 14, 8, 7, 1, '#d93b45'); px(g, 12, 7, 1, 2, INK); px(g, 21, 10, 2, 1, INK);
+      px(g, 14, 5, 3, 3, '#f7c948'); px(g, 17, 4, 3, 4, '#d93b45'); px(g, 15, 3, 3, 2, '#5bc0be'); px(g, 18, 6, 1, 1, '#ffffff'); px(g, 15, 6, 3, 1, '#d93b45');
+      // snowflakes
+      for (const [x, y] of [[9, 4], [24, 3], [10, 11], [24, 12], [22, 7], [11, 7]]) px(g, x, y, 1, 1, '#ffffff');
+      // green title with a red ornament
+      px(g, 8, 24, 18, 5, '#d93b45');
+      px(g, 9, 25, 16, 3, DGREEN); px(g, 10, 25, 2, 2, GREEN); px(g, 13, 25, 2, 2, GREEN); px(g, 16, 25, 2, 2, GREEN); px(g, 19, 25, 2, 2, GREEN);
+      px(g, 22, 25, 2, 2, '#f7c948'); px(g, 22, 25, 1, 1, '#ffffff');
     } },
 
     // the gacha capsule (closed, then popped open)

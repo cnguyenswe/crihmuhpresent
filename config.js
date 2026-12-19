@@ -60,28 +60,6 @@ window.GAME_CONFIG = {
     // bakery, flowers, cafe, blindbox, grocery, music, movies, cards, games or pets. sign is the word on the building.
     shops: [
       {
-        item: "game",
-        kind: "games", sign: "GAMES", keeper: "Jess",
-        lines: [
-          { who: "keeper", text: "Hey! Your copy came in. One Petit Planet!" },
-          { who: "boy", text: "Yes! She's been wanting this one for so long." },
-        ],
-        gift: "A copy of Petit Planet for {girl}!",
-        got: [{ who: "boy", text: "Cozy game nights, here we come. I already know she's going to love it." }],
-        after: [{ who: "keeper", text: "Enjoy! Merry Christmas!" }],
-      },
-      {
-        item: "drinks",
-        kind: "cafe", sign: "CAFE", keeper: "Marcus",
-        lines: [
-          { who: "keeper", text: "One black coffee and one matcha latte, right?" },
-          { who: "boy", text: "You know us so well." },
-        ],
-        gift: "A black coffee for me, and a matcha for {girl}!",
-        got: [{ who: "boy", text: "Her matcha, just the way she likes it. This is going to make her smile." }],
-        after: [{ who: "keeper", text: "Careful, they're hot! Merry Christmas!" }],
-      },
-      {
         item: "deck",
         kind: "cards", sign: "CARD SHOP", keeper: "Kenji",
         lines: [
@@ -124,6 +102,20 @@ window.GAME_CONFIG = {
         after: [{ who: "keeper", text: "Buh bye! Tell her Merry Christmas!" }],
       },
       {
+        item: "vinyl",
+        kind: "music", sign: "MUSIC STORE", keeper: "Riley",
+        lines: [
+          { who: "keeper", text: "Hey, welcome in! Looking for anything in particular?" },
+          { who: "boy", text: "Do you have Ziggy Stardust on vinyl?" },
+          { who: "keeper", text: "The Rise and Fall of Ziggy Stardust? A classic. Right here. Anything else?" },
+          { who: "boy", text: "And Dir En Grey's Agitated Screams of Maggots, if you have it." },
+          { who: "keeper", text: "We've got the CD single! Bowie AND Dir En Grey? Man, you've got great taste." },
+        ],
+        gift: "Got Ziggy Stardust on vinyl and Agitated Screams of Maggots on CD!",
+        got: [{ who: "boy", text: "Can't wait to blast these tonight." }],
+        after: [{ who: "keeper", text: "Rock on! Merry Christmas!" }],
+      },
+      {
         item: "bread",
         kind: "bakery", sign: "BAKERY", keeper: "Hans",
         lines: [
@@ -140,10 +132,10 @@ window.GAME_CONFIG = {
         kind: "movies", sign: "MOVIES", keeper: "Dave",
         lines: [
           { who: "keeper", text: "Let me guess... picking up a Christmas movie?" },
-          { who: "boy", text: "The Nightmare Before Christmas. It's tradition." },
-          { who: "keeper", text: "Halloween AND Christmas in one movie. Great choice." },
+          { who: "boy", text: "How the Grinch Stole Christmas. The Jim Carrey one. It's tradition." },
+          { who: "keeper", text: "Classic. His heart grows three sizes every single year." },
         ],
-        gift: "The Nightmare Before Christmas, for movie night with {girl}!",
+        gift: "How the Grinch Stole Christmas, for movie night with {girl}!",
         got: [{ who: "boy", text: "Blankets, popcorn, this movie and my love. Perfect Christmas night." }],
         after: [{ who: "keeper", text: "Enjoy movie night! Merry Christmas!" }],
       },
@@ -173,18 +165,26 @@ window.GAME_CONFIG = {
         after: [{ who: "keeper", text: "Lucky pull! Merry Christmas!" }],
       },
       {
-        item: "vinyl",
-        kind: "music", sign: "MUSIC STORE", keeper: "Riley",
+        item: "game",
+        kind: "games", sign: "GAMES", keeper: "Jess",
         lines: [
-          { who: "keeper", text: "Hey, welcome in! Looking for anything in particular?" },
-          { who: "boy", text: "Do you have Ziggy Stardust on vinyl?" },
-          { who: "keeper", text: "The Rise and Fall of Ziggy Stardust? A classic. Right here. Anything else?" },
-          { who: "boy", text: "And Dir En Grey's Agitated Screams of Maggots, if you have it." },
-          { who: "keeper", text: "We've got the CD single! Bowie AND Dir En Grey? Man, you've got great taste." },
+          { who: "keeper", text: "Hey! Your copy came in. One Petit Planet!" },
+          { who: "boy", text: "Yes! She's been wanting this one for so long." },
         ],
-        gift: "Got Ziggy Stardust on vinyl and Agitated Screams of Maggots on CD!",
-        got: [{ who: "boy", text: "Can't wait to blast these tonight." }],
-        after: [{ who: "keeper", text: "Rock on! Merry Christmas!" }],
+        gift: "A copy of Petit Planet for {girl}!",
+        got: [{ who: "boy", text: "Cozy game nights, here we come. I already know she's going to love it." }],
+        after: [{ who: "keeper", text: "Enjoy! Merry Christmas!" }],
+      },
+      {
+        item: "drinks",
+        kind: "cafe", sign: "CAFE", keeper: "Marcus",
+        lines: [
+          { who: "keeper", text: "One black coffee and one matcha latte, right?" },
+          { who: "boy", text: "You know us so well." },
+        ],
+        gift: "A black coffee for me, and a matcha for {girl}!",
+        got: [{ who: "boy", text: "Her matcha, just the way she likes it. This is going to make her smile." }],
+        after: [{ who: "keeper", text: "Careful, they're hot! Merry Christmas!" }],
       },
     ],
 
