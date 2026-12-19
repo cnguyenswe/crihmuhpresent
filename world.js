@@ -1538,7 +1538,7 @@ XM.world = (() => {
           // the concert stage
           props.push({ img: makeStage(), x: X, y: Y + 3 * TS - 1 });
           spots.stage = { x: X, y: Y + 3 * TS - 1 };
-          spots.things.push({ type: 'stage', x: X + 60, y: Y + 3 * TS + 6, bubbleY: Y + 3 * TS - 1 - 71 + 53 - 22, pen: -8, box: [X, Y, X + 8 * TS, Y + 3 * TS] });   // over Oli's head (and it wins over the fans when you're in the gap)
+          spots.things.push({ type: 'stage', x: X + 60, y: Y + 3 * TS + 6, bubbleY: Y + 3 * TS - 1 - 71 + 53 - 22, pen: -8, close: 16, box: [X + 48, Y, X + 68, Y + 3 * TS] });   // over Oli's head; only when you're in the gap right in front of him
         } else if (!indoor && t === '?' && tile(tx - 1, ty) !== '?') {
           spots.practice = { x: X + 16, y: Y + 13 };
         } else if (!indoor && t === '*') {
