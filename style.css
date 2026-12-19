@@ -351,9 +351,9 @@ body.touch .f-btn { display: grid; }
   color: #fff;
 }
 #gift-canvas {
-  width: min(66vh, 92vw);
+  width: min(82vh, 92vw);
   height: auto;
-  aspect-ratio: 96 / 44;
+  aspect-ratio: 120 / 44;
   cursor: pointer;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
@@ -516,6 +516,7 @@ body.touch .music-btn { bottom: 196px; }   /* above the d-pad */
   filter: drop-shadow(3px 0 0 #2b1d2a) drop-shadow(-3px 0 0 #2b1d2a) drop-shadow(0 3px 0 #2b1d2a) drop-shadow(0 -3px 0 #2b1d2a) drop-shadow(0 6px 0 rgba(0, 0, 0, 0.35));
 }
 .gift-card.voucher[data-theme="gamepad"] { --paper: #ffc43d; --frame: #fff4c9; --title: #2f2552; --accent: #ff6f9f; --blob: rgba(255, 140, 60, 0.22); }
+.gift-card.voucher[data-theme="wish"]    { --paper: #7fd6c2; --frame: #effff9; --title: #1f4a44; --accent: #ff6f9f; --blob: rgba(255, 255, 255, 0.22); }
 .gift-card.voucher[data-theme="kiss"]    { --paper: #2f2552; --frame: #ffb3cd; --ink2: #ffffff; --title: #ffffff; --accent: #ff6f9f; --blob: rgba(255, 111, 159, 0.14); }
 .voucher-paper {
   display: flex;

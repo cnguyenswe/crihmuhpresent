@@ -211,7 +211,7 @@ window.GAME_CONFIG = {
       { who: "girl", text: "It's the one I wanted!! It's so cute!" },
       { label: "FOR {girl}", text: "And a tiny Golden Bangbun from the gacha machine.", item: "luckybun" },
       { who: "girl", text: "Look at its little butt!! I love it." },
-      { who: "girl", text: "Okay... my turn! I got you three presents." },
+      { who: "girl", text: "Okay... my turn! I got you four presents." },
       { who: "girl", text: "Pick whichever one you want to open first!" },
     ],
 
@@ -640,12 +640,12 @@ window.GAME_CONFIG = {
   // The ACTUAL presents, opened one by one at the end
   // The real presents, opened at the end. Each one pops out as a little voucher.
   //   size: small, medium, big, square (big and fat), long (a flat rectangle) or tall box    value: the big text on the ticket
-  //   icon: food, gamepad or kiss          fine: the small print
+  //   icon: food, gamepad, kiss or wish          fine: the small print
   realPresents: [
     {
       size: "long",
       name: "LIEFERANDO GIFT CARD",
-      value: "$75",
+      value: "$100",
       icon: "food",
       note: "Dinner's on me! Order whatever you're craving. (The real card is coming soon, the website's being slow!)",
       fine: "valid for one very happy tummy",
@@ -661,10 +661,18 @@ window.GAME_CONFIG = {
     {
       size: "square",
       name: "GAME VOUCHER",
-      value: "$75",
+      value: "$100",
       icon: "gamepad",
-      note: "$75 for any game you want: Zenless, Yu-Gi-Oh!, anything. Your pick!",
+      note: "$100 for any game you want: Zenless, Yu-Gi-Oh!, anything. Your pick!",
       fine: "valid for any game, any time",
+    },
+    {
+      size: "medium",
+      name: "ANYTHING YOU WANT",
+      value: "$100",
+      icon: "wish",
+      note: "Treat yourself to whatever your heart wants. Clothes, gear, snacks, anything!",
+      fine: "no rules, no limits (well, $100)",
     },
   ],
 

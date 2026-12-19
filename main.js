@@ -434,8 +434,8 @@
   // ============ opening the real presents (by the fire, in any order) ============
   const gifts = { sel: 0, opened: [], card: false, last: -1, t: 0, age: 0, landed: 0 };
   const giftCanvas = $('gift-canvas'), gctx = giftCanvas.getContext('2d');
-  const GW = 96, GH = 44, FLOOR = 40;
-  const BOX_COLORS = [['#d93b45', '#f7c948'], ['#3f9d5d', '#ffffff'], ['#9b6bd6', '#f7c948']];   // red, green, purple (left to right)
+  const GW = 120, GH = 44, FLOOR = 40;
+  const BOX_COLORS = [['#d93b45', '#f7c948'], ['#3f9d5d', '#ffffff'], ['#9b6bd6', '#f7c948'], ['#4f7fd9', '#ffffff']];   // red, green, purple, blue (left to right)
   const BOX_SIZE = { small: [12, 11], medium: [20, 14], big: [26, 19], long: [32, 11], tall: [20, 27], square: [26, 19] };   // [width, height]
   const boxX = i => {   // center of each box: side by side by their real widths (the lids stick out 1px each side), 4px apart
     const ws = CFG.realPresents.map(g => (BOX_SIZE[g.size] || BOX_SIZE.medium)[0] + 2), gap = 4;
@@ -445,7 +445,7 @@
   };
 
   function openGifts() {
-    Object.assign(gifts, { sel: 0, opened: CFG.realPresents.map(() => false), card: false, last: -1, t: 0, age: 0, landed: 0, readyAt: performance.now() + 1900 });
+    Object.assign(gifts, { sel: 0, opened: CFG.realPresents.map(() => false), card: false, last: -1, t: 0, age: 0, landed: 0, readyAt: performance.now() + 700 + CFG.realPresents.length * 450 });
     show('gifts', updateGiftText);
   }
   function updateGiftText() {
@@ -481,7 +481,7 @@
   }
   // SPACE / click: put the voucher away, or open the selected present
   function giftAction(i) {
-    if (performance.now() < gifts.readyAt) return;   // wait until all three have popped in
+    if (performance.now() < gifts.readyAt) return;   // wait until they've all popped in
     if (gifts.card) {
       gifts.card = false;
       if (gifts.opened.every(Boolean)) { sfx.win(); show('end', null, startEnding); return; }
@@ -510,7 +510,7 @@
     giftAction(best);
   });
 
-  // three presents of different sizes; the selected one bobs, opened ones sit open with a glow
+  // the presents, all different sizes; the selected one bobs, opened ones sit open with a glow
   const confetti = [];
   function drawGift(dt) {
     const c = gctx;

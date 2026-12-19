@@ -285,6 +285,15 @@ XM.ITEMS = (() => {
       for (let x = 8; x < 24; x += 2) px(g, x, 28, 1, 1, '#ffffff');                               // the title
     } },
 
+    // a shopping bag with a heart on it: anything he wants
+    wish: { name: 'ANYTHING YOU WANT', draw(g) {
+      px(g, 11, 3, 10, 2, INK); px(g, 10, 4, 2, 7, INK); px(g, 20, 4, 2, 7, INK);     // the handles
+      px(g, 5, 9, 22, 20, INK); px(g, 6, 10, 20, 18, '#ff8fc7'); px(g, 6, 10, 20, 3, '#ffb3dc'); px(g, 6, 25, 20, 3, '#e86aa8');
+      px(g, 11, 15, 4, 3, '#ffffff'); px(g, 17, 15, 4, 3, '#ffffff'); px(g, 10, 16, 12, 3, '#ffffff');   // a heart
+      px(g, 11, 19, 10, 1, '#ffffff'); px(g, 12, 20, 8, 1, '#ffffff'); px(g, 13, 21, 6, 1, '#ffffff'); px(g, 14, 22, 4, 1, '#ffffff'); px(g, 15, 23, 2, 1, '#ffffff');
+      px(g, 24, 5, 1, 3, '#f7c948'); px(g, 23, 6, 3, 1, '#f7c948');                    // a sparkle
+    } },
+
     capsule: { name: 'CAPSULE', draw(g) {
       // clear top half (you can see the gold inside), pastel yellow bottom half
       for (let y = -11; y <= 11; y++) for (let x = -11; x <= 11; x++) {
