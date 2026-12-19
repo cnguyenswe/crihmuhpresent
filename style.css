@@ -683,3 +683,6 @@ body.touch .f-btn { display: grid; }
 .patch-choice .patch-keys { margin: 14px 0 0; font-size: clamp(7px, 1vw, 10px); opacity: 0.8; }
 body.touch .patch-choice .patch-keys { display: none; }
 #game-screen:has(.patch-choice:not(.hidden)) .inventory { display: none; }
+.capsule-hint .touch-only { display: none; }
+body.touch .capsule-hint .touch-only { display: inline; }
+body.touch .capsule-hint .key-only { display: none; }

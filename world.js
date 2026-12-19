@@ -12,7 +12,7 @@ XM.world = (() => {
   const LOOK_PICKS = { grocery: 'is', bakery: 'oL', flowers: 'n', cafe: 'yt', blindbox: 'ga', cards: 'qe', games: 'MJ', pets: 'AU', music: 'P%', movies: 'RV', home: '+^17' };
   const LOOKS = XM.CFG.story.look || {}, STORY = XM.CFG.story;   // what he says when he looks at them (config.js)
   const DOG_RUN = 105;       // how fast Lenny runs out to meet you
-  const DOG_GAP = 16;        // how far behind you he trots
+  const DOG_GAP = 30;        // how far behind you he trots
   const SNIFF = 60;          // how close a present has to be for Lenny to smell it
   const SPEED = 64;          // walking speed (pixels per second)
   const REACH = 24;         // how close you need to be to press F
@@ -1345,7 +1345,7 @@ XM.world = (() => {
         if (left > 0) dog.path.shift();
       }
       dog.moving = true;
-      if (toBoy < 26 && !paused) {
+      if (toBoy < 32 && !paused) {
         dog.mode = 'follow';
         dog.trail = [];
         dog.heartT = 2.5;   // a little heart pops up over his head
@@ -1571,7 +1571,7 @@ XM.world = (() => {
     const follow = dog.mode === 'follow' && dog.area === area.key;
     useArea(areas[key]);
     Object.assign(player, { x: spots.start.x, y: spots.start.y, dir: 'up', moving: false, leaving: false });
-    if (follow) Object.assign(dog, { area: key, x: player.x + 16, y: player.y, trail: [], sniff: null, faceLeft: true });
+    if (follow) Object.assign(dog, { area: key, x: player.x + 24, y: player.y, trail: [], sniff: null, faceLeft: true });
   };
   // back out the front door
   // Bowie's ghost: shows up outside the music store once he has the records
@@ -1599,7 +1599,7 @@ XM.world = (() => {
     useArea(areas.town);
     const d = areas[from].door;
     Object.assign(player, { x: d.x, y: d.y + 4, dir: 'down', moving: false, leaving: false });
-    if (follow) Object.assign(dog, { area: 'town', x: player.x + 16, y: player.y - 2, trail: [], sniff: null, faceLeft: true });
+    if (follow) Object.assign(dog, { area: 'town', x: player.x + 24, y: player.y - 2, trail: [], sniff: null, faceLeft: true });
     if (music >= 0 && from === 'shop' + music && given.has(from) && !bowieDone) {
       bowieDone = true;
       api.bowieReady = true;
