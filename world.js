@@ -2538,7 +2538,12 @@ XM.world = (() => {
     const tree = a.props.find(p => p.tree);
     if (tree) lights.push([tree.x + tree.img.width / 2, tree.y - tree.img.height * 0.45, 32, 46, 'rgba(255,170,110,0.1)']);
     const f = a.spots.fire;   // the fire glows out into the room from the firebox, not up over the mantel
-    if (f) { lights.push([f.x, f.y + 6, 18, 0, null]); lights.push([f.x, f.y + 14, 0, 54, 'rgba(255,140,70,0.24)']); lights.push([f.x, f.y + 3, 0, 18, 'rgba(255,165,90,0.24)']); }   // the firebox itself, and a warm pool of light on the floor in front
+    if (f) {   // the firebox shines, the hearth bricks catch a warm orange glow, and light pools on the floor in front
+      lights.push([f.x, f.y + 4, 26, 0, null]);
+      lights.push([f.x, f.y - 2, 0, 38, 'rgba(255,130,60,0.16)']);
+      lights.push([f.x, f.y + 14, 0, 58, 'rgba(255,140,70,0.26)']);
+      lights.push([f.x, f.y + 3, 0, 20, 'rgba(255,170,90,0.32)']);
+    }
     const tv = (a.spots.put || {}).tv;
     if (tv) lights.push([tv.x + 16, tv.y - 3, 11, 14, 'rgba(200,235,210,0.05)']);   // just the screen
     for (const w of a.spots.windows || []) lights.push([w.x + 11, w.y + 7, 12, 16, 'rgba(180,200,255,0.05)']);
