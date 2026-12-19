@@ -264,6 +264,9 @@ window.GAME_CONFIG = {
     // shoppers inside the stores (the & on the shop maps), in map order; null = just browsing, no chat
     // things to look at inside the house (F). The ones he puts stuff into are written for after it's put away.
     homeLook: {
+      // the two desks: his first, then hers (picked by where they sit)
+      "1": [{ who: "boy", text: "My PC. My game backlog is longer than this whole street." },
+            { who: "boy", text: "{girl}'s PC. Back to back with mine. I'm not allowed to touch her RGB settings." }],
       "3": [{ who: "boy", text: "The fridge. Mostly leftovers and hot sauce." }],
       "X": [{ who: "boy", text: "Our Christmas tree. We decorated it together. Every ornament has a story." }],
       "h": [{ who: "boy", text: "The fire's crackling and the TV's right above it. Best spot in the house." }],

@@ -830,7 +830,9 @@ XM.world = (() => {
     g.putImageData(im, 0, 0);
     return c;
   }
-  function makeDecor(t, tx, ty) { const d = makeDecorRaw(t, tx, ty); inkOutline(d.img); return d; }
+  // Christine's desk and chair sit back to back with his, so they face the other way
+  const hersDesk = (t, tx, ty) => (t === '1' && tile(tx - 1, ty) === '2') || (t === '2' && tile(tx + 1, ty) === '1');
+  function makeDecor(t, tx, ty) { const d = makeDecorRaw(t, tx, ty); inkOutline(d.img); if (hersDesk(t, tx, ty)) d.img = flipped(d.img); return d; }
   function makeDecorRaw(t, tx, ty) {
     const FLOWER = ['#ff5a5f', '#f7c948', '#ff9ad5', '#b9a3e3', '#ffffff', '#ff8c42'];
     const pick = k => FLOWER[Math.floor(hash(tx * 3 + k, ty * 5 - k) * FLOWER.length)];
@@ -1146,11 +1148,13 @@ XM.world = (() => {
       px(g, 8, 10, 5, 2, INK); px(g, 9, 10, 3, 1, '#cfd6e0'); px(g, 14, 10, 2, 2, INK);                                   // keyboard, mouse
       px(g, 0, 12, 16, 3, INK); px(g, 1, 12, 14, 2, '#8b5a2b'); px(g, 1, 12, 14, 1, '#a8733f');                          // desktop
       px(g, 1, 15, 2, 8, INK); px(g, 13, 15, 2, 8, INK);                                                                  // legs
-      px(g, 4, 15, 7, 8, INK); px(g, 5, 16, 5, 6, '#2b2b33'); px(g, 9, 16, 1, 6, '#b04ad9'); px(g, 6, 17, 2, 2, '#5bc0be');   // the tower, RGB and all
+      const hers = hersDesk(t, tx, ty);
+      px(g, 4, 15, 7, 8, INK); px(g, 5, 16, 5, 6, hers ? '#ece6f2' : '#2b2b33'); px(g, 9, 16, 1, 6, hers ? '#ff7ab8' : '#b04ad9'); px(g, 6, 17, 2, 2, hers ? '#b07ad9' : '#5bc0be');   // the tower, RGB and all (hers is white and pink)
     } else if (t === '2') {     // gaming chair from the side, turned toward the desk
       C(16, 24);
-      px(g, 10, 0, 5, 16, INK); px(g, 11, 1, 3, 14, '#2b2b2b'); px(g, 12, 1, 1, 14, '#d93b45'); px(g, 11, 2, 3, 2, '#3a3a44');   // tall back + headrest
-      px(g, 2, 13, 13, 4, INK); px(g, 3, 14, 11, 2, '#2b2b2b'); px(g, 3, 14, 11, 1, '#d93b45');                                 // seat
+      const hers = hersDesk(t, tx, ty), body = hers ? '#ece6f2' : '#2b2b2b', trim = hers ? '#ff8fc7' : '#d93b45';   // hers: white and pink
+      px(g, 10, 0, 5, 16, INK); px(g, 11, 1, 3, 14, body); px(g, 12, 1, 1, 14, trim); px(g, 11, 2, 3, 2, hers ? '#c9b3ec' : '#3a3a44');   // tall back + headrest
+      px(g, 2, 13, 13, 4, INK); px(g, 3, 14, 11, 2, body); px(g, 3, 14, 11, 1, trim);                                 // seat
       px(g, 4, 9, 7, 2, INK); px(g, 5, 9, 5, 1, '#3a3a44'); px(g, 8, 11, 2, 2, INK);                                             // armrest
       px(g, 7, 17, 2, 4, '#55555f'); px(g, 2, 21, 12, 1, '#55555f');                                                             // gas lift + base
       px(g, 2, 22, 2, 2, INK); px(g, 7, 22, 2, 2, INK); px(g, 12, 22, 2, 2, INK);                                                // wheels
@@ -1235,7 +1239,8 @@ XM.world = (() => {
       px(g, 0, 7, 4, 12, INK); px(g, 1, 8, 2, 10, '#b0563a'); px(g, 12, 7, 4, 12, INK); px(g, 13, 8, 2, 10, '#b0563a');
       px(g, 3, 11, 10, 7, INK); px(g, 4, 11, 8, 3, '#d08a6a'); px(g, 4, 14, 8, 3, '#b0563a');
       px(g, 2, 18, 2, 3, '#5a3a22'); px(g, 12, 18, 2, 3, '#5a3a22');
-      px(g, 5, 5, 6, 5, INK); px(g, 6, 6, 4, 3, '#f3eee6'); px(g, 7, 7, 2, 1, '#3f9d5d');                    // a little pillow
+      const pair = tile(tx + 1, ty) === '[';   // the second chair, on the other side of the lamp, has a pink heart pillow
+      px(g, 5, 5, 6, 5, INK); px(g, 6, 6, 4, 3, pair ? '#ffd0e4' : '#f3eee6'); px(g, 7, 7, 2, 1, pair ? '#e0457a' : '#3f9d5d');   // a little pillow
     } else if (t === '<') {     // coat rack: his coat, a red scarf and a beanie
       C(16, 32);
       px(g, 7, 3, 2, 26, INK); px(g, 8, 4, 1, 24, '#8b5a2b');
@@ -1749,7 +1754,7 @@ XM.world = (() => {
             if (t === '0') put('bowl', [X - TS, Y, X + TS, Y + TS]);
             else if (t === '4') put('kitchen', [X, Y, X + 3 * TS, Y + TS]);
             else if (t === '>' && tile(tx - 1, ty) !== '>') put('tv', [X, Y, X + 2 * TS, Y + TS]);
-            else if (t === '1') put('pc', tileBox(tx, ty));
+            else if (t === '1' && !hersDesk(t, tx, ty)) put('pc', tileBox(tx, ty));   // the deck goes on his desk
             else if (t === '{' && tile(tx - 1, ty) !== '{' && tile(tx, ty - 1) !== '{') put('table', [X, Y, X + 3 * TS, Y + 2 * TS]);
             else if (t === 'P') put('music', [X, Y - TS, X + 2 * TS, Y + TS]);
             if (t === '+' && tile(tx - 1, ty) !== '+') spots.bed = { x: X + 12, y: Y + 9, sortY: Y + TS };
@@ -2527,17 +2532,18 @@ XM.world = (() => {
     const g = darkC.getContext('2d');
     g.globalCompositeOperation = 'source-over';
     g.clearRect(0, 0, viewW, viewH);
-    g.fillStyle = 'rgba(14, 8, 32, 0.5)';
+    g.fillStyle = 'rgba(34, 14, 10, 0.36)';   // a warm, cozy dark
     g.fillRect(0, 0, viewW, viewH);
     const lights = [];   // [x, y, radius, glow]
     const tree = a.props.find(p => p.tree);
-    if (tree) lights.push([tree.x + tree.img.width / 2, tree.y - tree.img.height / 2, 34, 'rgba(255,214,120,0.16)']);
+    if (tree) lights.push([tree.x + tree.img.width / 2, tree.y - tree.img.height / 2, 40, 'rgba(255,170,110,0.07)']);
     const f = a.spots.fire;
-    if (f) lights.push([f.x, f.y - 4, 36, 'rgba(255,140,50,0.26)']);
+    if (f) { lights.push([f.x, f.y - 4, 64, 'rgba(255,140,70,0.24)']); lights.push([f.x, f.y - 2, 26, 'rgba(255,165,90,0.26)']); }   // the fire lights up the whole hearth
     const tv = (a.spots.put || {}).tv;
-    if (tv) lights.push([tv.x + 16, tv.y - 3, 22, 'rgba(140,230,150,0.14)']);
-    for (const w of a.spots.windows || []) lights.push([w.x + 11, w.y + 7, 16, 'rgba(140,170,255,0.12)']);
-    for (let tx = 0; tx < a.MW; tx++) if ('wv'.includes(a.map[0][tx])) for (const lx of [4, 12]) lights.push([tx * TS + lx + 0.5, 6.5, 4, null]);   // the garland bulbs
+    if (tv) lights.push([tv.x + 16, tv.y - 3, 24, 'rgba(200,235,210,0.06)']);
+    for (const w of a.spots.windows || []) lights.push([w.x + 11, w.y + 7, 20, 'rgba(180,200,255,0.07)']);
+    const bulbs = [];   // the garland bulbs
+    for (let tx = 0; tx < a.MW; tx++) if ('wv'.includes(a.map[0][tx])) for (const lx of [4, 12]) { bulbs.push([tx * TS + lx, 6]); lights.push([tx * TS + lx + 0.5, 6.5, 6, null]); }
     const flick = 1 + Math.sin(t * 9) * 0.04;   // a little firelight flicker
     const blob = (ctx, x, y, r, mid, col) => {
       const X = x - cam.x, Y = y - cam.y, R = r * flick, gr = ctx.createRadialGradient(X, Y, 0, X, Y, R);
@@ -2545,12 +2551,20 @@ XM.world = (() => {
       ctx.fillStyle = gr; ctx.fillRect(X - R, Y - R, 2 * R, 2 * R);
     };
     g.globalCompositeOperation = 'destination-out';   // the lights cut through the dark
-    for (const [x, y, r] of lights) blob(g, x, y, r, 0.75, k => `rgba(0,0,0,${k})`);
-    c.drawImage(darkC, 0, 0);
+    for (const [x, y, r] of lights) blob(g, x, y, r, 0.45, k => `rgba(0,0,0,${(k * 0.85).toFixed(3)})`);   // soft edges, no hard bright circles
+    c.drawImage(darkC, -cam.x, -cam.y, a.ground.width, a.ground.height, -cam.x, -cam.y, a.ground.width, a.ground.height);   // only over the room
     c.save();
+    c.beginPath(); c.rect(-cam.x, -cam.y, a.ground.width, a.ground.height); c.clip();   // the glow stays inside the house
     c.globalCompositeOperation = 'lighter';           // and give off a soft colored glow
-    for (const [x, y, r, col] of lights) if (col) blob(c, x, y, r * 1.3, 0.4, k => col.replace(/[\d.]+\)$/, m => (parseFloat(m) * k).toFixed(3) + ')'));
+    for (const [x, y, r, col] of lights) if (col) blob(c, x, y, r * 1.15, 0.35, k => col.replace(/[\d.]+\)$/, m => (parseFloat(m) * k).toFixed(3) + ')'));
+    // the string lights: every bulb a bright color, twinkling, with its own little glow
+    const BULB = [[255, 70, 90], [80, 230, 120], [90, 170, 255], [255, 215, 70], [255, 110, 220]];
+    bulbs.forEach(([x, y], i) => {
+      const [r, gg, b] = BULB[i % BULB.length], tw = 0.55 + 0.45 * Math.abs(Math.sin(t * 2.2 + i * 1.7));
+      blob(c, x + 0.5, y + 0.5, 7, 0.35, k => `rgba(${r},${gg},${b},${(0.38 * tw * k).toFixed(3)})`);
+    });
     c.restore();
+    bulbs.forEach(([x, y], i) => { const [r, gg, b] = BULB[i % BULB.length]; px(c, Math.round(x - cam.x), Math.round(y - cam.y), 1, 2, `rgb(${r},${gg},${b})`); });
   }
   // little bursts of light inside a window
   function drawFireworks(c, w, fw, wi) {
