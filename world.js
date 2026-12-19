@@ -246,11 +246,22 @@ XM.world = (() => {
       px(g, sx, 11, w, 11, INK);
       px(g, sx + 1, 12, w - 2, 9, kind === 'work' ? '#2e3a7a' : kind === 'home' ? '#6a3fa0' : signCol || '#3f7a5a');
       text(g, word, 32 - Math.floor((word.length * 4 - 1) / 2), 14, kind === 'work' ? '#ffd56b' : '#ffffff');
-      if (kind === 'home') { heart(g, 19, 14, '#ffc2d1'); heart(g, 40, 14, '#ffc2d1'); }
+      if (kind === 'home') homeSign(g);
     }
     return c;
   }
 
+  // the sign over our front door: a wood frame, a cream board, big bold red letters, two little hearts
+  function homeSign(g) {
+    const F = { H: ['X...X', 'X...X', 'X...X', 'XXXXX', 'X...X', 'X...X', 'X...X'], O: ['.XXX.', 'X...X', 'X...X', 'X...X', 'X...X', 'X...X', '.XXX.'],
+                M: ['X...X', 'XX.XX', 'X.X.X', 'X.X.X', 'X...X', 'X...X', 'X...X'], E: ['XXXXX', 'X....', 'X....', 'XXXX.', 'X....', 'X....', 'XXXXX'] };
+    const w = 41, sx = 32 - Math.floor(w / 2), y = 10;
+    px(g, sx, y, w, 13, INK); px(g, sx + 1, y + 1, w - 2, 11, '#8b5a2b'); px(g, sx + 1, y + 1, w - 2, 1, '#a8733f');
+    px(g, sx + 2, y + 2, w - 4, 9, '#fff3dc');
+    [...'HOME'].forEach((ch, n) => F[ch].forEach((r, j) => { for (let i = 0; i < 5; i++) if (r[i] === 'X') px(g, sx + 9 + n * 6 + i, y + 3 + j, 1, 1, '#d93b45'); }));
+    for (const hx of [sx + 4, sx + w - 7]) { px(g, hx, y + 5, 1, 1, '#ff5a8a'); px(g, hx + 2, y + 5, 1, 1, '#ff5a8a'); px(g, hx, y + 6, 3, 1, '#ff5a8a'); px(g, hx + 1, y + 7, 1, 1, '#ff5a8a'); }
+    px(g, sx + 1, y - 1, 14, 1, WHITE); px(g, sx + 2, y - 2, 10, 1, WHITE);   // a little snow on top
+  }
   // the barn at Tegridy Farms (closed for the holidays!)
   // a guy frozen solid in a snowdrift by the pond: frosty hair, icicles, intense stare
   function makeFrozenGuy() {
@@ -547,8 +558,7 @@ XM.world = (() => {
   }
   function makeReindeer() {
     // a glowing wire-frame reindeer, like the light-up yard ones
-    const c = mk(22, 20), g = c.getContext('2d'), L = '#fff6c8', D = '#e8c35a';
-    px(g, 3, 18, 17, 2, 'rgba(255,236,170,0.35)');
+    const c = mk(22, 20), g = c.getContext('2d'), L = '#e8a93a', D = '#fff3c4';
     px(g, 7, 8, 12, 1, L); px(g, 7, 12, 12, 1, L); px(g, 7, 8, 1, 5, L); px(g, 18, 8, 1, 5, L);   // body
     for (const x of [8, 10, 16, 18]) px(g, x, 13, 1, 5, L);                                    // legs
     px(g, 6, 5, 1, 4, L); px(g, 5, 4, 2, 1, L);                                                // neck
@@ -556,8 +566,43 @@ XM.world = (() => {
     px(g, 0, 5, 1, 1, '#ff5a5f');                                                              // red nose
     px(g, 2, 0, 1, 3, L); px(g, 1, 0, 1, 1, L); px(g, 4, 0, 1, 3, L); px(g, 5, 1, 1, 1, L);     // antlers
     px(g, 19, 7, 1, 2, L);                                                                     // tail
-    for (const [x, y] of [[9, 8], [13, 8], [17, 12], [11, 12], [3, 3], [7, 10], [18, 10]]) px(g, x, y, 1, 1, D);
+    for (const [x, y] of [[9, 8], [13, 8], [17, 12], [11, 12], [3, 3], [7, 10], [18, 10], [15, 8], [8, 15], [16, 16], [6, 6]]) px(g, x, y, 1, 1, D);
+    inkOutline(c, [0x6b, 0x3e, 0x12]);
+    const glow = mk(22, 20), gg = glow.getContext('2d');
+    px(gg, 3, 18, 17, 2, 'rgba(255,214,120,0.35)'); gg.drawImage(c, 0, 0);
+    return glow;
+  }
+  // a spiral light tree: a thin pole, warm bulbs winding up a cone, a gold star on top
+  function makeSpiralTree(tall) {
+    const h = tall ? 34 : 28, c = mk(16, h), g = c.getContext('2d'), top = 7, bot = h - 3, turns = tall ? 5 : 4;
+    px(g, 2, h - 2, 12, 2, 'rgba(255,214,120,0.35)');
+    px(g, 7, top, 1, bot - top + 1, '#9a8a6a');                                              // the pole
+    const front = [];
+    for (let i = 0; i <= 200; i++) {
+      const t = i / 200, a = t * Math.PI * 2 * turns, y = Math.round(top + (bot - top) * t), x = Math.round(7.5 + (1 + t * 6) * Math.sin(a));
+      if (Math.cos(a) < 0) px(g, x, y, 1, 1, '#c98a2a'); else front.push([x, y, i]);          // the back of the spiral is dimmer
+    }
+    for (const [x, y, i] of front) px(g, x, y, 1, 1, i % 7 === 0 ? '#fff6c8' : '#f2b630');
+    const st = mk(16, 8), sg = st.getContext('2d');                                          // the star, outlined
+    for (const [x, y, w] of [[7, 1, 1], [6, 2, 3], [4, 3, 7], [5, 4, 5], [5, 5, 2], [8, 5, 2]]) px(sg, x, y, w, 1, '#ffd56b');
+    px(sg, 7, 3, 1, 1, '#fff6c8');
+    inkOutline(st, [0x6b, 0x3e, 0x12]);
+    g.drawImage(st, 0, -1);
     return c;
+  }
+  // a giant glowing ornament in the snow: red, green or warm white, gold cap and hanger
+  function makeOrnament(k) {
+    const c = mk(16, 18), g = c.getContext('2d');
+    const [col, hi] = [['#e0344a', '#ff8a9a'], ['#3f9d5d', '#8fe0a0'], ['#f5e6b8', '#fffbe8']][k % 3];
+    for (let dy = -6; dy <= 6; dy++) { const w = Math.round(Math.sqrt(42 - dy * dy)); px(g, 8 - w, 10 + dy, 2 * w, 1, col); }
+    px(g, 4, 6, 3, 2, hi); px(g, 3, 8, 2, 2, hi);                                         // shine
+    for (const [x, y] of [[9, 7], [12, 10], [6, 12], [10, 14], [4, 11], [11, 5]]) px(g, x, y, 1, 1, '#fff6c8');   // little lights
+    px(g, 5, 2, 6, 3, '#e8c35a'); px(g, 5, 2, 6, 1, '#f7dc8a'); px(g, 7, 0, 2, 2, '#c9a24a');   // cap + hanger
+    inkOutline(c);
+    const out = mk(16, 18), o = out.getContext('2d');
+    px(o, 1, 16, 14, 2, k % 3 === 0 ? 'rgba(255,90,110,0.3)' : k % 3 === 1 ? 'rgba(110,220,140,0.3)' : 'rgba(255,230,150,0.35)');
+    o.drawImage(c, 0, 0);
+    return out;
   }
   function makeGiftPile() {
     const c = mk(20, 16), g = c.getContext('2d');
@@ -712,7 +757,7 @@ XM.world = (() => {
   }
   // every piece of furniture gets a crisp dark outline: any empty pixel touching a light one is inked in
   // (sprites that already have their outline are left as they are)
-  function inkOutline(c) {
+  function inkOutline(c, rgb = [0x2b, 0x1d, 0x2a]) {
     if (!c || c.width < 3) return c;
     const w = c.width, h = c.height, g = c.getContext('2d'), im = g.getImageData(0, 0, w, h), d = im.data;
     const solid = i => d[i + 3] >= 200, light = i => solid(i) && 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2] >= 60;
@@ -721,7 +766,7 @@ XM.world = (() => {
       const i = (y * w + x) * 4; if (solid(i)) continue;
       if ((x > 0 && light(i - 4)) || (x < w - 1 && light(i + 4)) || (y > 0 && light(i - w * 4)) || (y < h - 1 && light(i + w * 4))) add.push(i);
     }
-    for (const i of add) { d[i] = 0x2b; d[i + 1] = 0x1d; d[i + 2] = 0x2a; d[i + 3] = 255; }
+    for (const i of add) { d[i] = rgb[0]; d[i + 1] = rgb[1]; d[i + 2] = rgb[2]; d[i + 3] = 255; }
     g.putImageData(im, 0, 0);
     return c;
   }
@@ -1299,8 +1344,43 @@ XM.world = (() => {
     px(g, 4, 8, 1, 1, '#f4a3a8'); px(g, 12, 8, 1, 1, '#f4a3a8');
     return c;
   }
+  // townsfolk with a look all their own (drawn here, like Grandpa Joe); E is an eye, which shuts on a blink
+  const FOLK = {
+    grandma: { pal: { K: INK, H: '#eceaf2', S: '#f2c9a0', s: '#d9a880', E: INK, P: '#f4a3a8', M: '#c9636b', R: '#e88fb0', N: '#c9a06a', Y: '#d93b45', W: '#ffffff', L: '#6a4a8a', B: '#4a8fd9' },
+      rows: ['......KKKK......', '.....KHHHHK.....', '......KHHK......', '....KKKKKKKK....', '...KHHHHHHHHK...', '...KHSSSSSSHK...', '...KHSESSESHK...', '...KHPSSSSPHK...', '...KHSSMMSSHK...', '....KKSSSSKK....', '...KKRRRRRRKK...', '..KRRRRRRRRRRK..', '..KRRRRRRRRRRK..', '..KRSNYYYYNSRK..', '..KRKNYWWYNKRK..', '..KKKKYYYYKKKK..', '...KLLLYYLLLK...', '...KLLLLLLLLK...', '...KLLLLLLLLK...', '...KLLLLLLLLK.KK', '...KLLLLLLLLKKBK', '...KKKKKKKKKKKBK', '....KK....KK.KK.', '....KK....KK....'],
+      extra: g => {  } },
+    snowkid: { pal: { K: INK, W: '#ffffff', B: '#3fb8a8', H: '#6b4226', S: '#e8b48a', s: '#c99a72', E: INK, P: '#f4a3a8', M: '#c9636b', O: '#f08a24', G: '#d93b45', D: '#3a3a44' },
+      rows: ['................', '................', '................', '.......KK.......', '......KWWK......', '.....KKKKKK.....', '....KBBBBBBK....', '...KBWBWBWBWK...', '...KKKKKKKKKK...', '...KHSSSSSSHK...', '...KHSESSESHK...', '...KHPSSSSPHK...', '....KSSMMSSK....', '....KKKKKKKK....', '...KOOOOOOOOK...', '..KOOOKWWKOOOK..', '..KOOKWWWWKOOK..', '..KOOGKWWKGOOK..', '..KOOOOKKOOOOK..', '...KOOOOOOOOK...', '...KOOOKKOOOK...', '...KOOK..KOOK...', '...KDDK..KDDK...', '...KKKK..KKKK...'],
+      extra: g => {  } },
+    mailman: { pal: { K: INK, C: '#2f4a8a', Y: '#f7c948', S: '#e0a878', s: '#c08a5c', E: INK, M: '#6b4226', U: '#4a6fb8', A: '#8b5a2b', N: '#24305e' },
+      rows: ['................', '....KKKKKKKK....', '...KCCCCCCCCK...', '...KCCCYYCCCK...', '...KKKKKKKKKKKK.', '...KSSSSSSSSK...', '...KSSESSESSK...', '...KSSSSSSSSK...', '...KSSMMMMSSK...', '....KSSSSSSK....', '...KKUUUUUUKK...', '..KUUUAUUUUUUK..', '..KUUUUAUUUUUK..', '..KUUUUUAUUUUK..', '..KSUUUUUAUUSK..', '...KUUUUUUUUK...', '...KNNNNNNNNK...', '...KNNNKKNNNK...', '...KNNK..KNNK...', '...KNNK..KNNK...', '...KNNK..KNNK...', '..KKKKK..KKKKK..', '................', '................'],
+      extra: g => { px(g, 10, 9, 3, 4, INK); px(g, 11, 10, 1, 2, '#ffffff'); px(g, 12, 8, 3, 5, INK); px(g, 13, 9, 1, 3, '#ff8fb1');
+        px(g, 9, 12, 7, 8, INK); px(g, 10, 13, 5, 6, '#a8733f'); px(g, 10, 13, 5, 1, '#c98a4a'); px(g, 12, 15, 1, 2, '#6b4226'); } },
+    caroler: { pal: { K: INK, H: '#c8642e', S: '#f2c9a0', s: '#d9a880', E: INK, P: '#f4a3a8', M: '#ff8fb1', O: '#8a1f2c', W: '#ffffff', R: '#d93b45', G: '#3f9d5d', Y: '#f7c948', D: '#3a3a44' },
+      rows: ['................', '.....KKKKKK.....', '....KHHHHHHK....', '...KHHHHHHHHK...', '...KHSSSSSSHK...', '...KHSESSESHK...', '..KMHPSSSSPHMK..', '...KHSSOOSSHK...', '...KHKSSSSKHK...', '..KWWWWWWWWWWK..', '..KRRRRRRRRRRK..', '..KRRKKKKKKRRK..', '..KRSKGGGGKSRK..', '..KRRKGYYGKRRK..', '..KRRKKKKKKRRK..', '..KRRRRRRRRRRK..', '..KRRRRRRRRRRK..', '..KWWWWWWWWWWK..', '....KDDK.KDDK...', '....KDDK.KDDK...', '...KKKKK.KKKKK..', '................', '................', '................'],
+      extra: g => { px(g, 14, 0, 1, 4, INK); px(g, 13, 3, 2, 2, INK); px(g, 14, 0, 2, 1, INK); } },
+    nick: { pal: { K: INK, R: '#d93b45', W: '#f4f4f8', S: '#f2c9a0', G: '#1e1e24', P: '#e8707a', M: '#c9636b', H: '#3fb8a8', F: '#ff8fb1' },
+      rows: ['................', '....KKKKKKKK....', '...KRRRRRRRRK...', '..KWWWWWWWWWWK..', '...KSSSSSSSSK...', '...KGWGGKGWGGK..', '..KWSSSSSSSSWK..', '..KWWSSPPSSWWK..', '..KWWWWWWWWWWK..', '..KWWWWMMWWWWK..', '.KHKWWWWWWWWKHK.', '.KHHKWWWWWWKHHK.', '.KHFHKWWWWKHFHK.', '.KHHHFKKKKHHFHK.', '.KSHFHHHHHHHHSK.', '..KHHHHHHHFHHK..', '..KRRRRRRRRRRK..', '..KRRRRKKRRRRK..', '..KRRRK..KRRRK..', '..KRRRK..KRRRK..', '.KKKKKK..KKKKKK.', '.KKKKKK..KKKKKK.', '................', '................'],
+      extra: g => { px(g, 12, 10, 4, 6, INK); px(g, 13, 11, 2, 4, '#ffffff'); px(g, 13, 11, 2, 1, '#4a8fd9'); } },
+    jogger: { pal: { K: INK, H: '#6b4226', B: '#4a8fd9', S: '#f2c9a0', s: '#d9a880', E: INK, P: '#f4a3a8', M: '#c9636b', T: '#9be15d', O: '#d93b45', W: '#ffffff', Z: '#e8eef8' },
+      rows: ['................', '....KKKKKKKK....', '...KHHHHHHHHK...', '...KBBBBBBBBK...', '...KSSSSSSSSK...', '...KSSESSESSK...', '...KSPSSSSPSK...', '...KSSSMMSSSK...', '....KSSSSSSK....', '...KKTTTTTTKK...', '..KSTTTTTTTTSK..', '..KSTTTTTTTTSK..', '..KSTTTTTTTTSK..', '..KKKTTTTTTKKK..', '...KOOOOOOOOK...', '...KOOOKKOOOK...', '...KSSK..KSSK...', '...KSSK..KSSK...', '...KSSK..KSSK...', '...KWWK..KWWK...', '..KZZZK..KZZZK..', '..KKKKK..KKKKK..', '................', '................'],
+      extra: g => {  } },
+    tangle: { pal: { K: INK, H: '#6b4226', S: '#f2c9a0', s: '#d9a880', E: INK, M: '#8a4a3a', B: '#8b5a2b', R: '#d93b45', D: '#5a1e24', G: '#2e7d4f', Y: '#f7c948', N: '#4a6fb8' },
+      rows: ['................', '....KKKKKKKK....', '...KHHHHHHHHK...', '...KHSSSSSSHK...', '...KSSESSESSK...', '...KSSSSSSSSK...', '...KBSSMMSSBK...', '...KBBBBBBBBK...', '....KBBBBBBK....', '...KKRRRRRRKK...', '..KRDRDRDRDRDK..', '..KRRKKKKKKRRK..', '..KRKGYGGRGKRK..', '..KSKGGBGGYKSK..', '..KKKRGGYGBKKK..', '...KNKKKKKKNK...', '...KNNNNNNNNK...', '...KNNNKKNNNK...', '...KNNK..KNNK...', '...KNNK..KNNK...', '..KKKKK..KKKKK..', '................', '................', '................'],
+      extra: g => { px(g, 13, 15, 1, 5, '#2e7d4f'); px(g, 13, 17, 1, 1, '#ff5a5f'); px(g, 13, 19, 1, 1, '#f7c948'); } },
+    skater: { pal: { K: INK, W: '#ffffff', H: '#2b1d2a', S: '#e8b48a', s: '#c99a72', E: '#4a3a5a', P: '#f4a3a8', M: '#c9636b', T: '#3fa8b8', Z: '#ffffff', L: '#3a3a44', B: '#8b5a2b' },
+      rows: ['.......KK.......', '......KWWK......', '....KKKKKKKK....', '...KWWWWWWWWK...', '...KHHHHHHHHK...', '...KHSESSESHK...', '...KHPSSSSPHK...', '...KHSSMMSSHK...', '...KHHSSSSHHK...', '...KHKTTTTKHK...', '..KKTTTTTTTTKK..', '..KTTTTZTTTTTK..', '..KTTTTZTTTTTK..', '..KSTTTZTTTTSK..', '...KTTTTTTTTK...', '...KLLLLLLLLK...', '...KLLLKKLLLK...', '...KLLK..KLLK...', '...KLLK..KLLK...', '..KBBBK..KBBBK..', '..KKKKK..KKKKK..', '................', '................', '................'],
+      extra: g => { px(g, 12, 9, 4, 6, INK); px(g, 13, 10, 2, 3, '#ffffff'); px(g, 12, 14, 4, 1, '#cfd6e0'); px(g, 12, 15, 4, 1, INK); } },
+  };
+  function makeFolk(kind, blink) {
+    const f = FOLK[kind], rows = blink ? f.rows.map(r => r.replace(/E/g, 's')) : f.rows;
+    const c = XM.rowsToCanvas(rows, f.pal);
+    f.extra(c.getContext('2d'));
+    return c;
+  }
   function keeperFrames(kind) {
     if (keeperArt[kind]) return keeperArt[kind];
+    if (FOLK[kind]) return (keeperArt[kind] = { open: makeFolk(kind, false), blink: makeFolk(kind, true) });
     if (kind === 'nerd') { const n = makeNerd(); return (keeperArt[kind] = { open: n, blink: n }); }
     if (kind === 'grandpa') return (keeperArt[kind] = { open: makeGrandpa(false), blink: makeGrandpa(true) });
     const own = kind.startsWith('npc') ? XM.SPR.townsfolk[+kind.slice(3) % XM.SPR.townsfolk.length] : (XM.SPR.keepers || {})[kind];
@@ -1379,12 +1459,15 @@ XM.world = (() => {
       drawFloorTile(g, tx, ty);
     }
   }
-  // a stocking with an initial on its white cuff
+  // a stocking with a fluffy white cuff, a white heel and toe, and an initial stitched on the leg
+  const STOCKING = ['KKKKKKKK..', 'KWWWWWWK..', 'KwwwwwwK..', 'KKKKKKKK..', '.KCCCCCK..', '.KCCCCCK..', '.KCCCCCK..',
+                    '.KCCCCCK..', '.KCCCCCK..', '.KCCCCCK..', '.KCCCCCCK.', '.KCCCCCCCK', '.KHCCCCTTK', '..KHHKKKK.', '...KK.....'];
+  const LETTERS = { A: ['.W.', 'W.W', 'WWW', 'W.W', 'W.W'], C: ['.WW', 'W..', 'W..', 'W..', '.WW'], L: ['W..', 'W..', 'W..', 'W..', 'WWW'] };
   function initialStocking(g, x, y, col, ch) {
-    px(g, x + 1, y + 6, 6, 5, INK); px(g, x + 1, y + 10, 9, 4, INK);
-    px(g, x + 2, y + 6, 4, 5, col); px(g, x + 2, y + 11, 7, 2, col); px(g, x + 8, y + 11, 1, 2, '#ffffff');
-    px(g, x, y, 8, 7, INK); px(g, x + 1, y + 1, 6, 5, '#ffffff');
-    text(g, ch, x + 2, y + 1, col);
+    const pal = { K: INK, W: '#ffffff', w: '#dfe6f0', C: col, H: '#ffffff', T: '#ffffff' };
+    STOCKING.forEach((r, j) => { for (let i = 0; i < r.length; i++) if (pal[r[i]]) px(g, x + i, y + j, 1, 1, pal[r[i]]); });
+    px(g, x + 6, y + 4, 1, 7, 'rgba(0,0,0,0.18)');   // a little shade down the leg
+    (LETTERS[ch] || []).forEach((r, j) => { for (let i = 0; i < 3; i++) if (r[i] === 'W') px(g, x + 3 + i, y + 5 + j, 1, 1, '#ffffff'); });
   }
   function stocking(g, x, y, col) {
     px(g, x, y + 2, 4, 6, col); px(g, x, y + 7, 6, 3, col);
@@ -1417,7 +1500,7 @@ XM.world = (() => {
         for (let x = -2; x < W + 2; x += 2) px(g, X + x, Y + 27, 2, 1, '#2f7d52');
         px(g, X + 3, Y + 19, 2, 4, '#f4f8ff'); px(g, X + 3, Y + 18, 2, 1, '#f7c948');
         px(g, X + 59, Y + 19, 2, 4, '#f4f8ff'); px(g, X + 59, Y + 18, 2, 1, '#f7c948');
-        initialStocking(g, X + 1, Y + 27, '#d93b45', 'A'); initialStocking(g, X + 11, Y + 27, '#b07ad9', 'C'); initialStocking(g, X + 50, Y + 27, '#3f9d5d', 'L');
+        initialStocking(g, X + 0, Y + 26, '#d93b45', 'A'); initialStocking(g, X + 10, Y + 26, '#b07ad9', 'C'); initialStocking(g, X + 53, Y + 26, '#3f9d5d', 'L');
         px(g, X + 21, Y + 29, 22, 16, INK); px(g, X + 22, Y + 30, 20, 15, '#1e1418');
         px(g, X - 2, Y + 44, W + 4, 4, '#8a8a96'); px(g, X - 2, Y + 44, W + 4, 1, '#b0b0bc'); px(g, X - 2, Y + 47, W + 4, 1, INK);   // stone hearth
         // warm glow on the floor in front of it
@@ -1528,12 +1611,16 @@ XM.world = (() => {
           props.push({ img: ART.cane, x: X + 2, y: Y + TS });
         } else if (!indoor && t === 'R') {
           props.push({ img: ART.reindeer, x: X - 3, y: Y + TS + 1 });
+        } else if (!indoor && t === 'V') {   // spiral light tree
+          props.push({ img: makeSpiralTree(hash(tx, ty) > 0.5), x: X, y: Y + TS });
+        } else if (!indoor && t === 'U') {   // giant glowing ornament
+          props.push({ img: makeOrnament(tx + ty), x: X, y: Y + TS + 1 });
         } else if (!indoor && t === 'Y') {
           props.push({ img: ART.gifts, x: X - 2, y: Y + TS });
         } else if (!indoor && t === 'N') {
           const i = npcN++;
           spots.npcs.push({ x: X + 8, y: Y + 14, look: ((STORY.npcs || [])[i] || {}).look || 'npc' + npcLookN++, i });
-          if (i % 2 === 0 && (STORY.npcs || [])[i]) spots.things.push({ type: 'npc', i, x: X + 8, y: Y + TS + 6, bubbleY: Y - 14, box: tileBox(tx, ty) });
+          if ((STORY.npcs || [])[i]) spots.things.push({ type: 'npc', i, x: X + 8, y: Y + TS + 6, bubbleY: Y - 14, box: tileBox(tx, ty) });
         } else if (!indoor && isTopLeft(tx, ty, '!')) {
           // the concert stage
           props.push({ img: makeStage(), x: X, y: Y + 3 * TS - 1 });
@@ -1556,7 +1643,7 @@ XM.world = (() => {
           spots.things.push({ type: 'nerd', x: X + 8, y: Y + TS + 6, bubbleY: Y - 18, box: tileBox(tx, ty) });
         } else if (indoor && t === '&') {
           // a shopper browsing inside (their lines are story.shoppers in config.js, per shop)
-          const i = npcN++, look = 'npc' + npcLookN++;
+          const i = npcN++, look = ((((STORY.shoppers || {})[kind] || [])[i]) || {}).look || 'npc' + npcLookN++;
           spots.npcs.push({ x: X + 8, y: Y + 14, look, i });
           if (((STORY.shoppers || {})[kind] || [])[i]) spots.things.push({ type: 'shopper', kind, i, x: X + 8, y: Y + TS + 6, bubbleY: Y - 14, box: tileBox(tx, ty) });
         } else if (t === 'Q' && !indoor) {
@@ -1709,7 +1796,7 @@ XM.world = (() => {
       px(c, sx + 16, sy + 1, 4, 2, '#d93b45'); px(c, sx + 19, sy, 2, 2, '#ffffff');                              // santa hat tip
       px(c, sx, sy + (Math.floor(t * 10) % 13), 22, 1, 'rgba(255,255,255,0.08)');                              // scanline
     } else if (spot === 'pc') {        // the Orcust deck, next to the keyboard
-      px(c, X + 10, Y + 1, 5, 6, INK); px(c, X + 11, Y + 2, 3, 4, '#5a2a8a'); px(c, X + 11, Y + 2, 3, 1, '#f7c948');
+      px(c, X + 8, Y - 3, 5, 7, INK); px(c, X + 9, Y - 2, 3, 5, '#5a2a8a'); px(c, X + 9, Y - 2, 3, 1, '#f7c948'); px(c, X + 10, Y, 1, 1, '#f7c948');   // standing on the desktop
     } else if (spot === 'table') {     // fresh bread for breakfast
       const bx = X + 9, by = Y + 4;
       px(c, bx, by, 9, 5, INK); px(c, bx + 1, by, 7, 4, '#c98a4a'); px(c, bx + 2, by, 1, 1, '#f5d29a'); px(c, bx + 4, by, 1, 1, '#f5d29a'); px(c, bx + 6, by, 1, 1, '#f5d29a');   // a loaf

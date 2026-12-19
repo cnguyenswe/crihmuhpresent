@@ -451,7 +451,7 @@ body.touch .f-btn { display: grid; }
 .music-btn {
   position: fixed;
   left: 14px;
-  top: 70px;
+  bottom: 14px;   /* settings live in the bottom-left corner */
   z-index: 20;
   display: inline-flex;
   align-items: center;
@@ -468,7 +468,8 @@ body.touch .f-btn { display: grid; }
 }
 .music-btn.off { color: #8f88a0; }
 .music-btn svg { width: 12px; height: 14px; display: block; }
-#title-screen.active ~ .music-btn, #end-screen.active ~ .music-btn { top: 14px; }
+#title-screen.active ~ .music-btn, #end-screen.active ~ .music-btn { top: 14px; bottom: auto; }
+body.touch .music-btn { bottom: 196px; }   /* above the d-pad */
 
 
 /* ---------- gacha capsule ---------- */
@@ -656,7 +657,8 @@ body.touch .f-btn { display: grid; }
 .title-song.spotify iframe { border-radius: 12px; }
 
 /* ---------- the funky eye-patch ---------- */
-.patch-btn { position: absolute; top: 110px; }
+.patch-btn { position: absolute; bottom: 58px; }
+body.touch .patch-btn { bottom: 240px; }
 .patch-btn.hidden, .patch-choice.hidden { display: none; }
 .patch-btn.off { color: #8f88a0; }
 #game-screen.talking .patch-btn { display: none; }

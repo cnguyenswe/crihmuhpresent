@@ -247,14 +247,19 @@ window.GAME_CONFIG = {
       { who: null, text: "{dog} is tagging along with you now!" },
     ],
     // the townsfolk, one line each (in map order, top to bottom)
-    // only every other townsperson stops to chat (the 1st, 3rd, 5th and 7th in map order)
+    // null = just strolling, no chat. look picks a hand-drawn character (grandpa, grandma, snowkid, mailman, caroler, nick)
     npcs: [
+      { label: "Dale", look: "jogger", text: "Shorts in December? My legs are built different. ...They can't feel anything, but they're built different." },
       { label: "Grandpa Joe", look: "grandpa", text: "Back in my day, we walked to the shops uphill both ways. In the snow." },
-      null,
+      { label: "Grandma Rose", look: "grandma", text: "I've knitted forty-two scarves this winter. Nobody in this town is allowed to be cold." },
       { label: "Lily", text: "My cat knocked our tree over twice already. It's a Christmas tradition now." },
-      null,
+      { label: "Mia", look: "snowkid", text: "I'm not gonna throw this snowball at you. I'm just... holding it. Menacingly." },
+      { label: "Carol", look: "caroler", text: "Fa la la la la... sorry, that song's been stuck in my head since November." },
+      { label: "Nina", look: "skater", text: "I did one spin on the frozen lake and now I'm basically a professional. Please don't check." },
       { label: "Max", text: "Santa's running late this year. I've been waiting out here since noon." },
-      null,
+      { label: "Gary", look: "tangle", text: "Every year I put these lights away neatly. Every year they come out like THIS." },
+      { label: "Nick", look: "nick", text: "Just grabbing some milk and cookies. For a... friend. Big night tonight. Don't worry about it." },
+      { label: "Pete", look: "mailman", text: "Two thousand Christmas cards today. My feet have officially retired." },
       { label: "Ava", text: "Hot cocoa, fuzzy socks and Christmas movies. That's my whole plan tonight!" },
     ],
     // shoppers inside the stores (the & on the shop maps), in map order; null = just browsing, no chat

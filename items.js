@@ -13,6 +13,17 @@ XM.ITEMS = (() => {
   }
   function outlinedDot(g, cx, cy, r, col) { dot(g, cx, cy, r + 1, INK); dot(g, cx, cy, r, col); }
 
+  // a crisp dark outline around everything drawn so far (empty pixels touching a drawn one)
+  function outline(g) {
+    const c = g.canvas, w = c.width, h = c.height, im = g.getImageData(0, 0, w, h), d = im.data, add = [];
+    const on = i => d[i + 3] > 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4; if (on(i)) continue;
+      if ((x > 0 && on(i - 4)) || (x < w - 1 && on(i + 4)) || (y > 0 && on(i - w * 4)) || (y < h - 1 && on(i + w * 4))) add.push(i);
+    }
+    for (const i of add) { d[i] = 0x2b; d[i + 1] = 0x1d; d[i + 2] = 0x2a; d[i + 3] = 255; }
+    g.putImageData(im, 0, 0);
+  }
   const ART = {
     // a wrapped little present
     present: { name: 'LITTLE PRESENT', draw(g) {
@@ -301,41 +312,38 @@ XM.ITEMS = (() => {
 
     // voucher icons
     food: { name: 'FOOD', draw(g) {
-      // a takeout bag with a fork and spoon
-      px(g, 7, 10, 18, 19, INK); px(g, 8, 11, 16, 17, '#9b6bd6'); px(g, 8, 11, 16, 3, '#b994e8');
-      px(g, 11, 6, 2, 6, INK); px(g, 19, 6, 2, 6, INK); px(g, 11, 5, 10, 2, INK);       // handle
-      px(g, 12, 17, 8, 7, '#f6efff');
-      px(g, 13, 18, 1, 5, '#6b6b7a'); px(g, 12, 18, 1, 2, '#6b6b7a'); px(g, 14, 18, 1, 2, '#6b6b7a');   // fork
-      px(g, 17, 18, 2, 2, '#6b6b7a'); px(g, 17, 20, 1, 3, '#6b6b7a');                                    // spoon
-      px(g, 22, 4, 1, 3, '#e8eef8'); px(g, 25, 3, 1, 3, '#e8eef8');                                     // steam
+      // a big juicy burger, steam rising (outlined at the end)
+      [6, 8, 9, 10, 10, 10].forEach((w, i) => px(g, 16 - w, 6 + i, 2 * w, 1, '#e8973a'));                 // top bun
+      px(g, 11, 7, 7, 1, '#f5b45e'); px(g, 9, 8, 3, 1, '#f5b45e');
+      for (const [x, y] of [[12, 8], [16, 7], [20, 9], [14, 10], [22, 11], [9, 11], [18, 11]]) px(g, x, y, 2, 1, '#fff3c4');   // sesame
+      px(g, 5, 12, 22, 2, '#6fcf5a'); for (let x = 5; x < 27; x += 3) px(g, x, 14, 2, 1, '#6fcf5a');   // lettuce
+      px(g, 6, 15, 20, 1, '#f7c948'); for (const x of [9, 17, 22]) { px(g, x, 16, 3, 1, '#f7c948'); px(g, x + 1, 17, 1, 1, '#f7c948'); }   // cheese
+      px(g, 6, 16, 20, 4, '#6b3a22'); px(g, 8, 17, 6, 1, '#8b5032'); px(g, 17, 18, 5, 1, '#8b5032');   // patty
+      for (const x of [9, 17, 22]) { px(g, x, 16, 3, 1, '#f7c948'); px(g, x + 1, 17, 1, 1, '#f7c948'); }
+      px(g, 6, 20, 20, 2, '#e8973a'); px(g, 7, 22, 18, 1, '#e8973a'); px(g, 8, 20, 10, 1, '#f5b45e');   // bottom bun
+      outline(g);
+      for (const [x, y] of [[11, 0], [12, 1], [11, 2], [12, 3], [16, 0], [17, 1], [16, 2], [17, 3], [21, 0], [22, 1], [21, 2], [22, 3]]) px(g, x, y, 1, 1, '#b8c0cc');   // wisps of steam
     } },
     gamepad: { name: 'GAMES', draw(g) {
-      px(g, 4, 11, 24, 13, INK); px(g, 2, 14, 4, 11, INK); px(g, 26, 14, 4, 11, INK);
-      px(g, 5, 12, 22, 11, '#5a3a90'); px(g, 3, 15, 3, 9, '#5a3a90'); px(g, 26, 15, 3, 9, '#5a3a90');
-      px(g, 5, 12, 22, 2, '#7d5ab0');
-      px(g, 8, 16, 6, 2, '#ffffff'); px(g, 10, 14, 2, 6, '#ffffff');                     // d-pad
-      px(g, 21, 15, 2, 2, '#e8d6ff'); px(g, 24, 17, 2, 2, '#c9a8f0'); px(g, 18, 17, 2, 2, '#c9a8f0'); px(g, 21, 19, 2, 2, '#e8d6ff');
-      px(g, 14, 19, 2, 1, '#9a9ab0'); px(g, 17, 19, 2, 1, '#9a9ab0');
+      // a chunky controller: grips, d-pad, four colored buttons (outlined at the end)
+      px(g, 5, 10, 22, 10, '#5a3a90'); px(g, 4, 11, 24, 8, '#5a3a90');
+      px(g, 3, 16, 9, 7, '#5a3a90'); px(g, 4, 23, 7, 1, '#5a3a90'); px(g, 20, 16, 9, 7, '#5a3a90'); px(g, 21, 23, 7, 1, '#5a3a90');
+      px(g, 6, 10, 20, 1, '#7d5ab0'); px(g, 5, 11, 4, 1, '#7d5ab0');                                    // shine
+      px(g, 6, 13, 8, 2, '#2b1d2a'); px(g, 9, 10, 2, 8, '#2b1d2a'); px(g, 7, 13, 6, 1, '#e8e0f8'); px(g, 9, 11, 1, 6, '#e8e0f8');   // d-pad
+      px(g, 21, 11, 2, 2, '#6fe08a'); px(g, 24, 13, 2, 2, '#ff5a5f'); px(g, 21, 15, 2, 2, '#6cc6ff'); px(g, 18, 13, 2, 2, '#f7c948');   // buttons
+      px(g, 13, 16, 2, 1, '#c9a8f0'); px(g, 17, 16, 2, 1, '#c9a8f0');                                     // select / start
+      px(g, 11, 18, 3, 3, '#2b1d2a'); px(g, 12, 19, 1, 1, '#9a9ab0'); px(g, 18, 18, 3, 3, '#2b1d2a'); px(g, 19, 19, 1, 1, '#9a9ab0');   // sticks
+      outline(g);
     } },
     kiss: { name: 'SMOOCHES', draw(g) {
-      // big lips
-      const L = [
-        '...XXX....XXX...',
-        '..XRRRX..XRRRX..',
-        '.XRRRRRXXRRRRRX.',
-        'XRRRRRRRRRRRRRRX',
-        'XDDDDDDDDDDDDDDX',
-        '.XRRRRRRRRRRRRX.',
-        '..XRRRRRRRRRRX..',
-        '...XXRRRRRRXX...',
-        '.....XXXXXX.....',
-      ];
-      const C = { X: INK, R: '#9b6bd6', D: '#5a2a80' };
-      L.forEach((r, j) => [...r].forEach((v, i) => { if (C[v]) px(g, 8 + i, 13 + j, 1, 1, C[v]); }));
-      px(g, 11, 15, 2, 1, '#d6bff5'); px(g, 18, 19, 3, 1, '#d6bff5');
-      // little hearts floating up
-      const heart = (x, y, col) => { px(g, x, y, 2, 2, col); px(g, x + 3, y, 2, 2, col); px(g, x, y + 1, 5, 2, col); px(g, x + 1, y + 3, 3, 1, col); px(g, x + 2, y + 4, 1, 1, col); };
-      heart(5, 4, '#b994e8'); heart(23, 2, '#d6bff5'); heart(15, 5, '#9b6bd6');
+      // big red lips and a couple of hearts floating up (outlined at the end)
+      const L = ['....RRR......RRR....', '..RRRRRRR..RRRRRRR..', '.RRHHRRRRRRRRRRRRRR.', 'RRRRRRRRRRRRRRRRRRRR', 'RDDDDDDDDDDDDDDDDDDR',
+                 'RRRRRRRRRRRRRRRRRRRR', '.RRRRRRRRRRRRRHHRRR.', '..RRRRRRRRRRRRRRRR..', '....RRRRRRRRRRRR....', '......RRRRRRRR......'];
+      const H = ['.P.P.', 'PPPPP', 'PPPPP', '.PPP.', '..P..'], h = ['P.P', 'PPP', '.P.'];
+      const C = { R: '#e0344a', D: '#8a1f2c', H: '#ff9aa8', P: '#ff5a8a' };
+      const put = (rows, ox, oy) => rows.forEach((r, j) => [...r].forEach((v, i) => { if (C[v]) px(g, ox + i, oy + j, 1, 1, C[v]); }));
+      put(L, 6, 15); put(H, 21, 3); put(h, 26, 9); put(h, 9, 7);
+      outline(g);
     } },
 
     // Lenny's secret stash: a HUGE pile of dog treats

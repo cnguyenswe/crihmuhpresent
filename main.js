@@ -13,8 +13,11 @@
   // ============ sizing ============
   let endBand = 60, endMode = false;
   function resize() {
-    // the ending zooms out a little, so the words on top AND the whole room fit on any screen
-    P = Math.max(2, Math.floor(Math.min(innerWidth / 115, innerHeight / (endMode ? 236 : 125))));
+    // the ending: the words get the top ~third, and the whole room is drawn as big as it fits below them
+    // (in quarter steps, so it can fill the screen instead of jumping between x3 and x4)
+    const endHead = Math.max(170, Math.min(innerHeight * 0.32, 320));
+    P = endMode ? Math.max(2, Math.floor(Math.min(innerWidth / 400, (innerHeight - endHead - 12) / 176) * 4) / 4)
+                : Math.max(2, Math.floor(Math.min(innerWidth / 115, innerHeight / 125)));
     W = Math.ceil(innerWidth / P);
     H = Math.ceil(innerHeight / P);
     cv.width = W; cv.height = H;
@@ -27,7 +30,7 @@
     // the title text lives only in the space above the characters' heads
     document.documentElement.style.setProperty('--top-h', Math.max(80, (XM.scene.charTop() - 4) * P) + 'px');
     // the ending: text in the dark band on top, the cozy room below it
-    endBand = Math.max(26, Math.min(H - 190, 100));   // only as tall as it can be while the room (and a little gap) still fits below
+    endBand = endMode ? Math.ceil(endHead / P) : Math.max(26, Math.min(H - 190, 100));
     document.documentElement.style.setProperty('--end-h', endBand * P + 'px');
   }
 
@@ -646,7 +649,7 @@
       world.draw(ctx, T);
       tickDialog(dt);
     } else if (state.screen === 'end') {
-      world.drawCozy(ctx, T, tickEnding(dt), endBand + 12, true);   // waiting for midnight on the couch (a little gap under the button)
+      world.drawCozy(ctx, T, tickEnding(dt), endBand + 3, true);   // waiting for midnight on the couch (a little gap under the button)
     } else if (state.screen === 'gifts') {
       world.drawCozy(ctx, T, -1, 'bottom');   // presents sit on the floor in front of everyone
     } else {
