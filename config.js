@@ -260,6 +260,7 @@ window.GAME_CONFIG = {
       { label: "Nina", look: "skater", text: "I did one spin on the frozen lake and now I'm basically a professional. Please don't check." },
       { label: "Pete", look: "mailman", text: "Two thousand Christmas cards today. My feet have officially retired." },
       { label: "Max", text: "Santa's running late this year. I've been waiting out here since noon." },
+      { label: "Randy", look: "farmer", text: "Welcome to Tegridy Farms! We're closed for the holidays, but don't worry. Everything here is still grown with tegridy." },
     ],
     // shoppers inside the stores (the & on the shop maps), in map order; null = just browsing, no chat
     // things to look at inside the house (F). The ones he puts stuff into are written for after it's put away.

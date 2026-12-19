@@ -1437,12 +1437,16 @@ XM.world = (() => {
     tangle: { pal: { K: INK, H: '#6b4226', S: '#f2c9a0', s: '#d9a880', E: INK, M: '#8a4a3a', B: '#8b5a2b', R: '#d93b45', D: '#5a1e24', G: '#2e7d4f', Y: '#f7c948', N: '#4a6fb8' },
       rows: ['................', '....KKKKKKKK....', '...KHHHHHHHHK...', '...KHSSSSSSHK...', '...KSSESSESSK...', '...KSSSSSSSSK...', '...KBSSMMSSBK...', '...KBBBBBBBBK...', '....KBBBBBBK....', '...KKRRRRRRKK...', '..KRDRDRDRDRDK..', '..KRRKKKKKKRRK..', '..KRKGYGGRGKRK..', '..KSKGGBGGYKSK..', '..KKKRGGYGBKKK..', '...KNKKKKKKNK...', '...KNNNNNNNNK...', '...KNNNKKNNNK...', '...KNNK..KNNK...', '...KNNK..KNNK...', '..KKKKK..KKKKK..', '................', '................', '................'],
       extra: g => { px(g, 13, 15, 1, 5, '#2e7d4f'); px(g, 13, 17, 1, 1, '#ff5a5f'); px(g, 13, 19, 1, 1, '#f7c948'); } },
+    farmer: { pal: { K: INK, Y: '#e8c46a', y: '#c9a04a', B: '#6b4a2a', H: '#1e1418', S: '#f2c9a0', s: '#d9a880', W: '#ffffff', E: INK, M: '#1e1418', J: '#6b4a3a', C: '#9cc0ea', c: '#3f5f9a', L: '#6a6a74', D: '#3a3a44' },   // straw hat, mustache, plaid and a work jacket
+      rows: ['................', '.....KKKKKK.....', '....KYyYYyYK....', '....KBBBBBBK....', 'KKKKKYYYYYYKKKKK', 'KYYyYYYYYYYYyYYK', '.KKKKKKKKKKKKKK.', '...KHHSSSSHHK...', '...KWWWSSWWWK...', '...KWWESSEWWK...', '...KSWWSSWWSK...', '...KSMMMMMMSK...', '....KSKWWKSK....', '....KSSMMSSK....', '.....KKKKKK.....', '..KKJJJCCJJJKK..', '..KJJJCcCcJJJK..', '..KJJJcCcCJJJK..', '..KSJJCcCcJJSK..', '...KJJcCcCJJK...', '...KLLLLLLLLK...', '...KLLLKKLLLK...', '...KLLK..KLLK...', '..KDDDK..KDDDK..'],
+      blink: ['................', '.....KKKKKK.....', '....KYyYYyYK....', '....KBBBBBBK....', 'KKKKKYYYYYYKKKKK', 'KYYyYYYYYYYYyYYK', '.KKKKKKKKKKKKKK.', '...KHHSSSSHHK...', '...KSSSSSSSSK...', '...KKKKSSKKKK...', '...KSSSSSSSSK...', '...KSMMMMMMSK...', '....KSKWWKSK....', '....KSSMMSSK....', '.....KKKKKK.....', '..KKJJJCCJJJKK..', '..KJJJCcCcJJJK..', '..KJJJcCcCJJJK..', '..KSJJCcCcJJSK..', '...KJJcCcCJJK...', '...KLLLLLLLLK...', '...KLLLKKLLLK...', '...KLLK..KLLK...', '..KDDDK..KDDDK..'],
+      extra: g => {  } },
     skater: { pal: { K: INK, W: '#ffffff', H: '#2b1d2a', S: '#e8b48a', s: '#c99a72', E: '#4a3a5a', P: '#f4a3a8', M: '#c9636b', T: '#3fa8b8', Z: '#ffffff', L: '#3a3a44', B: '#8b5a2b' },
       rows: ['.......KK.......', '......KWWK......', '....KKKKKKKK....', '...KWWWWWWWWK...', '...KHHHHHHHHK...', '...KHSESSESHK...', '...KHPSSSSPHK...', '...KHSSMMSSHK...', '...KHHSSSSHHK...', '...KHKTTTTKHK...', '..KKTTTTTTTTKK..', '..KTTTTZTTTTTK..', '..KTTTTZTTTTTK..', '..KSTTTZTTTTSK..', '...KTTTTTTTTK...', '...KLLLLLLLLK...', '...KLLLKKLLLK...', '...KLLK..KLLK...', '...KLLK..KLLK...', '..KBBBK..KBBBK..', '..KKKKK..KKKKK..', '................', '................', '................'],
       extra: g => { px(g, 12, 9, 4, 6, INK); px(g, 13, 10, 2, 3, '#ffffff'); px(g, 12, 14, 4, 1, '#cfd6e0'); px(g, 12, 15, 4, 1, INK); } },
   };
   function makeFolk(kind, blink) {
-    const f = FOLK[kind], rows = blink ? f.rows.map(r => r.replace(/E/g, 's')) : f.rows;
+    const f = FOLK[kind], rows = !blink ? f.rows : f.blink || f.rows.map(r => r.replace(/E/g, 's'));   // some have their own eyes-shut rows
     const c = XM.rowsToCanvas(rows, f.pal);
     f.extra(c.getContext('2d'));
     return c;
