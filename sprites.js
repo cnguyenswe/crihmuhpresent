@@ -872,8 +872,8 @@ window.SPRITES.keepers = {
   }
  }
 };
-// the record store clerk
-window.SPRITES.keepers.music = {"rows": ["................", ".......KK.......", "......KWWK......", "....KKKWWKKK....", "...KYYYYYYYYK...", "..KYYYYYYYYYYK..", "..KWWWWWWWWWWK..", ".KHHSSSSSSSSHHK.", ".KHSSEWSSEWSSHK.", ".KHSSEESSEESSHK.", ".KHSPSSSSSSPSHK.", ".KHHKSSKKSSKHHK.", ".KHHHKSSSSKHHHK.", ".KHHCKKKKKKCHHK.", "..KCCXXXXXXCCK..", ".KCCCKXXXXKCCCK.", ".KCCKCCXCCCKCCK.", ".KCCKCCXCCCKCCK.", ".KSSKCCCCCCKSSK.", "..KKKCCCCCCKKK..", "....KBBBBBBK....", "....KBBKKBBK....", "...KbbbKKbbbK...", "...KKKKKKKKKK..."], "blink": {"8": ".KHSSSSSSSSSSHK.", "9": ".KHSSKKSSKKSSHK."}, "pal": {"H": "#2b2b2b", "S": "#f5d5b8", "C": "#2b2b3a", "X": "#d93b45", "Y": "#2b2b2b", "W": "#d93b45", "B": "#3a3a4a", "b": "#2b1d2a"}};
+// the record store clerk: emo, side fringe over one eye
+window.SPRITES.keepers.music = {"rows": ["................", "................", "................", ".....KKKKKK.....", "...KKHHHHHHKK...", "..KHHHHHHHHHHK..", ".KHHHHHHHYYHHHK.", ".KHHHHHHHSSSHHK.", ".KHHHHHHSEWSSHK.", ".KHHHHHSSEESSHK.", ".KHHHHSSSSSPSHK.", ".KHHKSSKKSSKHHK.", ".KHHHKSSSSKHHHK.", ".KHHCKKKKKKCHHK.", "..KCCXXXXXXCCK..", ".KCCCKXXXXKCCCK.", ".KCCKCCXCCCKCCK.", ".KCCKCCXCCCKCCK.", ".KSSKCCCCCCKSSK.", "..KKKCCCCCCKKK..", "....KBBBBBBK....", "....KBBKKBBK....", "...KbbbKKbbbK...", "...KKKKKKKKKK..."], "blink": {"8": ".KHHHHHHSSSSSHK.", "9": ".KHHHHHSSKKSSHK."}, "pal": {"H": "#1a1420", "Y": "#d93b45", "S": "#f3e0d6", "P": "#e8b8c0", "C": "#2b2b3a", "X": "#d93b45", "B": "#2b2b3a", "b": "#1a1420"}};
 // ---- Bowie's ghost (generated) ----
 window.SPRITES.bowie = {
  "rows": [

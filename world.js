@@ -6,7 +6,7 @@ XM.world = (() => {
   let MAP, MW, MH;           // the area you're in right now (the town, or inside home)
   const TS = 16;
   // Lenny's spot (D) is walkable: he leaves it! Lower-case w v h | _ = c are inside home.
-  const SOLID = new Set('THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIEQC%P');   // the door mat (=) is the way out
+  const SOLID = new Set('THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIEQC%P#');   // the door mat (=) is the way out
   const DECOR = 'bodnpytagijszeqJMNBAUVYRLIE%P';   // shop things (see map.js)
   const LOOKS = XM.CFG.story.look || {};   // what he says when he looks at them (config.js)
   const DOG_RUN = 105;       // how fast Lenny runs out to meet you
@@ -403,7 +403,22 @@ XM.world = (() => {
     return c;
   }
 
+  // a snowy hedge block for the maze (16 wide, only sticks up a few pixels so Jack still shows)
+  function makeHedge(seed) {
+    const c = mk(16, 19), g = c.getContext('2d'), G1 = '#2c6544', G2 = '#3a7f56', G3 = '#204d33';
+    px(g, 0, 3, 16, 16, G1);
+    for (let i = 0; i < 12; i++) {
+      const x = Math.floor(hash(i * 3 + seed, i * 7) * 15), y = 5 + Math.floor(hash(i + seed * 5, i * 11) * 11);
+      px(g, x, y, 2, 1, G2);
+    }
+    px(g, 0, 16, 16, 3, G3);                                       // shady bottom
+    px(g, 0, 0, 16, 3, WHITE); px(g, 0, 3, 16, 1, '#dbe6f7');      // snow on top
+    for (const x of [1, 5, 10, 13]) px(g, x, 4, 2, 1 + ((x + seed) % 3), WHITE);   // drips
+    return c;
+  }
+
   const ART = {
+    hedges: [makeHedge(1), makeHedge(2)],
     bench: makeBench(),
     cane: makeCane(),
     reindeer: makeReindeer(),
@@ -791,9 +806,10 @@ XM.world = (() => {
     if (keeperArt[kind]) return keeperArt[kind];
     const own = kind.startsWith('npc') ? XM.SPR.townsfolk[+kind.slice(3) % XM.SPR.townsfolk.length] : (XM.SPR.keepers || {})[kind];
     if (own) {   // townsfolk and shopkeepers have their own looks (sprites.js), not ours
-      const n = own;
-      const pal = { ...XM.PAL.boy, K: INK, P: '#f4a3a8', E: '#2b1d2a', W: '#ffffff', ...n.pal };
-      return (keeperArt[kind] = { open: XM.rowsToCanvas(n.rows, pal), blink: XM.rowsToCanvas(XM.applyRows(n.rows, n.blink), pal) });
+      // the little shine in each eye (the W right after an E) is always white, whatever color their hat is
+      const rows = own.rows.map(r => r.replace(/EW/g, 'E@'));
+      const pal = { ...XM.PAL.boy, K: INK, P: '#f4a3a8', E: '#2b1d2a', W: '#ffffff', ...own.pal, '@': '#ffffff' };
+      return (keeperArt[kind] = { open: XM.rowsToCanvas(rows, pal), blink: XM.rowsToCanvas(XM.applyRows(rows, own.blink), pal) });
     }
     const look = KEEPER_LOOKS[kind] || KEEPER_LOOKS.bakery, s = XM.SPR[look.base];
     const pal = { ...XM.PAL[look.base], ...look.pal };
@@ -953,6 +969,8 @@ XM.world = (() => {
           props.push({ img: makeGacha(), x: X, y: Y + TS - 1 });
           spots.gacha = { x: X + 8, y: Y + TS + 8, bubbleY: Y - 16 };
           spots.things.push({ type: 'gacha', ...spots.gacha });
+        } else if (!indoor && t === '#') {
+          props.push({ img: ART.hedges[hash(tx, ty) > 0.5 ? 1 : 0], x: X, y: Y + TS });
         } else if (!indoor && t === 'B') {
           if (tile(tx - 1, ty) !== 'B') props.push({ img: ART.bench, x: X, y: Y + TS + 1 });
         } else if (!indoor && t === 'C') {

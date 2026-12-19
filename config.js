@@ -207,7 +207,7 @@ window.GAME_CONFIG = {
       { who: "girl", text: "NO WAY! I've wanted this one forever!" },
       { label: "FOR {girl}", text: "A Skullpanda: The Budding Fable!", item: "skullpanda" },
       { who: "girl", text: "It's the one I wanted!! It's so cute!" },
-      { label: "FOR {girl}", text: "And a tiny golden Lucky Bun from the gacha machine.", item: "luckybun" },
+      { label: "FOR {girl}", text: "And a tiny Golden Bangbun from the gacha machine.", item: "luckybun" },
       { who: "girl", text: "Look at its little butt!! I love it." },
       { who: "girl", text: "Okay... my turn! I got you three presents." },
       { who: "girl", text: "Pick whichever one you want to open first!" },
@@ -276,7 +276,7 @@ window.GAME_CONFIG = {
       { who: null, text: "A little gacha machine! *drops in a coin*" },
       { who: null, text: "*crank crank crank* ... *clunk!*" },
     ],
-    gachaPrize: "A tiny golden Lucky Bun! Look at that little butt!",
+    gachaPrize: "A tiny Golden Bangbun! It's so round! Look at that little butt!",
     gachaGot: [{ who: "boy", text: "Shiny, round, and all butt. She is going to LOVE this." }],
     gachaAgain: [{ who: "boy", text: "Out of coins. One perfect pull was enough anyway." }],
 
