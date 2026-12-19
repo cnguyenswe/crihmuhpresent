@@ -110,6 +110,7 @@ XM.music = (() => {
     },
   };
 
+  const VOL = 0.5;   // background music at half volume (sound effects stay as they are)
   let ctx = null, master = null, timer = null, song = null, voices = [];
   // the town playlist: every carol once, in a shuffled order, then reshuffle (never the same one twice in a row)
   const TOWN = ['jingle', 'deck', 'wish', 'joy', 'wenceslas'];
@@ -131,7 +132,7 @@ XM.music = (() => {
     if (!ctx) {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
       master = ctx.createGain();
-      master.gain.value = muted ? 0 : 1;
+      master.gain.value = muted ? 0 : VOL;
       master.connect(ctx.destination);
     }
     if (ctx.state === 'suspended') ctx.resume();
@@ -186,7 +187,7 @@ XM.music = (() => {
   function setMuted(m) {
     muted = m;
     localStorage.setItem('xmas-music-muted', m ? '1' : '0');
-    if (master) master.gain.setTargetAtTime(m ? 0 : 1, ctx.currentTime, 0.05);
+    if (master) master.gain.setTargetAtTime(m ? 0 : VOL, ctx.currentTime, 0.05);
   }
   return { play, stop, toggle: () => setMuted(!muted), get muted() { return muted; } };
 })();
