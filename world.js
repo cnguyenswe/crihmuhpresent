@@ -8,6 +8,7 @@ XM.world = (() => {
   // Lenny's spot (D) is walkable: he leaves it! Lower-case w v h | _ = c are inside home.
   const SOLID = new Set('THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIEQC%P');   // the door mat (=) is the way out
   const DECOR = 'bodnpytagijszeqJMNBAUVYRLIE%P';   // shop things (see map.js)
+  const LOOKS = XM.CFG.story.look || {};   // what he says when he looks at them (config.js)
   const DOG_RUN = 105;       // how fast Lenny runs out to meet you
   const DOG_GAP = 16;        // how far behind you he trots
   const SNIFF = 60;          // how close a present has to be for Lenny to smell it
@@ -992,6 +993,8 @@ XM.world = (() => {
           const d = makeDecor(t, tx, ty);
           props.push({ img: d.img, x: X, y: Y + TS - 1, tree: d.tree });
           if (t === 'E') spots.things.push({ type: 'shopdog', x: X + 8, y: Y + TS + 4, bubbleY: Y - 8 });
+          // everything else in a shop has a little line when he looks at it (story.look); the clerk wins ties
+          else if (LOOKS[t]) spots.things.push({ type: 'look', look: t, i: tx + ty, x: X + 8, y: Y + TS + 4, bubbleY: Y + TS - d.img.height - 4, pen: 6 });
         }
         else if (t === 'P') spots.presents.push({ x: X + 8, y: Y + 12 });
         else if (t === 'S') spots.start = { x: X + 8, y: Y + 14 };
@@ -1343,7 +1346,7 @@ XM.world = (() => {
       return { type: 'shop', place: area.key, first, n: found };
     }
     if (target.type === 'girl') return { type: found >= api.total ? 'home' : 'notYet' };
-    return { type: target.type, i: target.i };
+    return { type: target.type, i: target.i, look: target.look };
   };
 
   // ---------- drawing ----------

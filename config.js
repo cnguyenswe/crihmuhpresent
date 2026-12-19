@@ -183,7 +183,7 @@ window.GAME_CONFIG = {
           { who: "keeper", text: "And a candy cane chew for him, on the house!" },
         ],
         gift: "A big bag of dog food for {dog}! (plus a free candy cane chew)",
-        got: [{ who: "boy", text: "{dog} is going to lose his mind when he smells this." }],
+        got: [{ who: "boy", text: "{dog} is going to lose his mind when he sees this." }],
         after: [{ who: "keeper", text: "Give {dog} a scratch behind the ears for us!" }],
       },
     ],
@@ -244,11 +244,11 @@ window.GAME_CONFIG = {
     npcs: [
       { label: "Mia", text: "Merry Christmas! Careful, the sidewalks are super slippery today." },
       { label: "Ben", text: "I've been looking for my car keys in the snow for an hour..." },
-      { label: "Rosa", text: "Have you seen the guy by the pond? He hasn't moved all day." },
+      { label: "Rosa", text: "Merry Christmas! I still have SO much wrapping to do tonight." },
       { label: "Grandpa Joe", text: "Back in my day, we walked to the shops uphill both ways. In the snow." },
-      { label: "Lily", text: "Did you try the gacha machine by POP MART? I got the same one three times!" },
+      { label: "Lily", text: "My cat knocked our tree over twice already. It's a Christmas tradition now." },
       { label: "Max", text: "Santa's running late this year. I've been waiting out here since noon." },
-      { label: "Ava", text: "Tegridy Farms is closed for the holidays? Aw, man." },
+      { label: "Ava", text: "Hot cocoa, fuzzy socks and Christmas movies. That's my whole plan tonight!" },
     ],
     // each snowman has its own line (in map order, top to bottom)
     snowman: [
@@ -277,6 +277,230 @@ window.GAME_CONFIG = {
       { label: "Jack", text: "..." },
       { who: "boy", text: "I wonder how long he's been out here for." },
     ],
+
+    // looking at things in the shops (press F): one line each, by the map letter (see map.js)
+    look: {
+      "b": [
+        {
+          "who": "boy",
+          "text": "Pretzels, rye bread, Broetchen... it all smells amazing."
+        },
+        {
+          "who": "boy",
+          "text": "I could eat this whole shelf. Don't tempt me."
+        }
+      ],
+      "L": [
+        {
+          "who": "boy",
+          "text": "Fresh pretzels with the big salt crystals. The best kind."
+        }
+      ],
+      "I": [
+        {
+          "who": "boy",
+          "text": "These Broetchen are still warm! I didn't see anything..."
+        }
+      ],
+      "o": [
+        {
+          "who": "boy",
+          "text": "It's so toasty by the oven. I could nap right here."
+        }
+      ],
+      "d": [
+        {
+          "who": "boy",
+          "text": "These cakes are almost too pretty to eat. Almost."
+        }
+      ],
+      "n": [
+        {
+          "who": "boy",
+          "text": "So many flowers. Red roses are still the best though."
+        },
+        {
+          "who": "boy",
+          "text": "It smells like spring in here."
+        }
+      ],
+      "p": [
+        {
+          "who": "boy",
+          "text": "A little potted plant. Cute."
+        },
+        {
+          "who": "boy",
+          "text": "This one has tiny pink flowers. She'd like it."
+        }
+      ],
+      "y": [
+        {
+          "who": "boy",
+          "text": "*hissss* The espresso machine is working hard tonight."
+        }
+      ],
+      "t": [
+        {
+          "who": "boy",
+          "text": "Two mugs of cocoa. Someone's on a cozy date."
+        },
+        {
+          "who": "boy",
+          "text": "Marshmallows AND whipped cream? Respect."
+        }
+      ],
+      "a": [
+        {
+          "who": "boy",
+          "text": "So many blind boxes... my wallet is scared."
+        },
+        {
+          "who": "boy",
+          "text": "They're all so cute. That's how they get you."
+        }
+      ],
+      "g": [
+        {
+          "who": "boy",
+          "text": "A tiny figure sleeping in lilac petals. So pretty."
+        }
+      ],
+      "i": [
+        {
+          "who": "boy",
+          "text": "Fresh tomatoes. Perfect for pizza night."
+        },
+        {
+          "who": "boy",
+          "text": "Basil! It smells like Italy over here."
+        }
+      ],
+      "j": [
+        {
+          "who": "boy",
+          "text": "Pasta, sauce, cereal... the usual."
+        },
+        {
+          "who": "boy",
+          "text": "Snacks for later. Maybe just one bag..."
+        }
+      ],
+      "s": [
+        {
+          "who": "boy",
+          "text": "Ice cold drinks. Brr. As if it isn't cold enough outside."
+        }
+      ],
+      "z": [
+        {
+          "who": "boy",
+          "text": "Booster packs... one more won't hurt. Right?"
+        },
+        {
+          "who": "boy",
+          "text": "I can practically smell the holo rares."
+        }
+      ],
+      "e": [
+        {
+          "who": "boy",
+          "text": "Some of these cards cost more than rent. Wow."
+        }
+      ],
+      "q": [
+        {
+          "who": "boy",
+          "text": "Someone's in the middle of a duel. I won't touch anything."
+        }
+      ],
+      "J": [
+        {
+          "who": "boy",
+          "text": "So many games, so little time."
+        },
+        {
+          "who": "boy",
+          "text": "I've played half of these. The other half are on my wishlist."
+        }
+      ],
+      "M": [
+        {
+          "who": "boy",
+          "text": "*bleep bloop* Somebody's high score is still up. Respect."
+        }
+      ],
+      "N": [
+        {
+          "who": "boy",
+          "text": "The demo's on loop. I'm not going to stand here and watch it. I'm not."
+        }
+      ],
+      "B": [
+        {
+          "who": "boy",
+          "text": "Beef, chicken, salmon... {dog} would want every single flavor."
+        },
+        {
+          "who": "boy",
+          "text": "So many bags. {dog} would sit here and stare at these all day."
+        }
+      ],
+      "A": [
+        {
+          "who": "boy",
+          "text": "Little orange fish! Hi, little guys."
+        },
+        {
+          "who": "boy",
+          "text": "Blub blub. They look so peaceful."
+        }
+      ],
+      "U": [
+        {
+          "who": "boy",
+          "text": "Squeaky toys. {dog} has destroyed so many of these."
+        }
+      ],
+      "%": [
+        {
+          "who": "boy",
+          "text": "So many records. I could spend hours in here."
+        },
+        {
+          "who": "boy",
+          "text": "Ooh, this one has gatefold art."
+        }
+      ],
+      "P": [
+        {
+          "who": "boy",
+          "text": "*crackle* There's a record spinning. This shop has such a good vibe."
+        }
+      ],
+      "V": [
+        {
+          "who": "boy",
+          "text": "Christmas movies, horror movies... and Christmas horror movies."
+        },
+        {
+          "who": "boy",
+          "text": "Home Alone! A classic."
+        }
+      ],
+      "Y": [
+        {
+          "who": "boy",
+          "text": "Fresh popcorn. The whole shop smells buttery."
+        }
+      ],
+      "R": [
+        {
+          "who": "boy",
+          "text": "A little clapperboard! *clap* Action!"
+        }
+      ]
+    },
 
     // Bowie's ghost, right outside the music store
     bowie: [
