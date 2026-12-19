@@ -250,7 +250,7 @@ window.GAME_CONFIG = {
     // the townsfolk, one line each (in map order, top to bottom)
     // only every other townsperson stops to chat (the 1st, 3rd, 5th and 7th in map order)
     npcs: [
-      { label: "Grandpa Joe", text: "Back in my day, we walked to the shops uphill both ways. In the snow." },
+      { label: "Grandpa Joe", look: "grandpa", text: "Back in my day, we walked to the shops uphill both ways. In the snow." },
       null,
       { label: "Lily", text: "My cat knocked our tree over twice already. It's a Christmas tradition now." },
       null,
@@ -259,15 +259,67 @@ window.GAME_CONFIG = {
       { label: "Ava", text: "Hot cocoa, fuzzy socks and Christmas movies. That's my whole plan tonight!" },
     ],
     // shoppers inside the stores (the & on the shop maps), in map order; null = just browsing, no chat
+    // things to look at inside the house (F). The ones he puts stuff into are written for after it's put away.
+    homeLook: {
+      "3": [{ who: "boy", text: "The fridge. Mostly leftovers and hot sauce." }],
+      "4": [{ who: "boy", text: "The pizza's baking. Must... not... open... the oven." }],
+      "5": [{ who: "boy", text: "The kitchen counter. Clean, for once." }],
+      "6": [{ who: "boy", text: "Dumbbells. Christmas calories don't stand a chance." }],
+      "8": [{ who: "boy", text: "The cable machine. Best thing I ever bought." }],
+      "9": [{ who: "boy", text: "Bookshelves. Manga on top, everything else on the bottom." }],
+      ">": [{ who: "boy", text: "The Grinch is all queued up for movie night. His heart's about to grow three sizes." }],
+      "c": [{ who: "boy", text: "The couch. Best seat in the house... when {dog} isn't hogging it." }],
+      "}": [{ who: "boy", text: "Popcorn's ready for movie night. Don't tell {girl} I already ate some." }],
+      "{": [{ who: "boy", text: "Fresh bread for Christmas breakfast. Breakfast hits different on Christmas." }],
+      ":": [{ who: "boy", text: "Our dinner chairs. {dog} always tries to sit in one." }],
+      "0": [{ who: "boy", text: "{dog}'s food bowl, all filled up. And his candy cane chew, for later." }],
+      ";": [{ who: "boy", text: "{dog}'s water bowl. He's a very messy drinker." }],
+      "P": [{ who: "boy", text: "Ziggy's spinning. Bowie on Christmas Eve. Perfect." }],
+      "%": [{ who: "boy", text: "My records. The Dir En Grey CD fits right in." }],
+      "J": [{ who: "boy", text: "My game shelf. I'll finish them all someday. Someday." }],
+      "X": [{ who: "boy", text: "Our Christmas tree. We decorated it together. Every ornament has a story." }],
+      "h": [{ who: "boy", text: "The fireplace. Warm, crackly, perfect." }],
+      "[": [{ who: "boy", text: "A cozy little lamp. Perfect reading light." }],
+      "]": [{ who: "boy", text: "My bench. Chest day after Christmas. Probably." }],
+      "(": [{ who: "boy", text: "The comfy chair. Best spot for listening to records." }],
+      "<": [{ who: "boy", text: "The coat rack. My scarf is still a little snowy." }],
+      "-": [{ who: "boy", text: "{dog}'s toy basket. Half of these squeak. All of them are destroyed." }],
+      "p": [{ who: "boy", text: "A little plant. It's still alive. I'm very proud of us." }],
+      "t": [{ who: "boy", text: "Candles. It smells like cinnamon in here." }],
+      "2": [{ who: "boy", text: "My gaming chair. Very ergonomic. Very comfy." }],
+    },
+    // putting things away at home (any order)
+    putaway: {
+      bowl: [{ who: "boy", text: "Dog food, right by {dog}'s bowl. He can have some when he wakes up." }],
+      kitchen: [
+        { who: "boy", text: "Pizza time! Roll out the dough, sauce, cheese, basil... a little olive oil." },
+        { who: "boy", text: "And into the oven it goes. It smells amazing already." },
+      ],
+      tv: [{ who: "boy", text: "Movie night DVD goes in the TV... and there's the Grinch!" }],
+      pc: [{ who: "boy", text: "The Orcust deck goes right by my PC. Ready for the next duel." }],
+      table: [{ who: "boy", text: "Fresh bread on the table, for breakfast tomorrow." }],
+      music: [{ who: "boy", text: "Ziggy goes on the record player, Dir En Grey on the shelf. Perfect." }],
+      done: [{ who: "boy", text: "All put away! Now, time for my love." }],
+    },
+    dogSleep: [{ who: "boy", text: "He's out like a light. Sweet dreams, buddy." }],
     // the concert at the top of town
     concert: {
-      stage: [{ who: "boy", text: "Bring Me The Horizon. Live. In our town. On Christmas Eve?!" }],
+      stage: [
+        { label: "Singer", text: "MERRY CHRISTMAS! Make some noise for the people in the back!" },
+        { who: "boy", text: "Bring Me The Horizon. Live. In our town. On Christmas Eve?!" },
+      ],
       practice: [
         { label: "Teacher", text: "Were you rushing or were you dragging?" },
         { label: "Drummer", text: "I... I don't know." },
         { label: "Teacher", text: "ARGGGHHHH!!!" },
       ],
     },
+    // fans cheering in front of the stage (null = just cheering)
+    fans: [
+      { label: "Fan", text: "I drove six hours for this. SIX. Worth it." },
+      null,
+      { label: "Fan", text: "My voice is gone and it's only the second song!" },
+    ],
     // the regular at the card shop table
     nerd: [
       { label: "Gary", text: "Shh! I'm one turn away from winning. I've been at this table since Tuesday." },
@@ -573,6 +625,8 @@ window.GAME_CONFIG = {
     enterHome: [
       { who: null, text: "You open the door. It's warm and cozy, and the fire is crackling..." },
       { who: "boy", text: "I'm home!" },
+      { who: null, text: "{dog} trots straight to his bed and flops down." },
+      { who: "boy", text: "Okay. Let me put everything away first." },
     ],
   },
 
@@ -616,5 +670,5 @@ window.GAME_CONFIG = {
   titleSongSpotify: "https://open.spotify.com/embed/track/2lhlItQCi2mgtJVl80RPWY?utm_source=generator&theme=0",
 
   endTitle: "Merry Christmas!",
-  endText: "love you always ♥",
+  endText: "I love you ♥",
 };

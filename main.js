@@ -11,9 +11,10 @@
   const world = XM.world;
 
   // ============ sizing ============
-  let endBand = 60;
+  let endBand = 60, endMode = false;
   function resize() {
-    P = Math.max(2, Math.floor(Math.min(innerWidth / 115, innerHeight / 125)));
+    // the ending zooms out a little, so the words on top AND the whole room fit on any screen
+    P = Math.max(2, Math.floor(Math.min(innerWidth / 115, innerHeight / (endMode ? 236 : 125))));
     W = Math.ceil(innerWidth / P);
     H = Math.ceil(innerHeight / P);
     cv.width = W; cv.height = H;
@@ -26,7 +27,7 @@
     // the title text lives only in the space above the characters' heads
     document.documentElement.style.setProperty('--top-h', Math.max(80, (XM.scene.charTop() - 4) * P) + 'px');
     // the ending: text in the dark band on top, the cozy room below it
-    endBand = Math.max(26, Math.min(H - 180, 100));   // only as tall as it can be while the room still fits below
+    endBand = Math.max(26, Math.min(H - 178, 100));   // only as tall as it can be while the room still fits below
     document.documentElement.style.setProperty('--end-h', endBand * P + 'px');
   }
 
@@ -65,6 +66,7 @@
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       $(`${screen}-screen`).classList.add('active');
       state.screen = screen;
+      if ((screen === 'end') !== endMode) { endMode = screen === 'end'; resize(); }
       $('wipe').classList.remove('on');
       setTimeout(() => { state.busy = false; if (after) after(); }, 240);
     }, 240);
@@ -143,6 +145,7 @@
 
   // the inventory bar: one slot per thing to pick up, filled in as he gets them
   const inv = [];
+  world.inv = inv;   // so the world knows what's left to put away at home
   // highlight a slot (hover, tap, or I on the keyboard) to see what it is
   let invSel = -1;
   function showInvSel(i) {
@@ -338,10 +341,24 @@
       const set = n < sets.length ? sets[n] : sets[first + ((n - first) % Math.max(1, sets.length - first))];
       if (set) say(set);
     } else if (r.type === 'look') {
-      const lines = (story.look || {})[r.look] || [];
+      const lines = (r.home && (story.homeLook || {})[r.look]) || (story.look || {})[r.look] || [];
       if (lines.length) say([lines[r.i % lines.length]]);
+    } else if (r.type === 'putaway') {
+      // put it in its spot at home (any order); once everything's away, she's ready
+      const lines = ((story.putaway || {})[r.spot]) || [];
+      world.place(r.spot);
+      const k = inv.indexOf(world.PUT[r.spot]);
+      if (k >= 0) inv.splice(k, 1);
+      renderInv();
+      sfx.pickup();
+      say(world.allPut() ? [...lines, ...((story.putaway || {}).done || [])] : lines);
+    } else if (r.type === 'dogSleep') {
+      say(story.dogSleep || []);
     } else if (r.type === 'stage') {
       say(((story.concert || {}).stage) || []);
+    } else if (r.type === 'fan') {
+      const line = (story.fans || [])[r.i];
+      if (line) say([line]);
     } else if (r.type === 'practice') {
       say(((story.concert || {}).practice) || []);
     } else if (r.type === 'nerd') {

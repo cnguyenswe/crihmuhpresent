@@ -21,19 +21,19 @@
 window.GAME_MAP = [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TQ#.....#...#..........................................T",
-  "T.###.#.###.#..T...........T.........................T.T",
-  "T...#.#.....#...............!!!!!!!!................T..T",
-  "T##.#.#####.#.......HHHH....!!!!!!!!.??.*.OOOO.........T",
-  "T.....#.....#....m..HHHH..R.!!!!!!!!......OOOO.XXX.....T",
+  "T.###.#.###.#..T...........T..........m..............T.T",
+  "T...#.#.....#...................Y...................T..T",
+  "T##.#.#####.#.......HHHH..................OOOO.........T",
+  "T.....#.....#....m..HHHH..R........T......OOOO.XXX.....T",
   "T##########.#......CHHHHC................COOOO.XXXY....T",
   "T.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..T",
   "T.,...l...BB...l.........l..,....l...BB...l...D...l.,..T",
   "T.,...........N.......N.....,.......................,..T",
-  "T.,T......T.......l.......T.,....T...........R....m.,..T",
-  "T.,.........................,..m....................,..T",
-  "T.,..HHHH...HHHH....HHHH....,.........HHHH......T...,..T",
-  "T.,..HHHH...HHHH....HHHH....,.....Y...HHHH..........,..T",
-  "T.,.CHHHHC.CHHHHC..CHHHHC...,........CHHHHC.........,..T",
+  "T.,T......T.......l.......T.,R...T..m...............,..T",
+  "T.,.........................,..m............!!!!!!!!,..T",
+  "T.,..HHHH...HHHH....HHHH....,.........HHHH.*!!!!!!!!,..T",
+  "T.,..HHHH...HHHH....HHHH....,.....Y...HHHH??!!!!!!!!,..T",
+  "T.,.CHHHHC.CHHHHC..CHHHHC...,........CHHHHC..)..).).,..T",
   "T.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..T",
   "T.,...l........l....BB...l..,....l........l...BB..l.,..T",
   "T.,.............~~~~~~....T.,..N....................,..T",
@@ -63,7 +63,9 @@ window.GAME_MAP = [
 //  |  side wall      _  bottom wall     =  door mat (way out)
 //  .  floor          u  rug             c  couch (3 wide)   &  a shopper (story.shoppers)
 //  +  Lenny's dog bed   ^  guitar   1 PC desk  2 desk chair  3 fridge  4 stove  5 kitchen counter
-//  6  dumbbell rack  7 pull-up tower  8 cable machine  9 bookshelf
+//  6  dumbbell rack  7 pull-up tower  8 cable machine  9 bookshelf  0 Lenny's food bowl  ; his water bowl  > TV (2 wide)
+//  {  dinner table (3x2)   }  coffee table (2 wide)   :  dining chair   [  floor lamp   ]  weight bench
+//  (  armchair   <  coat rack   -  Lenny's toy basket
 //  k  shop counter   K  shopkeeper (stands behind the counter)
 //  X  big Christmas tree (3x2)   x  little Christmas tree
 //  G  the girl       S  where he walks in
@@ -76,13 +78,13 @@ window.INTERIORS = {
     "wwvvwwwwvvwhhwvvwwwwvvww",
     "wwvvwwwwvvwhhwvvwwwwvvww",
     "|3455.p.XXX...999^.8.7.|",
-    "|.......XXX..Gt........|",
-    "|..t..................6|",
-    "|......uuuuuuuuuu.....6|",
-    "|......u++uuuuuuu......|",
+    "|.......XXX..Gt.[.....p|",
+    "|.{{{......>>.......].6|",
+    "|:{{{:.uuuuuuuuuu.....6|",
+    "|p.-.;0u++uuuuuuu......|",
     "|......uuuccccuuu......|",
-    "|J.1...uuuuuuuuuu.....%|",
-    "|J.2..p....S.....p...P%|",
+    "|J.1...uuuu}}uuuu.[(..%|",
+    "|J.2..p..<.S.....p...P%|",
     "___________==___________",
   ],
   grocery: [
