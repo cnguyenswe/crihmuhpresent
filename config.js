@@ -259,14 +259,18 @@ window.GAME_CONFIG = {
       { label: "Ava", text: "Hot cocoa, fuzzy socks and Christmas movies. That's my whole plan tonight!" },
     ],
     // shoppers inside the stores (the & on the shop maps), in map order; null = just browsing, no chat
+    // the regular at the card shop table
+    nerd: [
+      { label: "Gary", text: "Shh! I'm one turn away from winning. I've been at this table since Tuesday." },
+      { who: "boy", text: "...That explains the smell." },
+    ],
     shoppers: {
       grocery: [null, { label: "Nora", text: "Do you know where they keep the cranberry sauce? I've checked every aisle twice." }],
       bakery: [null, { label: "Otto", text: "I came in for one pretzel. I'm leaving with six. Every single year." }],
-      flowers: [{ label: "June", text: "Poinsettias for my mom. She says she doesn't want any, but she does." }, null],
+      flowers: [null, { label: "June", text: "Poinsettias for my mom. She says she doesn't want any, but she does." }],
       cafe: [
         { label: "Theo", text: "Peppermint mocha number three. Don't judge me." },
         { label: "Cleo", text: "I'm 'working' on my laptop. I've been watching Christmas videos for two hours." },
-        null,
       ],
       blindbox: [null, { label: "Kai", text: "Seven boxes and still no secret one. Okay. Just ONE more..." }],
       cards: [{ label: "Iris", text: "I've been holding this card for twenty minutes. Trade it or keep it... I can't decide." }, null],

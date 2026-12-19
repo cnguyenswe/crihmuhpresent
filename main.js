@@ -340,6 +340,8 @@
     } else if (r.type === 'look') {
       const lines = (story.look || {})[r.look] || [];
       if (lines.length) say([lines[r.i % lines.length]]);
+    } else if (r.type === 'nerd') {
+      say(story.nerd || []);
     } else if (r.type === 'shopper') {
       const line = ((story.shoppers || {})[r.kind] || [])[r.i];
       if (line) say([line]);

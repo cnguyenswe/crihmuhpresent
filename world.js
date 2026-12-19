@@ -6,7 +6,7 @@ XM.world = (() => {
   let MAP, MW, MH;           // the area you're in right now (the town, or inside home)
   const TS = 16;
   // Lenny's spot (D) is walkable: he leaves it! Lower-case w v h | _ = c are inside home.
-  const SOLID = new Set('THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIEQC%P#&x+^123456789');   // the door mat (=) is the way out
+  const SOLID = new Set('THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIEQC%P#&x+^123456789@');   // the door mat (=) is the way out
   const DECOR = 'bodnpytagijszeqJMNBAUVYRLIE%Px+^123456789';   // shop + home things (see map.js)
   // which shop things you can press F on (just a couple per shop, so it stays a little surprise)
   const LOOK_PICKS = { grocery: 'is', bakery: 'oL', flowers: 'n', cafe: 'yt', blindbox: 'ga', cards: 'qe', games: 'MJ', pets: 'AU', music: 'P%', movies: 'RV', home: '+^17' };
@@ -892,8 +892,42 @@ XM.world = (() => {
     return { H: NPC_HAIR[(n * 5) % NPC_HAIR.length], S: NPC_SKIN[(n * 3) % NPC_SKIN.length], C: NPC_COAT[(n * 7) % NPC_COAT.length],
              X: NPC_ACC[(n * 4) % NPC_ACC.length], Y: NPC_ACC[(n * 4 + 3) % NPC_ACC.length], B: NPC_PANTS[n % NPC_PANTS.length] };
   }
+  // a big cuddly card-game nerd: messy hair, thick glasses, a stained anime tee, a hand of cards
+  function makeNerd() {
+    const c = mk(22, 27), g = c.getContext('2d');
+    const SKIN = '#f2c9a0', HAIR = '#4a3222', SHIRT = '#e8743a', SHIRT2 = '#f5955f';
+    // body: round and wide
+    for (let y = 14; y < 27; y++) {
+      const half = y < 17 ? 7 + (y - 14) : y < 23 ? 10 : 9;
+      px(g, 11 - half, y, half * 2, 1, INK);
+      if (y < 26) px(g, 12 - half, y, half * 2 - 2, 1, y > 23 ? '#3a3a4a' : SHIRT);
+    }
+    for (let y = 18; y < 23; y++) { const w = 6 - Math.abs(y - 20); px(g, 11 - w, y, w * 2, 1, SHIRT2); }   // the belly
+    px(g, 9, 15, 4, 1, '#f7c948'); px(g, 10, 14, 2, 3, '#f7c948');                                       // a little star on his tee
+    px(g, 15, 19, 2, 1, '#9a5a2a'); px(g, 16, 20, 1, 1, '#9a5a2a');                                      // a mystery stain
+    // his hand of cards, held up close
+    px(g, 7, 16, 4, 5, INK); px(g, 8, 17, 2, 3, '#ffffff'); px(g, 8, 17, 2, 1, '#d93b45');
+    px(g, 10, 15, 4, 5, INK); px(g, 11, 16, 2, 3, '#ffffff'); px(g, 11, 16, 2, 1, '#4f7fd9');
+    px(g, 13, 16, 4, 5, INK); px(g, 14, 17, 2, 3, '#ffffff'); px(g, 14, 17, 2, 1, '#f7c948');
+    px(g, 8, 21, 7, 2, INK); px(g, 9, 21, 5, 1, SKIN);
+    // head
+    px(g, 4, 3, 14, 12, INK); px(g, 5, 4, 12, 10, SKIN);
+    px(g, 6, 14, 10, 1, '#e0b48a');                                                                     // double chin
+    // messy hair
+    px(g, 4, 0, 14, 4, INK); px(g, 5, 1, 12, 4, HAIR); px(g, 5, 5, 3, 1, HAIR); px(g, 10, 5, 2, 1, HAIR); px(g, 15, 5, 2, 1, HAIR);
+    px(g, 7, 0, 1, 1, HAIR); px(g, 12, 0, 2, 1, HAIR); px(g, 3, 2, 1, 2, INK); px(g, 18, 2, 1, 2, INK);
+    // thick glasses
+    px(g, 5, 7, 5, 4, INK); px(g, 12, 7, 5, 4, INK); px(g, 10, 8, 2, 1, INK);
+    px(g, 6, 8, 3, 2, '#cfe8ff'); px(g, 13, 8, 3, 2, '#cfe8ff');
+    px(g, 6, 8, 1, 1, '#ffffff'); px(g, 13, 8, 1, 1, '#ffffff'); px(g, 8, 9, 1, 1, INK); px(g, 15, 9, 1, 1, INK);
+    px(g, 5, 11, 2, 1, '#f4a3a8'); px(g, 15, 11, 2, 1, '#f4a3a8');                                    // flushed cheeks
+    px(g, 9, 12, 4, 1, '#8a4a3a');                                                                       // concentrating
+    px(g, 7, 13, 1, 1, '#c9a080'); px(g, 10, 13, 1, 1, '#c9a080'); px(g, 13, 13, 1, 1, '#c9a080');     // stubble
+    return c;
+  }
   function keeperFrames(kind) {
     if (keeperArt[kind]) return keeperArt[kind];
+    if (kind === 'nerd') { const n = makeNerd(); return (keeperArt[kind] = { open: n, blink: n }); }
     const own = kind.startsWith('npc') ? XM.SPR.townsfolk[+kind.slice(3) % XM.SPR.townsfolk.length] : (XM.SPR.keepers || {})[kind];
     if (own) {   // townsfolk and shopkeepers have their own looks (sprites.js), not ours
       // the little shine in each eye (the W right after an E) is always white, whatever color their hat is
@@ -1076,6 +1110,10 @@ XM.world = (() => {
           const i = npcN++;
           spots.npcs.push({ x: X + 8, y: Y + 14, look: 'npc' + npcLookN++, i });
           if (i % 2 === 0 && (STORY.npcs || [])[i]) spots.things.push({ type: 'npc', i, x: X + 8, y: Y + TS + 6, bubbleY: Y - 14, box: tileBox(tx, ty) });
+        } else if (indoor && t === '@') {
+          // the card shop regular, glued to his table (it hides his legs)
+          spots.npcs.push({ x: X + 8, y: Y + 22, look: 'nerd' });
+          spots.things.push({ type: 'nerd', x: X + 8, y: Y + TS + 6, bubbleY: Y - 18, box: tileBox(tx, ty) });
         } else if (indoor && t === '&') {
           // a shopper browsing inside (their lines are story.shoppers in config.js, per shop)
           const i = npcN++, look = 'npc' + npcLookN++;
@@ -1563,6 +1601,15 @@ XM.world = (() => {
     const f = keeperFrames(k.look), img = (t + k.x * 0.01) % 3.6 < 0.15 ? f.blink : f.open;
     const x = Math.round(k.x - cam.x), y = Math.round(k.y - cam.y) + (Math.floor(t * 2 + 0.3) % 2 ? -1 : 0);
     c.drawImage(img, x - Math.floor(img.width / 2), y - img.height);
+    if (k.look === 'nerd') {
+      // wavy green stink lines... and one very loyal fly
+      const top = y - img.height;
+      for (let s = 0; s < 3; s++) {
+        const sx = x - 7 + s * 7, rise = (t * 5 + s * 1.7) % 6;
+        for (let j = 0; j < 5; j++) px(c, sx + Math.round(Math.sin(t * 4 + j * 0.9 + s) * 1.4), Math.round(top - 1 - j - rise), 1, 1, j < 3 ? '#8fbf3a' : '#b7d97a');
+      }
+      px(c, x + Math.round(Math.cos(t * 5) * 11), top + 6 + Math.round(Math.sin(t * 8) * 4), 1, 1, INK);
+    }
   }
 
   api.resize = (w, h) => { viewW = w; viewH = h; };
