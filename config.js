@@ -255,8 +255,9 @@ window.GAME_CONFIG = {
       { label: "Dale", look: "jogger", text: "Shorts in December? My legs are built different. ...They can't feel anything, but they're built different." },
       { label: "Lily", text: "My cat knocked our tree over twice already. It's a Christmas tradition now." },
       { label: "Grandpa Joe", look: "grandpa", text: "Back in my day, we walked to the shops uphill both ways. In the snow." },
+      { label: "Concert Guy", look: "bruised", text: "See the guy in his underwear? I asked him to stop singing louder than the band. Then his shirt came off." },
       { look: "copL" },   // (no text = no chat) the officers walking Randy away from the concert
-      { label: "Randy", look: "randy", text: "I'm sorry... I thought this was America." },
+      { label: "Randy", look: "randy", text: "I'm sorry... I thought this was America!" },
       { look: "copR" },
       { label: "Gary", look: "tangle", text: "Every year I put these lights away neatly. Every year they come out like THIS." },
       { label: "Ava", text: "Hot cocoa, fuzzy socks and Christmas movies. That's my whole plan tonight!" },
