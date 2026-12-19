@@ -491,15 +491,34 @@ XM.world = (() => {
     if (Math.floor(t * 1.5) % 4 === 0) px(c, x + 1, y - 1, 3, 1, INK);                       // tapping his foot to the tempo
   }
   // a fan going wild: jumping, both hands up, a glow stick
+  // a fan with one arm thrown up in the air, glow stick in hand (the sprite's own arm on that side is tucked away)
+  const fanArt = {};
+  function fanFrame(look) {
+    if (fanArt[look]) return fanArt[look];
+    const src = keeperFrames(look).open, sg = src.getContext('2d');
+    const rgb = (x, y) => { const d = sg.getImageData(x, y, 1, 1).data; return `rgb(${d[0]},${d[1]},${d[2]})`; };
+    const coat = rgb(3, 16), skin = rgb(2, 18);
+    const img = mk(src.width, src.height), g = img.getContext('2d');
+    g.drawImage(src, 0, 0);
+    g.clearRect(0, 15, 4, 4); g.clearRect(4, 15, 1, 1); g.clearRect(2, 19, 2, 1);
+    return (fanArt[look] = { img, coat, skin });
+  }
   function drawFan(c, f, t) {
-    const img = keeperFrames(f.look).open, jump = Math.floor(t * 4 + f.i * 1.3) % 2 ? -2 : 0;
-    const x = Math.round(f.x - cam.x), y = Math.round(f.y - cam.y) + jump, top = y - img.height;
+    const { img, coat, skin } = fanFrame(f.look), flip = f.i % 2 === 1;
+    const jump = Math.floor(t * 4 + f.i * 1.3) % 2 ? -2 : 0, wave = Math.floor(t * 3 + f.i * 0.7) % 2;
+    const x = Math.round(f.x - cam.x), y = Math.round(f.y - cam.y) + jump, top = y - img.height, left = x - Math.floor(img.width / 2);
     px(c, x - 5, Math.round(f.y - cam.y) - 2, 10, 2, 'rgba(0,0,0,0.12)');
-    c.drawImage(img, x - Math.floor(img.width / 2), top);
-    const wave = Math.floor(t * 4 + f.i) % 2;
-    px(c, x - 8, top + 1 + wave, 2, 6, INK); px(c, x - 7, top + 1 + wave, 1, 5, '#f2c9a0');
-    px(c, x + 6, top + 1 - wave, 2, 6, INK); px(c, x + 6, top + 1 - wave, 1, 5, '#f2c9a0');
-    px(c, x + 6, top - 4 - wave, 1, 5, LIGHT_COLORS[(f.i + Math.floor(t * 3)) % LIGHT_COLORS.length]);   // glow stick
+    c.save();
+    if (flip) { c.translate(2 * x, 0); c.scale(-1, 1); }   // half of them throw up the other arm
+    c.drawImage(img, left, top);
+    const ax = left - 1, ay = top + 1 + wave;                 // the arm, from the shoulder straight up past the head
+    px(c, ax, ay, 4, top + 16 - ay, INK); px(c, ax + 1, ay + 1, 2, top + 15 - ay, coat);
+    px(c, ax + 2, top + 14, 2, 2, INK); px(c, ax + 3, top + 14, 1, 1, coat);
+    px(c, ax, ay - 3, 4, 4, INK); px(c, ax + 1, ay - 2, 2, 2, skin);                                   // the hand
+    const glow = LIGHT_COLORS[(f.i + Math.floor(t * 3)) % LIGHT_COLORS.length];
+    px(c, ax + 1, ay - 9, 2, 7, INK); px(c, ax + 1, ay - 8, 1, 5, glow); px(c, ax + 2, ay - 8, 1, 5, '#ffffff');   // glow stick
+    c.globalAlpha = 0.35; px(c, ax - 1, ay - 10, 6, 8, glow);
+    c.restore();
   }
 
   // ---------- town decorations ----------
@@ -1434,7 +1453,7 @@ XM.world = (() => {
           // the concert stage
           props.push({ img: makeStage(), x: X, y: Y + 3 * TS - 1 });
           spots.stage = { x: X, y: Y + 3 * TS - 1 };
-          spots.things.push({ type: 'stage', x: X + 64, y: Y + 3 * TS + 6, bubbleY: Y - 30, box: [X, Y, X + 8 * TS, Y + 3 * TS] });
+          spots.things.push({ type: 'stage', x: X + 60, y: Y + 3 * TS + 6, bubbleY: Y + 3 * TS - 1 - 71 + 53 - 22, pen: -8, box: [X, Y, X + 8 * TS, Y + 3 * TS] });   // over Oli's head (and it wins over the fans when you're in the gap)
         } else if (!indoor && t === '?' && tile(tx - 1, ty) !== '?') {
           spots.practice = { x: X + 16, y: Y + 13 };
         } else if (!indoor && t === '*') {
@@ -1445,6 +1464,7 @@ XM.world = (() => {
           const i = (spots.fans = spots.fans || []).length;
           spots.fans.push({ x: X + 8, y: Y + 14, look: 'npc' + npcLookN++, i });
           if ((STORY.fans || [])[i]) spots.things.push({ type: 'fan', i, x: X + 8, y: Y + TS + 6, bubbleY: Y - 18, box: tileBox(tx, ty) });
+          if (tile(tx + 1, ty) === ')' && hash(tx, ty) > 0.35) spots.fans.push({ x: X + 16, y: Y + 8, look: 'npc' + npcLookN++, i: 100 + i });   // squeezed in behind
         } else if (indoor && t === '@') {
           // the card shop regular, glued to his table (it hides his legs)
           spots.npcs.push({ x: X + 8, y: Y + 22, look: 'nerd' });

@@ -305,7 +305,7 @@ window.GAME_CONFIG = {
     // the concert at the top of town
     concert: {
       stage: [
-        { label: "Singer", text: "MERRY CHRISTMAS! Make some noise for the people in the back!" },
+        { label: "Oli", text: "MERRY CHRISTMAS! Make some noise for the people in the back!" },
         { who: "boy", text: "Bring Me The Horizon. Live. In our town. On Christmas Eve?!" },
       ],
       practice: [
@@ -316,9 +316,13 @@ window.GAME_CONFIG = {
     },
     // fans cheering in front of the stage (null = just cheering)
     fans: [
+      null,
       { label: "Fan", text: "I drove six hours for this. SIX. Worth it." },
       null,
+      null,
       { label: "Fan", text: "My voice is gone and it's only the second song!" },
+      null,
+      { label: "Fan", text: "Oli just looked at me. OLI JUST LOOKED AT ME." },
     ],
     // the regular at the card shop table
     nerd: [
