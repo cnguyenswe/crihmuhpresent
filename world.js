@@ -866,23 +866,26 @@ XM.world = (() => {
       px(g, 1, 16, 14, 6, INK); px(g, 2, 17, 12, 4, WOOD);
     } else if (t === 'E') {     // the florist's fluffy little dog, with a red bow
       C(16, 16);
+      // a fluffy little pup: floppy ears, a snout with a big black nose, tongue out, tail up
       const DOG = [
-        '...KK....KK.',
-        '..KWWK..KWWK',
-        '..KWWWKKWWWK',
-        '.KWWWWWWWWWWK',
-        '.KWWEWWWWEWWK',
-        '.KWWWWNNWWWWK',
-        '..KWWWWWWWWK.',
-        '...KRRYRRK...',
-        '..KWWWWWWWWK.',
-        'KKWWWWWWWWWWK',
-        'KWKWWSWWSWWK',
-        '.KKKKKKKKKK',
+        '....KKKKKKK....',
+        '...KWWWWWWWK...',
+        '.KKWWWWWWWWWKK.',
+        'KCCKWWWWWWWKCCK',
+        'KCCKWEWWWEWKCCK',
+        'KCCKWWMMMWWKCCK',
+        'KCCKWMMNMMWKCCK',
+        'KCCKWMMKMMWKCCK',
+        '.KKKWMKPKMWKKK.',
+        '...KRRRYRRRK.KK',
+        '..KWWWWWWWWWKWK',
+        '.KWWWWWWWWWWWK.',
+        '.KWWSWWWWWSWWK.',
+        '.KKKKKKKKKKKKK.',
       ];
-      const COL = { K: INK, W: '#f6f2ea', E: INK, N: '#2b1d2a', R: '#d93b45', Y: '#f7c948', S: '#d8cfc0' };
-      DOG.forEach((r, j) => [...r].forEach((v, i) => { if (COL[v]) px(g, 1 + i, 2 + j, 1, 1, COL[v]); }));
-      px(g, 4, 2, 2, 1, '#ff9ad5'); px(g, 10, 2, 2, 1, '#ff9ad5');   // pink inner ears
+      const COL = { K: INK, W: '#f3e3c8', C: '#c98a4a', M: '#fffaf2', E: INK, N: '#1a1a22', P: '#ff8fa6', R: '#d93b45', Y: '#f7c948', S: '#d8c2a0' };
+      DOG.forEach((r, j) => [...r].forEach((v, i) => { if (COL[v]) px(g, i, 2 + j, 1, 1, COL[v]); }));
+      px(g, 6, 6, 1, 1, '#ffffff'); px(g, 10, 6, 1, 1, '#ffffff');   // a shine in each eye
       px(g, 4, 7, 1, 1, '#ffffff'); px(g, 9, 7, 1, 1, '#ffffff');   // eye shine
     } else if (t === 'U') {     // basket of dog toys
       C(16, 16);
@@ -1863,7 +1866,7 @@ XM.world = (() => {
     secret = null;
     secretDone = true;
     dog.trail = [];
-    dog.pets = 0;
+    dog.pets = 0; dog.petsAll = 0;
   };
 
   // returns what happened so main.js can show the right dialog
@@ -1896,9 +1899,13 @@ XM.world = (() => {
       sfx.bark();
       if (dog.mode !== 'follow') return { type: 'dog' };
       // SECRET: pet him 5 times and he leads you to something
-      dog.pets++;
-      if (dog.pets >= 5 && !secretDone && area.key === 'town' && findDigSpot()) return { type: 'dogSecret' };
-      return { type: 'dogFollow', n: dog.pets };
+      // (only pets outside count toward it, so he never runs you out of a shop)
+      dog.petsAll = (dog.petsAll || 0) + 1;
+      if (area.key === 'town') {
+        dog.pets++;
+        if (dog.pets >= 5 && !secretDone && findDigSpot()) return { type: 'dogSecret' };
+      }
+      return { type: 'dogFollow', n: dog.petsAll };
     }
     if (target.type === 'door') {
       if (target.to === 'home' && found < api.total) return { type: 'doorLocked' };

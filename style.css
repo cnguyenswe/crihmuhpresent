@@ -215,8 +215,8 @@ body.touch .keys-hint { display: none; }
   bottom: 3vh;
   transform: translateX(-50%);
   width: min(92vw, 760px);
-  min-height: 5.6em;
-  padding: 1.3em 1.5em 1.4em;
+  min-height: 6.2em;
+  padding: 2em 1.5em 1.4em;
   background: var(--snow);
   color: var(--ink);
   font-size: clamp(9px, min(1.9vw, 3vh), 16px);
