@@ -543,7 +543,7 @@ XM.world = (() => {
       px(g, 2, 3, 12, 2, WOOD);
       pretzel(g, 0, 6); pretzel(g, 9, 6); pretzel(g, 0, 13); pretzel(g, 9, 13);
       px(g, 5, 0, 6, 3, '#d93b45'); px(g, 6, 1, 4, 1, '#ffffff');
-    } else if (t === 'I') {     // basket of warm Broetchen
+    } else if (t === 'I') {     // basket of warm Brötchen
       C(16, 16);
       for (const [x, y] of [[3, 3], [7, 2], [10, 4], [5, 6], [9, 6]]) { px(g, x, y, 4, 3, '#d9a060'); px(g, x + 1, y, 2, 1, '#f3c98d'); px(g, x + 1, y + 1, 2, 1, '#a8703a'); }
       px(g, 1, 8, 14, 6, INK); px(g, 2, 9, 12, 4, '#c98a4a');

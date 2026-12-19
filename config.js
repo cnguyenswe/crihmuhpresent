@@ -38,7 +38,7 @@ window.GAME_CONFIG = {
       { who: null, text: "Christmas Eve. You just finished your last shift at the gym before the holidays." },
       { who: "boy", text: "Finally! No more spotting people until after Christmas. Time to head home." },
       { who: "boy", text: "I need to pick up some stuff on the way home before dinner." },
-      { who: "boy", text: "Oh! Lenny's dog food first. The pet shop's all the way at the top of town." },
+      { who: "boy", text: "Oh! Lenny's dog food first. The pet shop's up the street, past the grocery store." },
       { who: "boy", text: "I can't wait to unwrap presents with my love at midnight for Christmas!" },
       { who: null, text: "Stop by the shops in town. {total} things to get!" },
     ],
@@ -82,18 +82,6 @@ window.GAME_CONFIG = {
         after: [{ who: "keeper", text: "Careful, they're hot! Merry Christmas!" }],
       },
       {
-        item: "dogfood",
-        kind: "pets", sign: "PET SHOP", keeper: "Holly",
-        lines: [
-          { who: "keeper", text: "Merry Christmas! Here for {dog}'s order?" },
-          { who: "boy", text: "Yep! The big bag. He's a growing boy." },
-          { who: "keeper", text: "And a candy cane chew for him, on the house!" },
-        ],
-        gift: "A big bag of dog food for {dog}! (plus a free candy cane chew)",
-        got: [{ who: "boy", text: "{dog} is going to lose his mind when he sees this." }],
-        after: [{ who: "keeper", text: "Give {dog} a scratch behind the ears for us!" }],
-      },
-      {
         item: "deck",
         kind: "cards", sign: "CARD SHOP", keeper: "Kenji",
         lines: [
@@ -104,6 +92,18 @@ window.GAME_CONFIG = {
         gift: "A brand-new Orcust deck from the card shop!",
         got: [{ who: "boy", text: "Sleeved, sorted and ready to duel. Merry Christmas to me too, I guess!" }],
         after: [{ who: "keeper", text: "Come back for locals sometime!" }],
+      },
+      {
+        item: "dogfood",
+        kind: "pets", sign: "PET SHOP", keeper: "Holly",
+        lines: [
+          { who: "keeper", text: "Merry Christmas! Here for {dog}'s order?" },
+          { who: "boy", text: "Yep! The big bag. He's a growing boy." },
+          { who: "keeper", text: "And a candy cane chew for him, on the house!" },
+        ],
+        gift: "A big bag of dog food for {dog}! (plus a free candy cane chew)",
+        got: [{ who: "boy", text: "{dog} is going to lose his mind when he sees this." }],
+        after: [{ who: "keeper", text: "Give {dog} a scratch behind the ears for us!" }],
       },
       {
         item: "roses",
@@ -522,7 +522,7 @@ window.GAME_CONFIG = {
 
     // trying another shop before the pet shop
     needPets: [
-      { who: "boy", text: "Dog food first! {dog} would never forgive me. The pet shop's at the top of town, past the cafe." },
+      { who: "boy", text: "Dog food first! {dog} would never forgive me. The pet shop's up the street, past the grocery store." },
     ],
 
 

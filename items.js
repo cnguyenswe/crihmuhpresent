@@ -65,7 +65,7 @@ XM.ITEMS = (() => {
       oval(11, 14, 9, 7, INK); oval(11, 14, 8, 6, '#5a3a22'); oval(10, 12, 6, 3, '#7a5236');
       for (const [x, y] of [[6, 13], [9, 10], [13, 11], [15, 14], [8, 16], [12, 17]]) px(g, x, y, 1, 1, '#e3d6c0');
       for (const x of [7, 11, 15]) { px(g, x, 12, 1, 1, '#3e2716'); px(g, x + 1, 13, 1, 1, '#3e2716'); }
-      // Broetchen roll (back right), split down the middle
+      // Brötchen roll (back right), split down the middle
       oval(24, 15, 6, 5, INK); oval(24, 15, 5, 4, '#d9a060'); oval(23, 13, 3, 2, '#f3c98d');
       px(g, 20, 15, 9, 1, '#a8703a'); px(g, 21, 14, 7, 1, '#e8b878');
       // big soft pretzel in front
