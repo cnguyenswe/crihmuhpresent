@@ -129,9 +129,9 @@ window.GAME_CONFIG = {
         lines: [
           { who: "keeper", text: "Merry Christmas! Here to pick up your order?" },
           { who: "boy", text: "Yep! Fresh bread for dinner tonight. The German kind!" },
-          { who: "keeper", text: "Dark rye, a bag of warm Brötchen and a big soft pretzel. Fresh out of the oven!" },
+          { who: "keeper", text: "Schwarzbrot, a bag of warm Brötchen and a big soft pretzel. Fresh out of the oven!" },
         ],
-        gift: "Fresh German bread for Christmas dinner: rye, Brötchen and a pretzel!",
+        gift: "Fresh German bread for Christmas dinner: Schwarzbrot, Brötchen and a pretzel!",
         got: [{ who: "boy", text: "Still warm! Now I just have to NOT eat the pretzel on the way home." }],
         after: [{ who: "keeper", text: "Enjoy your Christmas dinner!" }],
       },
@@ -290,7 +290,7 @@ window.GAME_CONFIG = {
       "b": [
         {
           "who": "boy",
-          "text": "Pretzels, rye bread, Broetchen... it all smells amazing."
+          "text": "Pretzels, Schwarzbrot, Brötchen... it all smells amazing."
         },
         {
           "who": "boy",
@@ -306,7 +306,7 @@ window.GAME_CONFIG = {
       "I": [
         {
           "who": "boy",
-          "text": "These Broetchen are still warm! I didn't see anything..."
+          "text": "These Brötchen are still warm! I didn't see anything..."
         }
       ],
       "o": [

@@ -524,7 +524,7 @@ XM.world = (() => {
     const pick = k => FLOWER[Math.floor(hash(tx * 3 + k, ty * 5 - k) * FLOWER.length)];
     let c, g, tree = null;
     const C = (w, h) => { c = mk(w, h); g = c.getContext('2d'); px(g, 1, h - 2, w - 2, 2, 'rgba(0,0,0,0.15)'); };
-    if (t === 'b') {            // bread shelf: pretzels, dark rye loaves, Broetchen rolls
+    if (t === 'b') {            // bread shelf: pretzels, Schwarzbrot loaves, Brötchen rolls
       C(16, 26);
       px(g, 0, 0, 16, 24, INK); px(g, 1, 1, 14, 22, '#8b5a2b');
       for (const sy of [7, 14, 21]) px(g, 1, sy, 14, 2, WOOD);
