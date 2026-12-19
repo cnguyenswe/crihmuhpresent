@@ -1,5 +1,6 @@
 // Gentle instrumental chiptune music (public-domain carols), made with WebAudio.
-//   'jingle'  - Jingle Bells, while he walks around town
+//   'town'    - shuffles through the carols below while he walks around town
+//   'jingle', 'deck', 'wish', 'joy', 'wenceslas' - the town carols
 //   'silent'  - Silent Night, for the cozy ending
 // Press M (or the music button) to turn it on/off.
 XM.music = (() => {
@@ -20,6 +21,7 @@ XM.music = (() => {
   // bass: one arpeggio pattern per bar, from a list of chords
   const CHORD = {
     C: ['C3', 'G3', 'E4'], F: ['F2', 'C3', 'A3'], G: ['G2', 'D3', 'B3'],
+    D: ['D3', 'A3', 'F#4'], Dm: ['D3', 'A3', 'F4'], Em: ['E2', 'B2', 'G3'], Am: ['A2', 'E3', 'C4'],
   };
   function bassLine(chords, beatsPerBar) {
     const out = [];
@@ -46,6 +48,53 @@ XM.music = (() => {
         { type: 'square', vol: 0.006, bell: true, notes: Array.from({ length: 72 }, () => ({ f: 2637, beats: 1 })) },
       ],
     },
+    deck: {   // Deck the Halls
+      bpm: 132,
+      voices: [
+        { type: 'square', vol: 0.022, notes: parse(`
+          G5 1.5 F5 .5 E5 1 D5 1 | C5 1 D5 1 E5 1 C5 1 | D5 .5 E5 .5 F5 .5 D5 .5 E5 1.5 D5 .5 | C5 1 B4 1 C5 2 |
+          G5 1.5 F5 .5 E5 1 D5 1 | C5 1 D5 1 E5 1 C5 1 | D5 .5 E5 .5 F5 .5 D5 .5 E5 1.5 D5 .5 | C5 1 B4 1 C5 2 |
+          D5 1.5 E5 .5 F5 1 D5 1 | E5 1.5 F5 .5 G5 1 D5 1 | E5 .5 F5 .5 G5 1 A5 .5 B5 .5 C6 1 | B5 1 A5 1 G5 2 |
+          G5 1.5 F5 .5 E5 1 D5 1 | C5 1 D5 1 E5 1 C5 1 | A5 .5 A5 .5 A5 .5 A5 .5 G5 1.5 F5 .5 | E5 1 D5 1 C5 2 |
+          R 4`) },
+        { type: 'triangle', vol: 0.05, notes: bassLine('C C G C C C G C G C C G C C F C C', 4) },
+      ],
+    },
+    wish: {   // We Wish You a Merry Christmas
+      bpm: 150,
+      voices: [
+        { type: 'square', vol: 0.022, notes: parse(`
+          R 2 G4 1 |
+          C5 1 C5 .5 D5 .5 C5 .5 B4 .5 | A4 1 A4 1 A4 1 | D5 1 D5 .5 E5 .5 D5 .5 C5 .5 | B4 1 G4 1 G4 1 |
+          E5 1 E5 .5 F5 .5 E5 .5 D5 .5 | C5 1 A4 1 G4 .5 G4 .5 | A4 1 D5 1 B4 1 | C5 2 G4 1 |
+          C5 1 C5 1 C5 1 | B4 2 B4 1 | C5 1 B4 1 A4 1 | G4 2 D5 1 |
+          E5 1 D5 .5 D5 .5 C5 .5 C5 .5 | G5 1 G4 1 G4 .5 G4 .5 | A4 1 D5 1 B4 1 | C5 3 | R 3`) },
+        { type: 'triangle', vol: 0.05, notes: bassLine('C F Dm G G C F G C C G F C C C G C C', 3) },
+      ],
+    },
+    joy: {   // Joy to the World
+      bpm: 132,
+      voices: [
+        { type: 'square', vol: 0.022, notes: parse(`
+          C6 2 B5 1.5 A5 .5 | G5 3 F5 1 | E5 2 D5 2 | C5 3 G5 1 |
+          A5 3 A5 1 | B5 3 B5 1 | C6 3 C6 1 | C6 1 B5 1 A5 1 G5 1 |
+          G5 1.5 F5 .5 E5 1 C6 1 | C6 1 B5 1 A5 1 G5 1 | G5 1.5 F5 .5 E5 1 E5 1 | E5 1 E5 1 E5 1 E5 .5 F5 .5 |
+          G5 3 F5 .5 E5 .5 | D5 1 D5 1 D5 1 D5 .5 E5 .5 | F5 3 E5 .5 D5 .5 | C5 1 C6 2 A5 1 |
+          G5 1.5 F5 .5 E5 1 F5 1 | E5 2 D5 2 | C5 4 | R 4`) },
+        { type: 'triangle', vol: 0.05, notes: bassLine('C F G C F G C C C C C C C G G F C G C C', 4) },
+      ],
+    },
+    wenceslas: {   // Good King Wenceslas
+      bpm: 126,
+      voices: [
+        { type: 'square', vol: 0.022, notes: parse(`
+          G5 1 G5 1 G5 1 A5 1 | G5 1 G5 1 D5 2 | E5 1 D5 1 E5 1 F#5 1 | G5 2 G5 2 |
+          G5 1 G5 1 G5 1 A5 1 | G5 1 G5 1 D5 2 | E5 1 D5 1 E5 1 F#5 1 | G5 2 G5 2 |
+          D6 1 C6 1 B5 1 A5 1 | B5 1 A5 1 G5 2 | E5 1 D5 1 E5 1 F#5 1 | G5 2 G5 2 |
+          D5 1 D5 1 E5 1 F#5 1 | G5 1 G5 1 A5 2 | D6 1 C6 1 B5 1 A5 1 | G5 2 C6 2 | G5 4 | R 4`) },
+        { type: 'triangle', vol: 0.05, notes: bassLine('G G C G G G C G G D C G G D G C G G', 4) },
+      ],
+    },
     silent: {
       bpm: 84,
       voices: [
@@ -62,6 +111,20 @@ XM.music = (() => {
   };
 
   let ctx = null, master = null, timer = null, song = null, voices = [];
+  // the town playlist: every carol once, in a shuffled order, then reshuffle (never the same one twice in a row)
+  const TOWN = ['jingle', 'deck', 'wish', 'joy', 'wenceslas'];
+  let playlist = null, queue = [], last = null;
+  function nextTown() {
+    if (!queue.length) {
+      queue = TOWN.slice().sort(() => Math.random() - 0.5);
+      if (queue[0] === last) queue.push(queue.shift());
+    }
+    return (last = queue.shift());
+  }
+  function start(s, at) {
+    song = s;
+    voices = s.voices.map(def => ({ def, i: 0, next: at }));
+  }
   let muted = localStorage.getItem('xmas-music-muted') === '1';
 
   function ensure() {
@@ -99,19 +162,26 @@ XM.music = (() => {
         playNote(v.def, n.f, v.next, n.beats * beat);
         v.next += n.beats * beat;
         v.i = (v.i + 1) % v.def.notes.length;
+        // in town: when the tune ends, the next carol starts right where it left off
+        if (playlist && v === voices[0] && v.i === 0) { start(SONGS[nextTown()], v.next); return; }
       }
     }
   }
 
   function play(name) {
     ensure();
-    if (song === SONGS[name]) return;
-    song = SONGS[name];
-    const start = ctx.currentTime + 0.1;
-    voices = song.voices.map(def => ({ def, i: 0, next: start }));
+    if (name === 'town') {
+      if (playlist) return;
+      playlist = true;
+      start(SONGS[nextTown()], ctx.currentTime + 0.1);
+    } else {
+      if (!playlist && song === SONGS[name]) return;
+      playlist = null;
+      start(SONGS[name], ctx.currentTime + 0.1);
+    }
     if (!timer) timer = setInterval(tick, 40);
   }
-  function stop() { song = null; voices = []; }
+  function stop() { song = null; voices = []; playlist = null; }
 
   function setMuted(m) {
     muted = m;

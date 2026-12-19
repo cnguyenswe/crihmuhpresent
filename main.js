@@ -265,7 +265,7 @@
   function startGame() {
     sfx.start();
     stopTitleSong();
-    XM.music.play('jingle');
+    XM.music.play('town');
     world.reset();
     updateHud();
     inv.length = 0;
@@ -538,7 +538,7 @@
   }
   function toggleMusic() {
     XM.music.toggle();
-    if (!XM.music.muted) XM.music.play(state.screen === 'end' || state.screen === 'title' ? 'silent' : 'jingle');
+    if (!XM.music.muted) XM.music.play(state.screen === 'end' || state.screen === 'title' ? 'silent' : 'town');
     updateMusicBtn();
   }
   $('music-btn').addEventListener('click', e => { e.stopPropagation(); toggleMusic(); $('music-btn').blur(); });

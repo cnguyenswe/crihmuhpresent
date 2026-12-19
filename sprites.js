@@ -3,7 +3,7 @@
 //
 //  K outline   S skin     P cheeks   E eyes    W white
 //  H boy hair  F boy beard  G boy sweater  R red (hat/scarf)  B jeans  b shoes
-//  A girl hair Q girl sweater M pink hat  T tights
+//  A girl hair Q girl sweater M pink (unused now: she wears a Santa hat, R)  T tights
 //  D dog fur   d dog dark   h dog shine   g dog muzzle   N nose  C collar  Y gold bell  L antler  w belly
 window.SPRITES = {
   boy: {
@@ -121,11 +121,11 @@ window.SPRITES = {
 
   girl: {
     rows: [
-      ".......KK.......",
-      "......KWWK......",
-      "....KKKWWKKK....",
-      "...KMMMKKMMMK...",
-      "..KMMMMMMMMMMK..",
+      "......KKKK......",
+      ".....KRRRRKK.KK.",
+      "....KRRRRRRRKWWK",
+      "...KRRRRRRRRRKWK",
+      "..KRRRRRRRRRRKK.",
       "..KWWWWWWWWWWK..",
       ".KAAAAASSAAAAAK.",
       ".KAASSSSSSSSAAK.",
