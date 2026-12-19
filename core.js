@@ -93,9 +93,9 @@ window.XM = (() => {
     };
   })();
 
-  // ...and the same frames wearing the funky eye-patch (X purple patch, Y gold sparkle, K strap)
+  // ...and the same frames wearing the eye-patch (X black patch, Y shine, K strap)
   const BOY_PATCH = (() => {
-    const pal = { ...PAL.boy, X: '#9b4ad9', Y: '#f7c948' };
+    const pal = { ...PAL.boy, X: '#141018', Y: '#4a4252' };   // black pirate patch with a little shine
     const put = (rows, marks) => rows.map((r, y) => {
       const m = marks[y];
       if (!m) return r;

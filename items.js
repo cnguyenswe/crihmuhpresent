@@ -212,12 +212,11 @@ XM.ITEMS = (() => {
     } },
     eyepatch: { name: 'FUNKY EYE-PATCH', draw(g) {
       // the strap
-      for (let x = 2; x < 30; x++) { const y = Math.round(9 + Math.pow((x - 16) / 14, 2) * -6 + 6); px(g, x, y, 1, 2, INK); }
-      // the patch: purple velvet with gold trim and a sparkle
-      dot(g, 14, 18, 9, INK); dot(g, 14, 18, 8, '#f7c948'); dot(g, 14, 18, 7, '#9b4ad9');
-      dot(g, 12, 16, 3, '#b77ae8');
-      px(g, 17, 18, 1, 5, '#ffffff'); px(g, 15, 20, 5, 1, '#ffffff'); px(g, 16, 19, 3, 3, '#ffe08a'); px(g, 17, 20, 1, 1, '#ffffff');
-      px(g, 8, 13, 1, 1, '#ffffff'); px(g, 24, 25, 1, 1, '#ffd6f0'); px(g, 26, 12, 1, 1, '#ffffff');
+      for (let x = 0; x < 32; x++) { const y = Math.round(11 + Math.pow((x - 16) / 16, 2) * 4); px(g, x, y, 1, 2, INK); px(g, x, y, 1, 1, '#3a3442'); }
+      // the patch: black, like a pirate's, with a leathery shine
+      dot(g, 16, 18, 9, INK); dot(g, 16, 18, 8, '#141018'); px(g, 8, 11, 17, 4, '#141018'); px(g, 7, 11, 1, 4, INK); px(g, 25, 11, 1, 4, INK);
+      dot(g, 12, 15, 2, '#3a3442'); px(g, 11, 14, 2, 1, '#5a5266');
+      for (let a = 0.4; a < 2.6; a += 0.25) px(g, Math.round(16 + Math.cos(a) * 6), Math.round(18 + Math.sin(a) * 6), 1, 1, '#2a2430');   // stitching
     } },
     movie: { name: 'MOVIE NIGHT DVD', draw(g) {
       px(g, 5, 1, 22, 30, INK); px(g, 6, 2, 20, 28, '#141a3a');
