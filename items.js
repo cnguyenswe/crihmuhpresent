@@ -265,10 +265,12 @@ XM.ITEMS = (() => {
       const blob = (cx, cy, rx, ry, col) => { for (let y = -ry; y <= ry; y++) for (let x = -rx; x <= rx; x++) if ((x * x) / (rx * rx) + (y * y) / (ry * ry) <= 1) px(g, cx + x, cy + y, 1, 1, col); };
       // two tiny round ears peeking over the top
       blob(10, 5, 3, 3, INK); blob(22, 5, 3, 3, INK); blob(10, 5, 2, 2, GOLD); blob(22, 5, 2, 2, GOLD);
+      // pudgy little arms poking out the sides (drawn first so the body overlaps them)
+      blob(3, 19, 3, 3, INK); blob(29, 19, 3, 3, INK); blob(3, 19, 2, 2, GOLD); blob(29, 19, 2, 2, GOLD);
+      px(g, 2, 18, 1, 1, LIGHT); px(g, 28, 18, 1, 1, LIGHT);
       // one big fat round blob of a body
       blob(16, 17, 14, 13, INK); blob(16, 17, 13, 12, GOLD);
       blob(10, 11, 5, 4, LIGHT); px(g, 7, 9, 3, 2, SHINE); px(g, 8, 8, 1, 1, SHINE);       // shiny highlight
-      for (let x = 6; x < 27; x++) px(g, x, 27 + Math.round(Math.pow((x - 16) / 10, 2)), 1, 1, DARK);   // round belly shadow
       // the butt: two big round outlined cheeks with a crease down the middle
       blob(11, 23, 6, 5, INK); blob(21, 23, 6, 5, INK);
       blob(11, 23, 5, 4, GOLD); blob(21, 23, 5, 4, GOLD);
@@ -277,8 +279,6 @@ XM.ITEMS = (() => {
       px(g, 8, 21, 1, 1, SHINE); px(g, 18, 21, 1, 1, SHINE);
       // a tiny round tail right on top
       blob(16, 16, 2, 2, INK); blob(16, 16, 1, 1, SHINE);
-      // teeny feet poking out underneath
-      blob(11, 30, 3, 1, INK); blob(21, 30, 3, 1, INK); px(g, 10, 30, 3, 1, GOLD); px(g, 20, 30, 3, 1, GOLD);
       // sparkles
       px(g, 2, 3, 1, 3, '#ffffff'); px(g, 1, 4, 3, 1, '#ffffff');
       px(g, 29, 6, 1, 3, SHINE); px(g, 28, 7, 3, 1, SHINE);
