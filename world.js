@@ -2534,16 +2534,16 @@ XM.world = (() => {
     g.clearRect(0, 0, viewW, viewH);
     g.fillStyle = 'rgba(34, 14, 10, 0.36)';   // a warm, cozy dark
     g.fillRect(0, 0, viewW, viewH);
-    const lights = [];   // [x, y, radius, glow]
+    const lights = [];   // [x, y, how far it cuts through the dark, how far its glow spreads, glow color]
     const tree = a.props.find(p => p.tree);
-    if (tree) lights.push([tree.x + tree.img.width / 2, tree.y - tree.img.height / 2, 40, 'rgba(255,170,110,0.07)']);
-    const f = a.spots.fire;
-    if (f) { lights.push([f.x, f.y - 4, 64, 'rgba(255,140,70,0.24)']); lights.push([f.x, f.y - 2, 26, 'rgba(255,165,90,0.26)']); }   // the fire lights up the whole hearth
+    if (tree) lights.push([tree.x + tree.img.width / 2, tree.y - tree.img.height * 0.45, 32, 46, 'rgba(255,170,110,0.1)']);
+    const f = a.spots.fire;   // the fire glows out into the room from the firebox, not up over the mantel
+    if (f) { lights.push([f.x, f.y + 3, 26, 56, 'rgba(255,140,70,0.26)']); lights.push([f.x, f.y + 1, 14, 22, 'rgba(255,165,90,0.28)']); }
     const tv = (a.spots.put || {}).tv;
-    if (tv) lights.push([tv.x + 16, tv.y - 3, 24, 'rgba(200,235,210,0.06)']);
-    for (const w of a.spots.windows || []) lights.push([w.x + 11, w.y + 7, 20, 'rgba(180,200,255,0.07)']);
+    if (tv) lights.push([tv.x + 16, tv.y - 3, 11, 14, 'rgba(200,235,210,0.05)']);   // just the screen
+    for (const w of a.spots.windows || []) lights.push([w.x + 11, w.y + 7, 12, 16, 'rgba(180,200,255,0.05)']);
     const bulbs = [];   // the garland bulbs
-    for (let tx = 0; tx < a.MW; tx++) if ('wv'.includes(a.map[0][tx])) for (const lx of [4, 12]) { bulbs.push([tx * TS + lx, 6]); lights.push([tx * TS + lx + 0.5, 6.5, 6, null]); }
+    for (let tx = 0; tx < a.MW; tx++) if ('wv'.includes(a.map[0][tx])) for (const lx of [4, 12]) { bulbs.push([tx * TS + lx, 6]); lights.push([tx * TS + lx + 0.5, 6.5, 5, 0, null]); }
     const flick = 1 + Math.sin(t * 9) * 0.04;   // a little firelight flicker
     const blob = (ctx, x, y, r, mid, col) => {
       const X = x - cam.x, Y = y - cam.y, R = r * flick, gr = ctx.createRadialGradient(X, Y, 0, X, Y, R);
@@ -2556,7 +2556,7 @@ XM.world = (() => {
     c.save();
     c.beginPath(); c.rect(-cam.x, -cam.y, a.ground.width, a.ground.height); c.clip();   // the glow stays inside the house
     c.globalCompositeOperation = 'lighter';           // and give off a soft colored glow
-    for (const [x, y, r, col] of lights) if (col) blob(c, x, y, r * 1.15, 0.35, k => col.replace(/[\d.]+\)$/, m => (parseFloat(m) * k).toFixed(3) + ')'));
+    for (const [x, y, , r, col] of lights) if (col) blob(c, x, y, r, 0.35, k => col.replace(/[\d.]+\)$/, m => (parseFloat(m) * k).toFixed(3) + ')'));
     // the string lights: every bulb a bright color, twinkling, with its own little glow
     const BULB = [[255, 70, 90], [80, 230, 120], [90, 170, 255], [255, 215, 70], [255, 110, 220]];
     bulbs.forEach(([x, y], i) => {
