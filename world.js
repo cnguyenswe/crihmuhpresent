@@ -1212,13 +1212,12 @@ XM.world = (() => {
     if (area.key === 'town') for (const p of presents) if (!p.got) list.push({ type: 'present', ref: p, x: p.x, y: p.y + 2, bubbleY: p.y - 16 });
     if (spots.girl) list.push({ type: 'girl', x: spots.girl.x, y: spots.girl.y, bubbleY: spots.girl.y - 34 });
     // while he trots behind you, petting him comes last, and never while he's smelling a present
-    if (dog.area !== area.key) { /* Lenny is somewhere else */ }
     const dogBox = [dog.x - 11, dog.y - 12, dog.x + 11, dog.y + 2];   // his whole body, so you can pet him from any side
     if (dog.area !== area.key) { /* not here */ }
     else if (dog.mode === 'home') list.push({ type: 'dog', x: dog.x, y: dog.y, bubbleY: dog.y - 26, box: dogBox });
-    else if (dog.mode === 'follow' && !dog.sniff) list.push({ type: 'dog', x: dog.x, y: dog.y, bubbleY: dog.y - 26, pen: 6, box: dogBox });
+    else if (dog.mode === 'follow' && !dog.sniff) list.push({ type: 'dog', x: dog.x, y: dog.y, bubbleY: dog.y - 26, box: dogBox, last: true });   // only if nothing else is in reach
     for (const s of spots.things) list.push(s);
-    let best = null, bestD = REACH;
+    let best = null, bestD = REACH, lastPick = null;
     for (const it of list) {
       let d;
       if (it.box) {
@@ -1226,9 +1225,10 @@ XM.world = (() => {
         const dx = Math.max(x0 - player.x, 0, player.x - x1), dy = Math.max(y0 - player.y, 0, player.y - y1);
         d = 4 + Math.hypot(dx, dy) * 1.2 + (it.pen || 0);
       } else d = Math.hypot(it.x - player.x, (it.y - player.y) * 1.2) + (it.pen || 0);
-      if (d < bestD) { best = it; bestD = d; }
+      if (d < bestD && !it.last) { best = it; bestD = d; }
+      else if (d < REACH && it.last && !best) lastPick = it;
     }
-    return best;
+    return best || lastPick;
   }
 
   api.update = (dt, input, paused) => {

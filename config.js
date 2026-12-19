@@ -392,7 +392,7 @@ window.GAME_CONFIG = {
       "g": [
         {
           "who": "boy",
-          "text": "A tiny figure sleeping in lilac petals. So pretty."
+          "text": "A limited edition figure in a glass case. Look, don't touch. ...Okay, maybe I'll just look a little longer."
         }
       ],
       "i": [
