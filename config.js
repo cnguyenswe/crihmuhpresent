@@ -260,14 +260,20 @@ window.GAME_CONFIG = {
       { label: "Randy", look: "randy", text: "I'm sorry... I thought this was America!" },
       { look: "copR" },
       { label: "Gary", look: "tangle", text: "Every year I put these lights away neatly. Every year they come out like THIS." },
-      { label: "Ava", text: "Hot cocoa, fuzzy socks and Christmas movies. That's my whole plan tonight!" },
       { label: "Nina", look: "skater", text: "I did one spin on the frozen lake and now I'm basically a professional. Please don't check." },
+      { label: "Ava", look: "npc11", text: "Hot cocoa, fuzzy socks and Christmas movies. That's my whole plan tonight!" },
       { label: "Pete", look: "mailman", text: "Two thousand Christmas cards today. My feet have officially retired." },
-      { label: "Max", text: "Santa's running late this year. I've been waiting out here since noon." },
+      { label: "Max", look: "npc12", text: "Santa's running late this year. I've been waiting out here since noon." },
     ],
     // shoppers inside the stores (the & on the shop maps), in map order; null = just browsing, no chat
     // things to look at inside the house (F). The ones he puts stuff into are written for after it's put away.
     homeLook: {
+      // the guitar and the home gym
+      "^": [{ who: "boy", text: "My guitar. It still needs new strings. Next year. Probably." }],
+      "7": [{ who: "boy", text: "The pull-up bar. Also a coat rack on lazy days." }],
+      "8": [{ who: "boy", text: "The cable machine. Leg day is tomorrow. It's always tomorrow." }],
+      "6": [{ who: "boy", text: "The dumbbell rack. Every weight put back in its spot. Mostly." }],
+      "]": [{ who: "boy", text: "The weight bench. New personal record: one more rep than last time." }],
       // the two desks: his first, then hers (picked by where they sit)
       "1": [{ who: "boy", text: "My PC. My game backlog is longer than this whole street." },
             { who: "boy", text: "{girl}'s PC. Back to back with mine. I'm not allowed to touch her RGB settings." }],
@@ -281,6 +287,7 @@ window.GAME_CONFIG = {
     // putting things away at home (any order)
     putaway: {
       bowl: [{ who: "boy", text: "Dog food, right by {dog}'s bowl. He can have some when he wakes up." }],
+      poster: [{ who: "boy", text: "FREEDOM!!! ...Okay, it's up. {girl} is going to love this. Probably." }],
       kitchen: [
         { who: "boy", text: "Pizza time! Roll out the dough, sauce, cheese, basil... a little olive oil." },
         { who: "boy", text: "And into the oven it goes. It smells amazing already." },
@@ -292,12 +299,18 @@ window.GAME_CONFIG = {
       done: [{ who: "boy", text: "All put away! Now, time for my love." }],
     },
     dogSleep: [{ who: "boy", text: "He's out like a light. Sweet dreams, buddy." }],
+    // praying before the Braveheart poster once it's up at home
+    pray: [{ who: "boy", text: "Hail Mel Gibson. Amen." }],
     // the concert at the top of town
     concert: {
       stage: [
         { label: "Oli", text: "MERRY CHRISTMAS! Make some noise for the people in the back!" },
         { who: "boy", text: "Bring Me The Horizon. Live. In our town. On Christmas Eve?!" },
       ],
+      // the first time you talk to Oli: he throws his shirt into the crowd, and there's something inside it
+      toss: [{ label: "Oli", text: "This one's for the front row!" }],
+      poster: "Oli's shirt! ...Wait, there's something rolled up inside. A Braveheart poster of Mel Gibson?!",
+      posterGot: [{ who: "boy", text: "This is going straight on our wall." }],
       practice: [
         { label: "Terence", text: "Were you rushing or were you dragging?" },
         { label: "Andrew", text: "I... I don't know." },
@@ -365,10 +378,9 @@ window.GAME_CONFIG = {
     // looking at things in the shops (press F): one line each, by the map letter (see map.js)
     look: {
       "/": [{ "who": "boy", "text": "Rows of very... leafy plants, all tucked in under the snow. Pretty sure that's not oregano." }],
+      "`": [{ "who": "boy", "text": "A snowcat! Perfect for a quiet winter getaway. Like a research station in Antarctica. What could go wrong?" }],
       "+": [{ "who": "boy", "text": "Lenny's bed and his favorite blanket. He never sleeps in it. He sleeps on ours." }],
       "1": [{ "who": "boy", "text": "My PC. My game backlog is longer than this whole street." }],
-      "7": [{ "who": "boy", "text": "The pull-up bar. Also a coat rack on lazy days." }],
-      "^": [{ "who": "boy", "text": "My guitar. It still needs new strings. Next year. Probably." }],
       "b": [
         {
           "who": "boy",

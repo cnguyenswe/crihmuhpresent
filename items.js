@@ -271,6 +271,20 @@ XM.ITEMS = (() => {
     } },
 
     // the gacha capsule (closed, then popped open)
+    // Oli's shirt had this rolled up inside: Braveheart. FREEDOM.
+    poster: { name: 'BRAVEHEART POSTER', draw(g) {
+      px(g, 5, 1, 22, 30, INK); px(g, 6, 2, 20, 28, '#dfe3ea'); px(g, 6, 2, 20, 6, '#cdd5e0');   // a cloudy sky
+      px(g, 12, 4, 8, 4, '#7a5232'); px(g, 11, 6, 10, 9, '#7a5232');                              // long, wild hair
+      px(g, 13, 6, 6, 7, '#e8b48a'); px(g, 14, 8, 1, 1, INK); px(g, 17, 8, 1, 1, INK); px(g, 15, 11, 2, 1, '#b07a5a');
+      px(g, 8, 4, 1, 1, '#d0d0dc'); px(g, 9, 5, 1, 1, '#b0b0bc'); px(g, 10, 6, 1, 1, '#b0b0bc'); px(g, 11, 7, 1, 1, '#8a8a96'); px(g, 8, 6, 3, 1, '#8a8a96');   // a sword hilt over his shoulder
+      px(g, 8, 15, 16, 10, '#3a2a22'); px(g, 8, 15, 3, 9, '#e8b48a'); px(g, 21, 15, 3, 9, '#e8b48a');   // leather armor, bare arms
+      for (let k = 0; k < 9; k++) px(g, 11 + k, 15 + k, 2, 1, k % 2 ? '#5a7a3a' : '#7a5a3a');     // the plaid sash
+      px(g, 11, 22, 10, 1, '#8b5a2b'); px(g, 15, 22, 2, 1, '#c8c8d0');                             // belt
+      for (let y = 23; y < 27; y++) for (let x = 11; x < 21; x++) px(g, x, y, 1, 1, (x + y) % 2 ? '#5a7a3a' : '#7a5a3a');   // the kilt
+      px(g, 6, 27, 20, 3, '#2b1d2a');
+      for (let x = 8; x < 24; x += 2) px(g, x, 28, 1, 1, '#ffffff');                               // the title
+    } },
+
     capsule: { name: 'CAPSULE', draw(g) {
       // clear top half (you can see the gold inside), pastel yellow bottom half
       for (let y = -11; y <= 11; y++) for (let x = -11; x <= 11; x++) {

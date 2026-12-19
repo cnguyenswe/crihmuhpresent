@@ -9,6 +9,7 @@
 //  F  Tegridy Farms barn (4 wide x 3 tall, closed for the holidays!)   /  a snowy crop by the barn
 //  P  little present D  where the dog waits   S  where the boy starts
 //  Z  the gacha machine (one pull, one prize!)   Q  a guy frozen solid by the pond   Q  a guy frozen solid at the end of the hedge maze
+//  `  a snowcat parked by the maze (2 wide)
 //  B  bench (2 wide)   C  candy cane   R  light-up reindeer   Y  pile of gifts
 //  N  a townsperson (their lines are story.npcs in config.js, top to bottom)
 //  $  where Lenny's secret stash is buried   #  snowy hedge (the little maze)
@@ -22,7 +23,7 @@ window.GAME_MAP = [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
   "TQ#.....#...#..........................................T",
   "T.###.#.###.#..T...........T..........m..............T.T",
-  "T...#.#.....#...............N...Y...................T..T",
+  "T...#.#.....#``.............N...Y...................T..T",
   "T##.#.#####.#.U.....HHHH..................OOOO.........T",
   "T.....#.....#....m..HHHH..R........T....V.OOOO.V.......T",
   "T##########.#......CHHHHC..............U.COOOO..T.Y....T",
@@ -37,13 +38,13 @@ window.GAME_MAP = [
   "T.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..T",
   "T.,...l........l....BB...l..,....l........l..N.NNNl.,..T",
   "T.,.............~~~~~~......,..N....................,..T",
-  "T.,............~~~~~~~~~....,....T.......m....N...T.,..T",
+  "T.,............~~~~~~~~~....,....T.......m........T.,..T",
   "T.,.m.......T..~~~~~~~~~$...,.......................,..T",
   "T.,.....HHHH.N.~~~~~~~~~.XXX,.m....HHHH...R.HHHH....,..T",
   "T.,.....HHHH....~~~~~~...XXX,......HHHH.....HHHH..U.,..T",
   "T.,....CHHHHC...U...........,.....CHHHHZ...CHHHHC...,..T",
   "T.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..T",
-  "T.,...l.....BB.l.........l..,....l........l.BB....l.,..T",
+  "T.,...l.....BB.l.........l..,....l....N...l.BB....l.,..T",
   "T.,..T...Y...........m.V....,......................T,..T",
   "T.,..............T..........,.................T.N...,..T",
   "T.,.....R...................,fffffffffffff..........,..T",

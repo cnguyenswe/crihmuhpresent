@@ -6,7 +6,7 @@ XM.world = (() => {
   let MAP, MW, MH;           // the area you're in right now (the town, or inside home)
   const TS = 16;
   // Lenny's spot (D) is walkable: he leaves it! Lower-case w v h | _ = c are inside home.
-  const SOLID = new Set('THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIEQC%P#&x+^123456789@!?*0>{};:[]()<-/');   // the door mat (=) is the way out
+  const SOLID = new Set('`THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIEQC%P#&x+^123456789@!?*0>{};:[]()<-/');   // the door mat (=) is the way out
   const DECOR = 'bodnpytagijszeqJMNBAUVYRLIE%Px+^1234567890>{};:[]()<-';   // shop + home things (see map.js)
   // which shop things you can press F on (just a couple per shop, so it stays a little surprise)
   // the one or two things per shop that have a line: which tile [x, y] (spread around so they're not always in the
@@ -306,6 +306,22 @@ XM.world = (() => {
     return c;
   }
 
+  // a snowcat parked by the maze: a boxy cabin on caterpillar tracks, headlights on
+  function makeSnowcat() {
+    const c = mk(34, 27), g = c.getContext('2d');
+    px(g, 2, 25, 31, 2, 'rgba(0,0,0,0.15)');
+    px(g, 1, 17, 32, 8, INK); px(g, 2, 18, 30, 6, '#2a2a33');                                   // the tracks
+    for (let k = 0; k < 10; k++) px(g, 3 + k * 3, 18, 1, 1, '#4a4a55');
+    for (const x of [6, 12, 18, 24, 29]) { px(g, x - 2, 19, 4, 4, '#6a6a74'); px(g, x - 1, 20, 2, 2, '#9a9aa6'); }
+    px(g, 2, 11, 30, 7, INK); px(g, 3, 12, 28, 5, '#c8ccd4'); px(g, 3, 14, 28, 1, '#d93b45');   // the body, a red stripe
+    px(g, 5, 2, 22, 10, INK); px(g, 6, 3, 20, 9, '#dfe3ea'); px(g, 6, 3, 20, 1, '#ffffff');       // the cabin
+    px(g, 5, 0, 22, 3, INK); px(g, 6, 1, 20, 2, '#ffffff');                                       // snow on the roof
+    for (const x of [7, 15]) { px(g, x, 5, 7, 4, INK); px(g, x + 1, 6, 5, 2, '#3a4a6a'); px(g, x + 1, 6, 1, 1, '#9cc0ea'); }   // windows
+    px(g, 23, 4, 1, 8, '#a8acb4'); px(g, 24, 7, 1, 1, INK);                                       // the door
+    px(g, 2, 12, 2, 2, '#f7e04a'); px(g, 0, 12, 2, 2, 'rgba(247,224,74,0.35)');                  // headlight
+    px(g, 29, 12, 2, 2, '#d93b45');                                                               // tail light
+    return c;
+  }
   function makeBarn() {
     const c = mk(64, 64), g = c.getContext('2d');
     const RED = '#b8353a', RED_D = '#962a30', TRIM = '#f4f0e6', ROOF = '#3a2f3a';
@@ -376,10 +392,14 @@ XM.world = (() => {
     for (const x of [18, 30]) px(g, x, 7, 1, 13, dark);
     for (const x of [12, 24, 36]) { px(g, x, 10, 1, 1, dark); px(g, x, 15, 1, 1, dark); }
     px(g, 6, 20, 36, 3, dark);
-    // a red and white throw over the back
-    px(g, 8, 3, 8, 16, INK); px(g, 9, 4, 6, 14, '#d94a55');
-    for (let y = 6; y < 18; y += 3) px(g, 9, y, 6, 1, '#f3eee6');
-    px(g, 9, 18, 1, 2, '#d94a55'); px(g, 12, 18, 1, 2, '#d94a55'); px(g, 14, 18, 1, 1, '#d94a55');
+    // a cozy red plaid blanket draped over the back, folded over the top, with a fringe
+    px(g, 7, 3, 18, 16, INK);
+    for (let y = 4; y < 18; y++) for (let x = 8; x < 24; x++) {
+      const line = (x - 8) % 5 === 2 || (y - 4) % 5 === 2;
+      px(g, x, y, 1, 1, line ? '#f3d9c8' : ((x - 8) >> 2) % 2 === ((y - 4) >> 2) % 2 ? '#c8404b' : '#a8323c');
+    }
+    px(g, 8, 4, 16, 2, '#e05a65'); px(g, 8, 6, 16, 1, '#7a2430');   // the fold over the top
+    for (let x = 8; x < 24; x += 2) px(g, x, 19, 1, 2, '#f3d9c8');    // the fringe
     // base + little legs
     px(g, 2, 22, 44, 2, INK);
     px(g, 4, 24, 2, 2, '#5a3a22'); px(g, 42, 24, 2, 2, '#5a3a22');
@@ -387,6 +407,21 @@ XM.world = (() => {
   }
 
   // ---------- the concert ----------
+  // Oli's shirt, spinning through the air from the stage to Andy
+  let toss = null, shirtGone = false, posterGiven = false;
+  function drawToss(c) {
+    const st = spots.stage, k = Math.min(1, toss.t / toss.dur);
+    const sx = st.x + 60, sy = st.y - 71 + 53 - 12, ex = player.x, ey = player.y - 16;
+    const x = Math.round(sx + (ex - sx) * k - cam.x), y = Math.round(sy + (ey - sy) * k - Math.sin(k * Math.PI) * 34 - cam.y);
+    const flip = Math.floor(toss.t * 10) % 2;
+    px(c, x - 5, y - 4, 10, 8, INK);                                                         // a black band tee
+    px(c, x - 4, y - 3, 8, 6, '#1a1a22'); px(c, x - 6, y - 4, 2, 3, INK); px(c, x + 4, y - 4, 2, 3, INK);
+    px(c, x - 1 + (flip ? 1 : 0), y - 1, 2, 2, '#ffffff');
+  }
+  // the Braveheart poster, up on the wall at home
+  let posterArt = null;
+  const POSTER = ['KKKKKKKKKKKK', 'KwwwwwwwwwwK', 'KwwwHHHHwwwK', 'KwgHHSSHHwwK', 'KwwgHSSHHwwK', 'KwwHgSSHHwwK', 'KwSAAPAAASwK', 'KwSAAAPAASwK', 'KwSAAAAPASwK', 'KwwBBBYBBwwK', 'KwwPpPpPPwwK', 'KwwpPpPpPwwK', 'KwwPpPpPPwwK', 'KZWZWZZWZWZK', 'KKKKKKKKKKKK'];
+  const POSTER_PAL = { K: '#2b1d2a', w: '#dfe3ea', H: '#7a5232', S: '#e8b48a', g: '#b0b0bc', A: '#3a2a22', P: '#5a7a3a', p: '#7a5a3a', B: '#8b5a2b', Y: '#c8c8d0', Z: '#2b1d2a', W: '#ffffff' };
   function makeStage() {
     const c = mk(128, 72), g = c.getContext('2d');
     px(g, 2, 70, 124, 2, 'rgba(0,0,0,0.15)');
@@ -423,6 +458,7 @@ XM.world = (() => {
     }
     px(c, x - 4, y - 14, 8, 8, INK); px(c, x - 3, y - 13, 6, 7, o.shirt || '#1a1a22');
     if (o.print) px(c, x - 1, y - 11, 2, 2, o.print);
+    if (o.bare) { px(c, x - 2, y - 12, 1, 2, '#3a5a8a'); px(c, x + 1, y - 11, 1, 2, '#3a5a8a'); px(c, x - 3, y - 7, 6, 1, '#1a1a22'); }   // shirt off: chest tattoos, and his pants are still on
     px(c, x - 5, y - 13, 1, 6, SK); px(c, x + 4, y - 13, 1, 6, SK);
     if (o.tattoo) { px(c, x - 5, y - 12, 1, 2, '#3a5a8a'); px(c, x + 4, y - 11, 1, 2, '#3a5a8a'); }
     const hy = y - 20 + bang;
@@ -466,7 +502,7 @@ XM.world = (() => {
     rocker(c, ox + 100, oy + 51, { hair: '#6b4226', shirt: '#2a2a3a', bang: 1 - beat });
     guitar(c, ox + 100, oy + 51, '#4f7fd9', 1 - beat);
     px(c, ox + 57, oy + 40, 1, 13, '#9a9aa6'); px(c, ox + 55, oy + 52, 5, 1, '#9a9aa6');   // mic stand
-    rocker(c, ox + 60, oy + 53, { hair: '#1a1a22', shirt: '#1a1a22', print: '#ffffff', tattoo: true, bang: Math.floor(t * 2) % 2 });
+    rocker(c, ox + 60, oy + 53, { hair: '#1a1a22', shirt: shirtGone ? '#f2c9a0' : '#1a1a22', print: shirtGone ? null : '#ffffff', bare: shirtGone, tattoo: true, bang: Math.floor(t * 2) % 2 });
     px(c, ox + 56, oy + 39, 3, 2, INK);                                                      // the mic
     // music notes drift up
     c.save();
@@ -1630,6 +1666,7 @@ XM.world = (() => {
       let top = Infinity;
       for (const [x0, x1, bot, tp] of tops) if (s.x >= x0 && s.x <= x1 && bot > b[1] + 2 && bot <= b[3] + 4) top = Math.min(top, tp);
       if (top < Infinity) s.bubbleY = top - (s.type === 'fan' ? 7 : s.type === 'keeper' ? 4 : 3);   // fans wave glow sticks; keepers bob
+      s.bubbleY = Math.max(s.bubbleY, 13);   // never off the top of the room (the tree reaches the ceiling)
     }
     const gt = spots.things.find(s => s.type === 'gacha');
     if (gt) spots.gacha.bubbleY = gt.bubbleY - 4;   // its idle ! is drawn 4px lower
@@ -1733,6 +1770,9 @@ XM.world = (() => {
         } else if (t === 'Q' && !indoor) {
           props.push({ img: makeFrozenGuy(), x: X - 2, y: Y + TS + 1 });
           spots.things.push({ type: 'frozen', x: X + 8, y: Y + TS + 6, bubbleY: Y - 8 });
+        } else if (!indoor && t === '`' && tile(tx - 1, ty) !== '`') {   // the snowcat (2 tiles wide)
+          props.push({ img: makeSnowcat(), x: X - 1, y: Y + TS + 1 });
+          spots.things.push({ type: 'look', look: '`', i: 0, x: X + TS, y: Y + TS + 6, bubbleY: Y - 14, box: [X, Y, X + 2 * TS, Y + TS] });
         } else if (isTopLeft(tx, ty, 'F')) {
           props.push({ img: makeBarn(), x: X, y: Y + 3 * TS });
           spots.things.push({ type: 'tegridy', x: X + 37, y: Y + 3 * TS + 6, bubbleY: Y + 2 * TS + 2 });
@@ -1764,13 +1804,17 @@ XM.world = (() => {
           const lift = 'wvh'.includes(tile(tx, ty - 1)) ? 8 : 0;   // right under the wall: pushed back flat against it
           if (kind === 'home') {
             // spots where things from town get put away (any order)
-            const put = (spot, box) => { spots.put[spot] = { x: X, y: Y - lift }; spots.things.push({ type: 'putaway', spot, x: (box[0] + box[2]) / 2, y: Y + TS + 6, bubbleY: Y - 16, box }); };
+            const put = (spot, box, more) => { spots.put[spot] = { x: X, y: Y - lift }; spots.things.push({ type: 'putaway', spot, x: (box[0] + box[2]) / 2, y: Y + TS + 6, bubbleY: Y - 16, box, ...more }); };
             if (t === '0') put('bowl', [X - TS, Y, X + TS, Y + TS]);
             else if (t === '4') put('kitchen', [X, Y, X + 3 * TS, Y + TS]);
             else if (t === '>' && tile(tx - 1, ty) !== '>') put('tv', [X, Y, X + 2 * TS, Y + TS]);
             else if (t === '1' && !hersDesk(t, tx, ty)) put('pc', tileBox(tx, ty));   // the deck goes on his desk
             else if (t === '{' && tile(tx - 1, ty) !== '{' && tile(tx, ty - 1) !== '{') put('table', [X, Y, X + 3 * TS, Y + 2 * TS]);
             else if (t === 'P') put('music', [X, Y - TS, X + 2 * TS, Y + TS]);
+            else if (t === 'p' && 'wvh'.includes(tile(tx, ty - 1))) {
+              put('poster', [X - 4, Y - TS, X + TS + 4, Y + TS], { pen: -10, close: 14 });   // (wins over the tree next to it while he's holding the poster)
+              spots.things.push({ type: 'pray', x: X + 8, y: Y + TS + 6, bubbleY: Y - 6, box: [X - 4, Y - TS, X + TS + 4, Y + TS], pen: -10, close: 14 });   // once it's up: kneel before it (only right in front of it, so the tree keeps its own F)   // the plant against the wall by the kitchen: the poster goes up above it
+            }
             if (t === '+' && tile(tx - 1, ty) !== '+') spots.bed = { x: X + 12, y: Y + 9, sortY: Y + TS };
           }
           const d = makeDecor(t, tx, ty);
@@ -1805,8 +1849,8 @@ XM.world = (() => {
         if (done.has(tx + ',' + ty) || !HL[t] || !SOLID.has(t) || t === 'G') continue;
         const box = blobBox(tx, ty, t);   // each separate thing gets its own line (every plant, lamp, chair...)
         for (let y = box[1] / TS; y < box[3] / TS; y++) for (let x = box[0] / TS; x < box[2] / TS; x++) done.add(x + ',' + y);
-        const tall = t === 'X' ? 34 : t === 'h' ? -24 : 16;
-        spots.things.push({ type: 'look', look: t, home: true, i: tx + ty, x: (box[0] + box[2]) / 2, y: box[3] + 4, bubbleY: box[1] - tall, pen: 1, box, close: t === 'c' ? 8 : null });   // the couch is wide: only when you're right by it
+        const tall = t === 'X' ? 2 : t === 'h' ? -24 : 16;   // the tree reaches the ceiling: its F sits on its top branches
+        spots.things.push({ type: 'look', look: t, home: true, i: tx + ty, x: (box[0] + box[2]) / 2, y: box[3] + 4, bubbleY: box[1] - tall, pen: t === '^' ? -20 : 1, box, close: t === 'c' ? 8 : t === '^' ? 14 : null });   // the couch is wide: only when you're right by it; the guitar wins over her when you're right at it
       }
     }
     fitBubbles(spots, props);
@@ -1834,11 +1878,16 @@ XM.world = (() => {
   const PRESENT_COLORS = [['#d93b45', '#f7c948'], ['#4f7fd9', '#ffffff'], ['#3f9d5d', '#d93b45'], ['#f48fb1', '#ffffff'], ['#9b6bd6', '#f7c948']];
   let player, presents, found, dog, given, gachaDone = false, secret = null, secretDone = false, holes = [], cam = { x: 0, y: 0 }, target = null, viewW = 0, viewH = 0;
   // little presents outside + one errand from every shopkeeper
-  const api = { on: {}, total: areas.town.spots.presents.length + (areas.town.spots.gacha ? 1 : 0) + Object.values(areas).filter(a => a.spots.keeper).length, found: 0 };
+  const api = { on: {}, total: areas.town.spots.presents.length + (areas.town.spots.gacha ? 1 : 0) + (areas.town.spots.stage ? 1 : 0) + Object.values(areas).filter(a => a.spots.keeper).length, found: 0 };
   Object.defineProperty(api, 'indoors', { get: () => area.indoor });
+  Object.defineProperty(api, 'tossing', { get: () => !!toss });
+  api.praying = false;
+  api.pray = on => { api.praying = on; if (on) player.dir = 'up'; };
+  api.throwShirt = done => { shirtGone = true; toss = { t: 0, dur: 0.9, done }; };
 
   // ---------- putting things away at home ----------
-  const PUT = { bowl: 'dogfood', kitchen: 'pizza', tv: 'movie', pc: 'deck', table: 'bread', music: 'vinyl' };
+  const PUT = { bowl: 'dogfood', kitchen: 'pizza', tv: 'movie', pc: 'deck', table: 'bread', music: 'vinyl', poster: 'poster' };
+  const putSortY = (spot, p) => p.y + (spot === 'table' ? 2 * TS + 1 : spot === 'poster' ? -TS : TS);   // the poster hangs on the wall, behind everything
   api.PUT = PUT;
   api.placed = new Set();
   api.inv = [];
@@ -1896,6 +1945,18 @@ XM.world = (() => {
       const bx = X + 9, by = Y + 4;
       px(c, bx, by, 9, 5, INK); px(c, bx + 1, by, 7, 4, '#c98a4a'); px(c, bx + 2, by, 1, 1, '#f5d29a'); px(c, bx + 4, by, 1, 1, '#f5d29a'); px(c, bx + 6, by, 1, 1, '#f5d29a');   // a loaf
       px(c, X + 32, Y + 5, 7, 4, INK); px(c, X + 33, Y + 5, 5, 3, '#a8733f'); px(c, X + 34, Y + 5, 1, 1, '#f5d29a'); px(c, X + 36, Y + 5, 1, 1, '#f5d29a');   // rolls in a basket
+    } else if (spot === 'poster') {    // FREEDOM: Braveheart, on the wall over the plant
+      if (!posterArt) posterArt = XM.rowsToCanvas(POSTER, POSTER_PAL);
+      if (api.praying) {   // a holy glow while he prays
+        c.save(); c.globalCompositeOperation = 'lighter';
+        const gr = c.createRadialGradient(X + 8, Y - 11, 0, X + 8, Y - 11, 22 + Math.sin(t * 3) * 2);
+        gr.addColorStop(0, 'rgba(255,230,140,0.55)'); gr.addColorStop(1, 'rgba(255,230,140,0)');
+        c.fillStyle = gr; c.fillRect(X - 16, Y - 35, 48, 48); c.restore();
+        for (let k = 0; k < 4; k++) { const a = t * 1.5 + k * Math.PI / 2; px(c, Math.round(X + 8 + Math.cos(a) * 13), Math.round(Y - 11 + Math.sin(a) * 11), 1, 1, '#fff6c8'); }
+      }
+      px(c, X + 2, Y - 18, 13, 16, 'rgba(0,0,0,0.12)');
+      c.drawImage(posterArt, X + 2, Y - 19);
+      px(c, X + 7, Y - 20, 2, 1, '#9a9aa6');   // a pin
     } else if (spot === 'music') {     // Ziggy spinning on the record player, the Dir En Grey CD propped beside it
       px(c, X + 2, Y - 1, 10, 4, INK); px(c, X + 3, Y, 8, 2, '#1a1a22'); px(c, X + 6, Y, 2, 2, '#d93b45');
       px(c, X + (flick ? 4 : 9), Y, 1, 1, '#6a6a74');
@@ -1915,7 +1976,7 @@ XM.world = (() => {
     api.placed.clear();
     useArea(areas.town);
     given = new Set();   // shops that already handed him their errand
-    secret = null; secretDone = false; holes = []; gachaDone = false;
+    secret = null; secretDone = false; holes = []; gachaDone = false; toss = null; shirtGone = false; posterGiven = false; api.praying = false;
     ghost = null; bowieDone = false; api.bowieReady = false; api.eyepatch = false;
     player = { x: spots.start.x, y: spots.start.y, dir: 'down', walkT: 0, moving: false, idleT: 0 };
     presents = spots.presents.map((p, i) => ({ ...p, i, got: false }));
@@ -1972,7 +2033,7 @@ XM.world = (() => {
     if (dog.area !== area.key) { /* not here */ }
     else if (dog.mode === 'home') list.push({ type: 'dog', x: dog.x, y: dog.y, bubbleY: dog.y - 26, box: dogBox, close: 5 });
     else if (dog.mode === 'follow' && !dog.sniff) list.push({ type: 'dog', x: dog.x, y: dog.y, bubbleY: dog.y - 26, box: dogBox, close: 5, last: true });   // only if nothing else is in reach
-    for (const s of spots.things) if (s.type !== 'putaway' || canPut(s.spot)) list.push(s);
+    for (const s of spots.things) if (s.type === 'pray' ? api.placed.has('poster') : s.type !== 'putaway' || canPut(s.spot)) list.push(s);
     if (dog.area === area.key && dog.mode === 'asleep') list.push({ type: 'dogSleep', x: dog.x, y: dog.y, bubbleY: dog.y - 22, box: dogBox, pen: 6 });
     let best = null, bestD = REACH, lastPick = null;
     for (const it of list) {
@@ -1990,6 +2051,7 @@ XM.world = (() => {
   }
 
   api.update = (dt, input, paused) => {
+    if (toss) { toss.t += dt; if (toss.t >= toss.dur) { const done = toss.done; toss = null; done(); } }
     player.moving = false;
     if (ghost) {
       if (ghost.state === 'in') ghost.a = Math.min(1, ghost.a + dt * 1.5);
@@ -2276,6 +2338,10 @@ XM.world = (() => {
       if (first) { given.add(area.key); found++; api.found = found; sfx.pickup(); }
       return { type: 'shop', place: area.key, first, n: found };
     }
+    if (target.type === 'stage' && !posterGiven) {   // the first time: Oli throws his shirt into the crowd
+      posterGiven = true; found++; api.found = found;
+      return { type: 'stage', first: true, n: found };
+    }
     if (target.type === 'girl') return { type: found >= api.total && api.allPut() ? 'home' : 'notYet' };
     return { type: target.type, i: target.i, look: target.look, kind: target.kind, spot: target.spot, home: target.home };
   };
@@ -2308,6 +2374,12 @@ XM.world = (() => {
     }
     const x = Math.round(player.x - cam.x), y = Math.round(player.y - cam.y);
     px(c, x - 5, y - 2, 10, 2, '#cfd9ec');
+    if (api.praying) {   // on his knees before the poster: legs tucked under, the soles of his shoes showing
+      const up = ART_.up[0], cut = 6;
+      c.drawImage(up, 0, 0, up.width, up.height - cut, x - 8, y - up.height + cut - 1, up.width, up.height - cut);
+      px(c, x - 5, y - 3, 4, 2, INK); px(c, x + 1, y - 3, 4, 2, INK); px(c, x - 4, y - 3, 2, 1, '#5a4a4a'); px(c, x + 2, y - 3, 2, 1, '#5a4a4a');
+      return;
+    }
     c.drawImage(img, x - 8, y - img.height);
   }
 
@@ -2434,7 +2506,7 @@ XM.world = (() => {
       sleepyZ(c, dog.x, dog.y, t);
     } });
     else if (dog.area === area.key) items.push({ y: dog.y, draw: () => drawNpc(c, 'dog', dog, t, dog.faceLeft, hop) });
-    if (spots.put) for (const [spot, p] of Object.entries(spots.put)) if (api.placed.has(spot)) items.push({ y: p.y + (spot === 'table' ? 2 * TS + 1 : TS), draw: () => drawPutAway(c, t, spot, p) });
+    if (spots.put) for (const [spot, p] of Object.entries(spots.put)) if (api.placed.has(spot)) items.push({ y: putSortY(spot, p), draw: () => drawPutAway(c, t, spot, p) });
     items.push({ y: player.y, draw: () => drawBoy(c, t) });
     items.sort((a, b) => a.y - b.y).forEach(it => it.draw());
 
@@ -2446,6 +2518,7 @@ XM.world = (() => {
         px(c, sx, sy, i % 2 ? 2 : 1, i % 2 ? 2 : 1, '#ffffff');
       }
     }
+    if (toss && area.key === 'town') drawToss(c);
     // bubbles on top
     if (secret && secret.phase === 'run' && secret.t < 1.6) bubble(c, dog.x, dog.y - 24, t, '!');
     if (target) bubble(c, target.x, target.bubbleY, t, 'F');
@@ -2487,7 +2560,7 @@ XM.world = (() => {
       },
     }));
     // everything he put away stays where he put it
-    for (const [spot, p] of Object.entries(a.spots.put || {})) if (api.placed.has(spot)) items.push({ y: p.y + (spot === 'table' ? 2 * TS + 1 : TS), draw: () => drawPutAway(c, t, spot, p) });
+    for (const [spot, p] of Object.entries(a.spots.put || {})) if (api.placed.has(spot)) items.push({ y: putSortY(spot, p), draw: () => drawPutAway(c, t, spot, p) });
     // at midnight they turn to each other, step in and kiss
     const turned = fw >= 0.6, step = fw < 0 ? 0 : Math.max(0, Math.min(1, (fw - 0.6) / 0.8)), kissing = step >= 1;
     // the ending: the two of them on the couch and Lenny curled up in his bed; the presents: standing by the fire

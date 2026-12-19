@@ -362,8 +362,19 @@
       say(world.allPut() ? [...lines, ...((story.putaway || {}).done || [])] : lines);
     } else if (r.type === 'dogSleep') {
       say(story.dogSleep || []);
+    } else if (r.type === 'pray') {   // on his knees before Braveheart
+      world.pray(true);
+      say(story.pray || [], () => world.pray(false));
     } else if (r.type === 'stage') {
-      say(((story.concert || {}).stage) || []);
+      const con = story.concert || {};
+      if (r.first) {   // he throws his shirt into the crowd... and there's a poster rolled up in it
+        say([...(con.stage || []), ...(con.toss || [])], () => world.throwShirt(() => {
+          updateHud(); sfx.pickup();
+          const lines = [{ label: `ITEM ${r.n}/${world.total}`, text: con.poster, item: 'poster', inv: 'poster' }, ...(con.posterGot || [])];
+          if (world.found >= world.total) lines.push(...story.allFound);
+          say(lines);
+        }));
+      } else say(con.stage || []);
     } else if (r.type === 'fan') {
       const line = (story.fans || [])[r.i];
       if (line) say([line]);
@@ -579,7 +590,7 @@
     else if (state.screen === 'game') {
       if (capsule.open && (k === ' ' || k === 'f' || k === 'enter')) { e.preventDefault(); crackCapsule(); }
       else if (k === ' ') { e.preventDefault(); if (dlg.open) advance(); }
-      else if (k === 'f' && !dlg.open && !capsule.busy) interact();
+      else if (k === 'f' && !dlg.open && !capsule.busy && !world.tossing) interact();
     } else if (state.screen === 'gifts') {
       if (k === ' ' || k === 'enter' || k === 'f') { e.preventDefault(); giftAction(); }
       else if (k === 'a' || k === 'arrowleft') moveGiftSel(-1);
@@ -656,7 +667,7 @@
     last = now; T += dt;
 
     if (state.screen === 'game') {
-      world.update(dt, input, dlg.open || state.busy || capsule.open || capsule.busy || patchAsk);
+      world.update(dt, input, dlg.open || state.busy || capsule.open || capsule.busy || patchAsk || world.tossing);
       world.draw(ctx, T);
       tickDialog(dt);
     } else if (state.screen === 'end') {
