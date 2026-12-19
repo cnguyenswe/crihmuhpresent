@@ -597,3 +597,29 @@ body.touch .f-btn { display: grid; }
 @keyframes wiggle { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 .title-song.spotify .title-song-screen { flex: none; height: 80px; min-height: 0; background: none; }
 .title-song.spotify iframe { border-radius: 12px; }
+
+/* ---------- the funky eye-patch ---------- */
+.patch-btn { position: absolute; top: 110px; }
+.patch-btn.hidden, .patch-choice.hidden { display: none; }
+.patch-btn.off { color: #8f88a0; }
+#game-screen.talking .patch-btn { display: none; }
+.patch-choice {
+  position: absolute;
+  left: 50%;
+  bottom: 3vh;
+  transform: translateX(-50%);
+  width: min(92vw, 560px);
+  box-sizing: border-box;
+  z-index: 15;
+  padding: 18px 22px;
+  text-align: center;
+  color: #fff;
+  font-size: clamp(12px, 2vw, 18px);
+  background: rgba(43, 29, 42, 0.92);
+  box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink), inset 0 0 0 3px #9b4ad9;
+}
+.patch-choice p { margin: 0 0 14px; }
+.patch-choice-btns { display: flex; gap: 12px; justify-content: center; }
+.patch-choice .pixel-btn { font-size: clamp(10px, 1.5vw, 14px); padding: 10px 16px; }
+.patch-choice .pixel-btn.alt { filter: saturate(0.4) brightness(0.9); }
+#game-screen:has(.patch-choice:not(.hidden)) .inventory { display: none; }

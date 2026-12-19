@@ -93,6 +93,33 @@ window.XM = (() => {
     };
   })();
 
+  // ...and the same frames wearing the funky eye-patch (X purple patch, Y gold sparkle, K strap)
+  const BOY_PATCH = (() => {
+    const pal = { ...PAL.boy, X: '#9b4ad9', Y: '#f7c948' };
+    const put = (rows, marks) => rows.map((r, y) => {
+      const m = marks[y];
+      if (!m) return r;
+      const a = [...r];
+      for (const [x, v] of m) a[x] = v;
+      return a.join('');
+    });
+    const FRONT = { 6: [[11, 'K'], [12, 'K'], [13, 'K']], 7: [[4, 'K'], [5, 'K'], [6, 'K'], [7, 'K'], [8, 'K'], [9, 'K'], [10, 'K']],
+                    8: [[4, 'K'], [5, 'X'], [6, 'Y'], [7, 'K']], 9: [[4, 'K'], [5, 'X'], [6, 'X'], [7, 'K']], 10: [[5, 'K'], [6, 'K']] };
+    const SIDE = { 7: [[4, 'K'], [5, 'K'], [6, 'K'], [7, 'K'], [8, 'K'], [9, 'K'], [10, 'K'], [11, 'K']],
+                   8: [[10, 'K'], [11, 'X'], [12, 'Y'], [13, 'K']], 9: [[10, 'K'], [11, 'X'], [12, 'X'], [13, 'K']], 10: [[11, 'K'], [12, 'K']] };
+    const BACK = { 8: [[1, 'K'], [2, 'K'], [3, 'K'], [4, 'K'], [5, 'K'], [6, 'K'], [7, 'K'], [8, 'K'], [9, 'K'], [10, 'K'], [11, 'K'], [12, 'K'], [13, 'K'], [14, 'K']] };
+    const wk = SPR.boyWalk;
+    const set = (rows, steps, flip, marks) => [{}, ...steps].map(o => rowsToCanvas(put(applyRows(rows, o), marks), pal, flip));
+    return {
+      down: set(SPR.boy.rows, wk.front, false, FRONT),
+      up: set(SPR.boyBack.rows, wk.front, false, BACK),
+      right: set(SPR.boySide.rows, wk.side, false, SIDE),
+      left: set(SPR.boySide.rows, wk.side, true, SIDE),
+      blink: rowsToCanvas(put(applyRows(SPR.boy.rows, SPR.boy.blink), FRONT), pal),
+    };
+  })();
+  const BOWIE = rowsToCanvas(SPR.bowie.rows, SPR.bowie.pal);
+
   const SNOWMAN = rowsToCanvas(SPR.snowman.rows, BASE_PAL);
 
   // ============ christmas bits ============
@@ -214,7 +241,7 @@ window.XM = (() => {
   };
 
   return {
-    CFG, SPR, PAL, BASE_PAL, px, mk, rowsToCanvas, applyRows,
+    CFG, SPR, PAL, BASE_PAL, px, mk, rowsToCanvas, applyRows, BOY_PATCH, BOWIE,
     frameOf, bobOf, BOY, SNOWMAN, LIGHT_COLORS,
     shadow, present, paintTree, drawTreeLights, heart, snow, sfx,
   };

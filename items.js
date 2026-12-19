@@ -210,6 +210,15 @@ XM.ITEMS = (() => {
       px(g, 18, 27, 8, 1, '#d0c8cc'); px(g, 19, 27, 1, 1, '#1a1418'); px(g, 22, 27, 1, 1, '#1a1418');                           // title
       px(g, 27, 18, 1, 5, 'rgba(255,255,255,0.5)');                                                                              // shine on the case
     } },
+    eyepatch: { name: 'FUNKY EYE-PATCH', draw(g) {
+      // the strap
+      for (let x = 2; x < 30; x++) { const y = Math.round(9 + Math.pow((x - 16) / 14, 2) * -6 + 6); px(g, x, y, 1, 2, INK); }
+      // the patch: purple velvet with gold trim and a sparkle
+      dot(g, 14, 18, 9, INK); dot(g, 14, 18, 8, '#f7c948'); dot(g, 14, 18, 7, '#9b4ad9');
+      dot(g, 12, 16, 3, '#b77ae8');
+      px(g, 17, 18, 1, 5, '#ffffff'); px(g, 15, 20, 5, 1, '#ffffff'); px(g, 16, 19, 3, 3, '#ffe08a'); px(g, 17, 20, 1, 1, '#ffffff');
+      px(g, 8, 13, 1, 1, '#ffffff'); px(g, 24, 25, 1, 1, '#ffd6f0'); px(g, 26, 12, 1, 1, '#ffffff');
+    } },
     movie: { name: 'MOVIE NIGHT DVD', draw(g) {
       px(g, 5, 1, 22, 30, INK); px(g, 6, 2, 20, 28, '#141a3a');
       px(g, 6, 2, 2, 28, '#2b2b2b');                                   // spine

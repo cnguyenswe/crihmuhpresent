@@ -1,7 +1,7 @@
 // The top-down town: map drawing, walking, collisions and things to interact with.
 XM.world = (() => {
   'use strict';
-  const { px, mk, BOY, paintTree, drawTreeLights, frameOf, bobOf, sfx, LIGHT_COLORS, heart } = XM;
+  const { px, mk, BOY, BOY_PATCH, BOWIE, paintTree, drawTreeLights, frameOf, bobOf, sfx, LIGHT_COLORS, heart } = XM;
 
   let MAP, MW, MH;           // the area you're in right now (the town, or inside home)
   const TS = 16;
@@ -1038,6 +1038,7 @@ XM.world = (() => {
     useArea(areas.town);
     given = new Set();   // shops that already handed him their errand
     secret = null; secretDone = false; holes = []; gachaDone = false;
+    ghost = null; bowieDone = false; api.bowieReady = false; api.eyepatch = false;
     player = { x: spots.start.x, y: spots.start.y, dir: 'down', walkT: 0, moving: false, idleT: 0 };
     presents = spots.presents.map((p, i) => ({ ...p, i, got: false }));
     found = 0;
@@ -1087,6 +1088,10 @@ XM.world = (() => {
 
   api.update = (dt, input, paused) => {
     player.moving = false;
+    if (ghost) {
+      if (ghost.state === 'in') ghost.a = Math.min(1, ghost.a + dt * 1.5);
+      else { ghost.a -= dt * 0.8; ghost.rise += dt * 18; if (ghost.a <= 0) ghost = null; }
+    }
     if (secret) updateSecret(dt);
     else if (!paused) {
       let vx = (input.right ? 1 : 0) - (input.left ? 1 : 0);
@@ -1358,13 +1363,14 @@ XM.world = (() => {
   }
 
   function drawBoy(c, t) {
-    const set = BOY[player.dir];
+    const ART_ = api.eyepatch ? BOY_PATCH : BOY;
+    const set = ART_[player.dir];
     let img = set[0];
     if (player.moving) {
       const seq = set.length === 3 ? [1, 0, 2, 0] : [1, 0];
       img = set[seq[Math.floor(player.walkT * 8) % seq.length]];
     } else if (player.dir === 'down' && t % 3.3 < 0.15) {
-      img = BOY.blink;
+      img = ART_.blink;
     }
     const x = Math.round(player.x - cam.x), y = Math.round(player.y - cam.y);
     px(c, x - 5, y - 2, 10, 2, '#cfd9ec');
@@ -1405,12 +1411,37 @@ XM.world = (() => {
     if (follow) Object.assign(dog, { area: key, x: player.x + 16, y: player.y, trail: [], sniff: null, faceLeft: true });
   };
   // back out the front door
+  // Bowie's ghost: shows up outside the music store once he has the records
+  let ghost = null, bowieDone = false;
+  function drawGhost(c, t) {
+    const x = Math.round(ghost.x - cam.x), y = Math.round(ghost.y - cam.y) - 6 + Math.round(Math.sin(t * 2.2) * 2) - ghost.rise;
+    c.save();
+    c.globalAlpha = ghost.a * 0.35;
+    c.fillStyle = '#cfe2ff';
+    c.beginPath(); c.ellipse(x, y - 15, 15, 19, 0, 0, Math.PI * 2); c.fill();
+    c.globalAlpha = ghost.a * (0.72 + Math.sin(t * 7) * 0.08);
+    c.drawImage(BOWIE, x - 10, y - BOWIE.height);
+    c.globalAlpha = ghost.a;
+    for (let i = 0; i < 5; i++) {   // glitter drifting off him
+      const k = (t * 0.7 + i / 5) % 1, sx = x - 12 + ((i * 37) % 24), sy = y - 4 - k * 34;
+      px(c, sx, sy, 1, 1, i % 2 ? '#ffffff' : '#ffd6f0');
+    }
+    c.restore();
+  }
+  api.ghostAway = () => { if (ghost) ghost.state = 'out'; };
+
   api.leave = () => {
     const from = area.key, follow = dog.mode === 'follow' && dog.area === from;
+    const music = SHOPS.findIndex(s => s.kind === 'music');
     useArea(areas.town);
     const d = areas[from].door;
     Object.assign(player, { x: d.x, y: d.y + 4, dir: 'down', moving: false, leaving: false });
     if (follow) Object.assign(dog, { area: 'town', x: player.x + 16, y: player.y - 2, trail: [], sniff: null, faceLeft: true });
+    if (music >= 0 && from === 'shop' + music && given.has(from) && !bowieDone) {
+      bowieDone = true;
+      api.bowieReady = true;
+      ghost = { x: player.x - 26, y: player.y + 14, a: 0, rise: 0, state: 'in' };
+    }
   };
   api.draw = (c, t) => {
     c.fillStyle = area.indoor ? '#24161c' : SNOW;
@@ -1446,6 +1477,7 @@ XM.world = (() => {
     if (area.key === 'town') for (const p of presents) if (!p.got) items.push({ y: p.y, draw: () => drawPresent(c, p, t) });
     if (spots.keeper) items.push({ y: spots.keeper.sortY, draw: () => drawKeeper(c, spots.keeper, t) });
     for (const n of spots.npcs) items.push({ y: n.y, draw: () => drawKeeper(c, n, t) });
+    if (ghost && area.key === 'town') items.push({ y: ghost.y, draw: () => drawGhost(c, t) });
     if (spots.girl) items.push({ y: spots.girl.y, draw: () => drawNpc(c, 'girl', spots.girl, t, false, false) });
     const hop = dog.moving || (dog.mode !== 'home' && dog.sniff) || (dog.mode === 'home' && Math.hypot(player.x - dog.x, player.y - dog.y) < 70);
     if (dog.area === area.key) items.push({ y: dog.y, draw: () => drawNpc(c, 'dog', dog, t, dog.faceLeft, hop) });
@@ -1493,7 +1525,7 @@ XM.world = (() => {
     }));
     const boy = { x: 119, y: 62 }, girl = { x: 138, y: 62 }, pup = { x: 128, y: 76 };
     items.push({ y: boy.y, draw: () => {
-      const img = t % 3.3 < 0.15 ? BOY.blink : BOY.down[0];
+      const A = api.eyepatch ? BOY_PATCH : BOY, img = t % 3.3 < 0.15 ? A.blink : A.down[0];
       const x = Math.round(boy.x - cam.x), y = Math.round(boy.y - cam.y);
       px(c, x - 5, y - 2, 10, 2, 'rgba(0,0,0,0.15)');
       c.drawImage(img, x - 8, y - img.height);

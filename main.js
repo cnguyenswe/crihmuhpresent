@@ -167,7 +167,40 @@
   const placeOf = key => (key && key.startsWith('shop') ? story.shops[+key.slice(4)] : null);
   const keeperLines = (lines, place) => (lines || []).map(l => (l.who === 'keeper' ? { ...l, label: place.keeper } : l));
   world.on.secretFound = () => say(story.secretFound, () => world.endSecret());
-  world.on.leave = () => { sfx.open(); show('game', null, () => world.leave()); };
+  world.on.leave = () => {
+    sfx.open();
+    show('game', () => {
+      if (!world.bowieReady) return;
+      world.bowieReady = false;
+      sfx.blip();
+      say(story.bowie, () => askPatch());
+    }, () => world.leave());
+  };
+
+  // the funky eye-patch: pick whether to wear it, then toggle it any time
+  let patchAsk = false;
+  function setPatch(on) {
+    world.eyepatch = on;
+    $('patch-label').textContent = on ? 'ON' : 'OFF';
+    $('patch-btn').classList.toggle('off', !on);
+  }
+  function askPatch() {
+    patchAsk = true;
+    $('patch-choice').classList.remove('hidden');
+  }
+  function answerPatch(on) {
+    if (!patchAsk) return;
+    patchAsk = false;
+    $('patch-choice').classList.add('hidden');
+    setPatch(on);
+    $('patch-btn').classList.remove('hidden');
+    on ? sfx.pickup() : sfx.blip();
+    world.ghostAway();
+    say(story.bowieBye || []);
+  }
+  $('patch-yes').addEventListener('click', e => { e.stopPropagation(); answerPatch(true); });
+  $('patch-no').addEventListener('click', e => { e.stopPropagation(); answerPatch(false); });
+  $('patch-btn').addEventListener('click', e => { e.stopPropagation(); setPatch(!world.eyepatch); sfx.blip(); $('patch-btn').blur(); });
 
   // Lenny runs out to meet him after 3 presents
   world.on.dogRun = () => { if (story.dogRun && story.dogRun.length) say(story.dogRun); };
@@ -237,6 +270,10 @@
     updateHud();
     inv.length = 0;
     renderInv();
+    patchAsk = false;
+    $('patch-choice').classList.add('hidden');
+    $('patch-btn').classList.add('hidden');
+    setPatch(false);
     show('game', () => say(story.intro));
   }
 
@@ -453,6 +490,12 @@
     if (k === 'm' && !e.repeat) toggleMusic();
     if (KEYS[k]) { input[KEYS[k]] = true; if (k.startsWith('arrow')) e.preventDefault(); }
     if (state.busy || e.repeat) return;
+    if (patchAsk) {
+      if (k === 'y' || k === 'enter' || k === 'f') { e.preventDefault(); answerPatch(true); }
+      else if (k === 'n' || k === 'escape') answerPatch(false);
+      return;
+    }
+    if (state.screen === 'game' && k === 'e' && !dlg.open && !$('patch-btn').classList.contains('hidden')) { setPatch(!world.eyepatch); sfx.blip(); return; }
     if (state.screen === 'title' && (k === 'enter' || k === ' ' || k === 'f')) { e.preventDefault(); startGame(); }
     else if (state.screen === 'game') {
       if (capsule.open && (k === ' ' || k === 'f' || k === 'enter')) { e.preventDefault(); crackCapsule(); }
@@ -534,7 +577,7 @@
     last = now; T += dt;
 
     if (state.screen === 'game') {
-      world.update(dt, input, dlg.open || state.busy || capsule.open);
+      world.update(dt, input, dlg.open || state.busy || capsule.open || patchAsk);
       world.draw(ctx, T);
       tickDialog(dt);
     } else if (state.screen === 'end') {

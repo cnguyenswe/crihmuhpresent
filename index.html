@@ -33,6 +33,14 @@
   <div id="game-screen" class="screen">
     <div class="hud outlined"><span class="gift-icon"></span><span id="count">0/0</span></div>
     <div id="inventory" class="inventory" aria-label="What he's picked up so far"></div>
+    <button id="patch-btn" class="music-btn patch-btn hidden" title="eye-patch on/off (E)">EYE-PATCH: <span id="patch-label">ON</span></button>
+    <div id="patch-choice" class="patch-choice outlined hidden">
+      <p>Wear the funky eye-patch?</p>
+      <div class="patch-choice-btns">
+        <button id="patch-yes" class="pixel-btn">WEAR IT</button>
+        <button id="patch-no" class="pixel-btn alt">NOT NOW</button>
+      </div>
+    </div>
     <div class="keys-hint">WASD walk &middot; F open/talk &middot; SPACE next</div>
 
     <div id="dpad" class="dpad">

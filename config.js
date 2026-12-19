@@ -279,6 +279,17 @@ window.GAME_CONFIG = {
       { who: "boy", text: "I wonder how long he's been out here for." },
     ],
 
+    // Bowie's ghost, right outside the music store
+    bowie: [
+      { who: null, text: "*a cold, glittery breeze sweeps down the street*" },
+      { label: "Bowie's Ghost", text: "Andy..." },
+      { label: "Bowie's Ghost", text: "Wear the eye-patch, Andy. Wear the funky, funky eye-patch." },
+      { label: "FOR ANDY", text: "Andy got a funky eye-patch!", item: "eyepatch" },
+    ],
+    bowieBye: [
+      { who: null, text: "(Wear it or take it off any time with the EYE-PATCH button, or press E.)" },
+    ],
+
     // trying another shop before the pet shop
     needPets: [
       { who: "boy", text: "Dog food first! {dog} would never forgive me. The pet shop's by the gym." },

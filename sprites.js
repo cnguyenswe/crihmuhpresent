@@ -874,3 +874,57 @@ window.SPRITES.keepers = {
 };
 // the record store clerk
 window.SPRITES.keepers.music = {"rows": ["................", ".......KK.......", "......KWWK......", "....KKKWWKKK....", "...KYYYYYYYYK...", "..KYYYYYYYYYYK..", "..KWWWWWWWWWWK..", ".KHHSSSSSSSSHHK.", ".KHSSEWSSEWSSHK.", ".KHSSEESSEESSHK.", ".KHSPSSSSSSPSHK.", ".KHHKSSKKSSKHHK.", ".KHHHKSSSSKHHHK.", ".KHHCKKKKKKCHHK.", "..KCCXXXXXXCCK..", ".KCCCKXXXXKCCCK.", ".KCCKCCXCCCKCCK.", ".KCCKCCXCCCKCCK.", ".KSSKCCCCCCKSSK.", "..KKKCCCCCCKKK..", "....KBBBBBBK....", "....KBBKKBBK....", "...KbbbKKbbbK...", "...KKKKKKKKKK..."], "blink": {"8": ".KHSSSSSSSSSSHK.", "9": ".KHSSKKSSKKSSHK."}, "pal": {"H": "#2b2b2b", "S": "#f5d5b8", "C": "#2b2b3a", "X": "#d93b45", "Y": "#2b2b2b", "W": "#d93b45", "B": "#3a3a4a", "b": "#2b1d2a"}};
+// ---- Bowie's ghost (generated) ----
+window.SPRITES.bowie = {
+ "rows": [
+  "......KKoOOoKK......",
+  ".....KOOOoOOOOKK....",
+  "....KOOOOOOOOOOOK...",
+  "...KOOOOOOOOOOOOOK..",
+  "...KOOOOOOOOOOOOOK..",
+  "...KOOOFFFFRROOOOK..",
+  "...KOOFFFFRRFFFOOK..",
+  "...KOOBFFRRFFFFOOK..",
+  "...KOOBERRFFFEEOOK..",
+  "...KOOBFRRFFFFFOOK..",
+  "...KOOOBFRFFFFFOOK..",
+  "...KOOOFFRFFFFOOOK..",
+  "....KOOFFLLLFFOOK...",
+  "..KKKOOKFFFFFKOOKK..",
+  ".KSsSKKKFFFFKKKSsSK.",
+  "..KSsSSS1232SSSsSK..",
+  "..KSSSSS1232SSSSSK..",
+  "..K212K212321K321K..",
+  "..K212K212321K321K..",
+  "..K212K212321K321K..",
+  "..K212K212321K321K..",
+  "..K212K212321K321K..",
+  "..K212K222222K321K..",
+  "..K212K212321K321K..",
+  "..K212K212K21K321K..",
+  "..KFFFK212K21KFFFK..",
+  "...KKKK212K21KKKK...",
+  "......K212K21K......",
+  ".....KDdDDDdDDK.....",
+  ".....KDDDDDDDDK.....",
+  ".....KDDDDDDDDK.....",
+  "......KKKKKKKK......"
+ ],
+ "pal": {
+  "K": "#3b2f5a",
+  "O": "#e0452a",
+  "o": "#ff8a4a",
+  "F": "#f6e8ec",
+  "R": "#e8384a",
+  "B": "#3f7ad9",
+  "E": "#8a4a6a",
+  "L": "#d97a8a",
+  "S": "#d93b45",
+  "s": "#ff8a90",
+  "1": "#e0505a",
+  "2": "#f6f0f6",
+  "3": "#7a8ae0",
+  "D": "#c42a38",
+  "d": "#ff6a74"
+ }
+};
