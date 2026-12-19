@@ -225,7 +225,7 @@ XM.ITEMS = (() => {
       // night sky
       for (let y = 3; y < 22; y++) px(g, 8, y, 18, 1, y < 10 ? '#1a2f6e' : '#24408a');
       // the tall twisty snowy mountain
-      for (let y = 9; y < 24; y++) { const w = Math.round((y - 9) * 0.75); px(g, 17 - w, y, 2 * w + 1, 1, y < 13 ? '#ffffff' : '#dbe6f7'); }
+      for (let y = 9; y < 24; y++) { const w = Math.round((y - 9) * 0.75), x0 = Math.max(8, 17 - w), x1 = Math.min(26, 18 + w); px(g, x0, y, x1 - x0, 1, y < 13 ? '#ffffff' : '#dbe6f7'); }   // stays inside the cover
       px(g, 13, 18, 3, 1, '#a9bde0'); px(g, 20, 20, 3, 1, '#a9bde0');
       // the sleigh at the very top, piled high with presents
       px(g, 13, 8, 9, 2, INK); px(g, 14, 8, 7, 1, '#d93b45'); px(g, 12, 7, 1, 2, INK); px(g, 21, 10, 2, 1, INK);
