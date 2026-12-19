@@ -2538,7 +2538,7 @@ XM.world = (() => {
     const tree = a.props.find(p => p.tree);
     if (tree) lights.push([tree.x + tree.img.width / 2, tree.y - tree.img.height * 0.45, 32, 46, 'rgba(255,170,110,0.1)']);
     const f = a.spots.fire;   // the fire glows out into the room from the firebox, not up over the mantel
-    if (f) { lights.push([f.x, f.y + 3, 26, 56, 'rgba(255,140,70,0.26)']); lights.push([f.x, f.y + 1, 14, 22, 'rgba(255,165,90,0.28)']); }
+    if (f) { lights.push([f.x, f.y + 6, 18, 0, null]); lights.push([f.x, f.y + 14, 0, 54, 'rgba(255,140,70,0.24)']); lights.push([f.x, f.y + 3, 0, 18, 'rgba(255,165,90,0.24)']); }   // the firebox itself, and a warm pool of light on the floor in front
     const tv = (a.spots.put || {}).tv;
     if (tv) lights.push([tv.x + 16, tv.y - 3, 11, 14, 'rgba(200,235,210,0.05)']);   // just the screen
     for (const w of a.spots.windows || []) lights.push([w.x + 11, w.y + 7, 12, 16, 'rgba(180,200,255,0.05)']);
@@ -2551,12 +2551,12 @@ XM.world = (() => {
       ctx.fillStyle = gr; ctx.fillRect(X - R, Y - R, 2 * R, 2 * R);
     };
     g.globalCompositeOperation = 'destination-out';   // the lights cut through the dark
-    for (const [x, y, r] of lights) blob(g, x, y, r, 0.45, k => `rgba(0,0,0,${(k * 0.85).toFixed(3)})`);   // soft edges, no hard bright circles
+    for (const [x, y, r] of lights) if (r > 0) blob(g, x, y, r, 0.45, k => `rgba(0,0,0,${(k * 0.85).toFixed(3)})`);   // soft edges, no hard bright circles
     c.drawImage(darkC, -cam.x, -cam.y, a.ground.width, a.ground.height, -cam.x, -cam.y, a.ground.width, a.ground.height);   // only over the room
     c.save();
     c.beginPath(); c.rect(-cam.x, -cam.y, a.ground.width, a.ground.height); c.clip();   // the glow stays inside the house
     c.globalCompositeOperation = 'lighter';           // and give off a soft colored glow
-    for (const [x, y, , r, col] of lights) if (col) blob(c, x, y, r, 0.35, k => col.replace(/[\d.]+\)$/, m => (parseFloat(m) * k).toFixed(3) + ')'));
+    for (const [x, y, , r, col] of lights) if (col && r > 0) blob(c, x, y, r, 0.35, k => col.replace(/[\d.]+\)$/, m => (parseFloat(m) * k).toFixed(3) + ')'));
     // the string lights: every bulb a bright color, twinkling, with its own little glow
     const BULB = [[255, 70, 90], [80, 230, 120], [90, 170, 255], [255, 215, 70], [255, 110, 220]];
     bulbs.forEach(([x, y], i) => {
