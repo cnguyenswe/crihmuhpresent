@@ -1037,6 +1037,7 @@ XM.world = (() => {
   }
   function updateDog(dt, paused) {
     dog.moving = false;
+    if (dog.heartT > 0 && !paused) dog.heartT -= dt;
     if (dog.area !== area.key) { dog.sniff = null; return; }   // he's waiting outside
     const toBoy = Math.hypot(player.x - dog.x, player.y - dog.y);
     if (dog.mode === 'home') {
@@ -1044,6 +1045,14 @@ XM.world = (() => {
       const petShop = SHOPS.findIndex(s => s.kind === 'pets');
       const ready = petShop >= 0 ? given.has('shop' + petShop) : found >= 3;
       if (!paused && ready) {
+        // he pops up a little way down the street and comes running
+        const [bx, by] = dogTile(player.x, player.y);
+        for (const [dx, dy] of [[7, 0], [-7, 0], [6, 0], [-6, 0], [5, 1], [-5, 1], [0, 4], [0, -4], [4, 0], [-4, 0], [3, 2], [-3, 2]]) {
+          const x = bx + dx, y = by + dy;
+          if (SOLID.has(tile(x, y)) || !findPath([x, y], [bx, by]).length) continue;
+          Object.assign(dog, { x: x * TS + 8, y: y * TS + 14, path: [], repath: 0, faceLeft: dx > 0 });
+          break;
+        }
         dog.mode = 'run';
         sfx.bark();
         if (api.on.dogRun) api.on.dogRun();
@@ -1065,6 +1074,7 @@ XM.world = (() => {
       if (toBoy < 26 && !paused) {
         dog.mode = 'follow';
         dog.trail = [];
+        dog.heartT = 2.5;   // a little heart pops up over his head
         sfx.bark();
         if (api.on.dogMeet) api.on.dogMeet();
       }
@@ -1326,7 +1336,8 @@ XM.world = (() => {
     // bubbles on top
     if (secret && secret.phase === 'run' && secret.t < 1.6) bubble(c, dog.x, dog.y - 24, t, '!');
     if (target) bubble(c, target.x, target.bubbleY, t, 'F');
-    if (dog.sniff && !(target && target.type === 'dog')) bubble(c, dog.x, dog.y - 24, t, '!');
+    if (dog.heartT > 0 && dog.area === area.key) bubble(c, dog.x, dog.y - 24, t, 'heart');
+    else if (dog.sniff && !(target && target.type === 'dog')) bubble(c, dog.x, dog.y - 24, t, '!');
     // shopkeepers with an errand waiting for him
     if (spots.keeper && !given.has(area.key) && !(target && target.type === 'keeper')) bubble(c, spots.keeper.x, spots.keeper.y - 25, t, '!');
     if (spots.gacha && !gachaDone && !(target && target.type === 'gacha')) bubble(c, spots.gacha.x, spots.gacha.bubbleY + 4, t, '!');

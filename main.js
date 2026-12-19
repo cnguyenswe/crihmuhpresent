@@ -147,7 +147,7 @@
   world.on.leave = () => { sfx.open(); show('game', null, () => world.leave()); };
 
   // Lenny runs out to meet him after 3 presents
-  world.on.dogRun = () => say(story.dogRun);
+  world.on.dogRun = () => { if (story.dogRun && story.dogRun.length) say(story.dogRun); };
   world.on.dogMeet = () => say(story.dogMeet);
 
   // the Spotify song on the title screen: loaded on the title, unloaded (which stops it) on START

@@ -218,14 +218,11 @@ window.GAME_CONFIG = {
     ],
 
     // Partway home, Lenny hears him and runs out to meet him
-    dogRun: [
-      { who: null, text: "*sniff sniff* ... *WOOF WOOF!* ... a very familiar bark in the distance." },
-      { who: "boy", text: "Wait... is that {dog}?! He must have smelled the dog food!" },
-    ],
+    // Lenny shows up as soon as he walks out of the pet shop with the dog food
     dogMeet: [
-      { who: "dog", text: "WOOF! ({dog} ran all the way out here to find you!)" },
-      { who: "boy", text: "Hey buddy! Yes, it's for you. Wanna help me pick up the rest?" },
-      { who: null, text: "{dog} is following you now. When he smells a present nearby, he'll bark!" },
+      { who: "dog", text: "WOOF WOOF!" },
+      { who: "boy", text: "{dog}?! I thought you were at home with {girl}. Can't believe you came here for food, you fatty." },
+      { who: null, text: "{dog} is tagging along with you now!" },
     ],
     // each snowman has its own line (in map order, top to bottom)
     snowman: [
