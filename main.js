@@ -171,7 +171,7 @@
         width: '100%', height: '100%',
         playerVars: { playsinline: 1, rel: 0, loop: 1, playlist: CFG.titleSongYouTube, origin: location.origin },
         events: {
-          onReady: () => { song.ready = true; if (song.want) song.player.playVideo(); },
+          onReady: () => { song.ready = true; song.player.setVolume(CFG.titleSongVolume ?? 25); if (song.want) song.player.playVideo(); },
           // the video refused to play here: hide the TV instead of showing a broken box
           onError: useSpotify,
         },
@@ -184,7 +184,7 @@
   $('title-song').addEventListener('click', e => e.stopPropagation());   // clicking the player shouldn't start the game
   function playTitleSong() {
     song.want = true;
-    if (song.ready) { song.player.seekTo(0, true); song.player.playVideo(); }
+    if (song.ready) { song.player.setVolume(CFG.titleSongVolume ?? 25); song.player.seekTo(0, true); song.player.playVideo(); }
   }
   function stopTitleSong() {
     song.want = false;

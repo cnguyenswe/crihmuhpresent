@@ -305,6 +305,7 @@ window.GAME_CONFIG = {
   // It starts when he taps "open" on the first screen, and pauses when he presses START,
   // where the chiptune music takes over. Leave it "" for no song.
   titleSongYouTube: "B4W_XYI4AN0",   // DMX - Rudolph The Red Nosed Reindeer
+  titleSongVolume: 25,               // 0-100
   // Backup if YouTube won't play the video here: Spotify's player (he presses play on it).
   titleSongSpotify: "https://open.spotify.com/embed/track/2lhlItQCi2mgtJVl80RPWY?utm_source=generator&theme=0",
 
