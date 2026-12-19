@@ -1,16 +1,16 @@
 // The top-down town: map drawing, walking, collisions and things to interact with.
 XM.world = (() => {
   'use strict';
-  const { px, mk, BOY, BOY_PATCH, BOWIE, paintTree, drawTreeLights, frameOf, bobOf, sfx, LIGHT_COLORS, heart } = XM;
+  const { px, mk, BOY, BOY_PATCH, BOWIE, KISS, paintTree, drawTreeLights, frameOf, bobOf, sfx, LIGHT_COLORS, heart } = XM;
 
   let MAP, MW, MH;           // the area you're in right now (the town, or inside home)
   const TS = 16;
   // Lenny's spot (D) is walkable: he leaves it! Lower-case w v h | _ = c are inside home.
-  const SOLID = new Set('THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIEQC%P#&');   // the door mat (=) is the way out
-  const DECOR = 'bodnpytagijszeqJMNBAUVYRLIE%P';   // shop things (see map.js)
+  const SOLID = new Set('THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIEQC%P#&x+^12345678');   // the door mat (=) is the way out
+  const DECOR = 'bodnpytagijszeqJMNBAUVYRLIE%Px+^12345678';   // shop + home things (see map.js)
   // which shop things you can press F on (just a couple per shop, so it stays a little surprise)
-  const LOOK_PICKS = { grocery: 'is', bakery: 'oL', flowers: 'n', cafe: 'yt', blindbox: 'ga', cards: 'qe', games: 'MJ', pets: 'AU', music: 'P%', movies: 'RV' };
-  const LOOKS = XM.CFG.story.look || {};   // what he says when he looks at them (config.js)
+  const LOOK_PICKS = { grocery: 'is', bakery: 'oL', flowers: 'n', cafe: 'yt', blindbox: 'ga', cards: 'qe', games: 'MJ', pets: 'AU', music: 'P%', movies: 'RV', home: '+^17' };
+  const LOOKS = XM.CFG.story.look || {}, STORY = XM.CFG.story;   // what he says when he looks at them (config.js)
   const DOG_RUN = 105;       // how fast Lenny runs out to meet you
   const DOG_GAP = 16;        // how far behind you he trots
   const SNIFF = 60;          // how close a present has to be for Lenny to smell it
@@ -783,6 +783,68 @@ XM.world = (() => {
       px(g, 2, 8, 12, 1, '#6b6b7a');
       px(g, 4, 11, 8, 1, '#f7c948'); px(g, 4, 13, 6, 1, '#f7c948');
       px(g, 1, 1, 14, 4, INK); for (let x = 2; x < 14; x += 4) px(g, x, 2, 2, 2, '#ffffff');
+    } else if (t === '+') {     // Lenny's dog bed (red plaid), his blue blanket and his bone
+      C(16, 13);
+      for (let y = 0; y < 11; y++) { const w = Math.round(7 * Math.sqrt(1 - Math.pow((y - 5) / 5.5, 2))); px(g, 8 - w, y + 1, 2 * w, 1, INK); }
+      for (let y = 1; y < 10; y++) { const w = Math.round(6 * Math.sqrt(1 - Math.pow((y - 5) / 5, 2))); px(g, 8 - w, y + 1, 2 * w, 1, '#c8323f'); }
+      for (let x = 3; x < 14; x += 3) px(g, x, 2, 1, 9, '#a82633'); px(g, 2, 6, 12, 1, '#a82633');
+      px(g, 3, 4, 10, 4, '#f3e6d0'); px(g, 3, 4, 10, 1, '#e0cdb0');                                  // the cushion
+      px(g, 7, 3, 7, 7, INK); px(g, 8, 4, 5, 5, '#5b7fd6'); px(g, 8, 4, 5, 1, '#8aa6e8');            // his blanket, bunched up
+      px(g, 10, 4, 1, 5, '#3f5fb0'); px(g, 8, 6, 5, 1, '#3f5fb0'); px(g, 12, 8, 2, 2, '#5b7fd6');
+      px(g, 3, 6, 4, 1, '#ffffff'); px(g, 3, 5, 1, 3, '#ffffff'); px(g, 6, 5, 1, 3, '#ffffff');      // a bone
+    } else if (t === '^') {     // a guitar leaning on the wall
+      C(16, 28);
+      px(g, 7, 1, 2, 13, INK); px(g, 7, 2, 1, 11, '#8b5a2b');                                     // neck
+      px(g, 6, 0, 4, 3, INK); px(g, 7, 0, 2, 2, '#2b2b2b');                                        // headstock
+      for (let y = 12; y < 26; y++) { const w = y < 18 ? 4 + Math.round((y - 12) / 3) : 6 - Math.max(0, Math.round((y - 23) * 1.2)); px(g, 8 - w, y, 2 * w, 1, INK); px(g, 9 - w, y, 2 * w - 2, 1, '#d93b45'); }
+      px(g, 7, 17, 2, 4, '#2b1d2a'); px(g, 6, 18, 4, 2, '#2b1d2a'); px(g, 6, 23, 4, 1, '#2b2b2b');                                // sound hole + bridge
+      px(g, 5, 14, 1, 3, '#ff7a85');
+    } else if (t === '1') {     // PC desk: glowing monitor, keyboard, RGB strip
+      C(16, 24);
+      px(g, 2, 1, 12, 10, INK); px(g, 3, 2, 10, 7, '#2a4fb8'); px(g, 4, 3, 5, 2, '#9ad0ff'); px(g, 4, 6, 8, 1, '#5bc0be'); px(g, 10, 3, 2, 2, '#f7c948');
+      px(g, 7, 11, 2, 2, INK);
+      px(g, 0, 12, 16, 3, INK); px(g, 1, 12, 14, 2, '#8b5a2b'); px(g, 3, 12, 7, 1, '#cfd6e0'); px(g, 12, 12, 2, 1, '#cfd6e0');
+      px(g, 1, 15, 14, 1, '#b04ad9'); px(g, 1, 15, 2, 7, INK); px(g, 13, 15, 2, 7, INK); px(g, 4, 16, 6, 3, '#6b4320');
+    } else if (t === '2') {     // gaming chair, seen from behind
+      C(16, 20);
+      px(g, 3, 0, 10, 12, INK); px(g, 4, 1, 8, 10, '#2b2b2b'); px(g, 6, 1, 1, 10, '#d93b45'); px(g, 9, 1, 1, 10, '#d93b45');
+      px(g, 2, 11, 12, 3, INK); px(g, 3, 12, 10, 1, '#2b2b2b');
+      px(g, 7, 14, 2, 3, '#55555f'); px(g, 3, 17, 10, 1, '#55555f'); px(g, 3, 18, 2, 1, INK); px(g, 11, 18, 2, 1, INK); px(g, 7, 18, 2, 1, INK);
+    } else if (t === '3') {     // fridge with magnets and a photo
+      C(16, 30);
+      px(g, 1, 0, 14, 29, INK); px(g, 2, 1, 12, 27, '#f0f2f6'); px(g, 2, 10, 12, 1, '#b8c0cc');
+      px(g, 12, 4, 1, 4, '#8a94a6'); px(g, 12, 13, 1, 6, '#8a94a6');
+      px(g, 4, 3, 2, 2, '#d93b45'); px(g, 7, 5, 2, 2, '#f7c948');
+      px(g, 4, 13, 5, 6, '#ffffff'); px(g, 4, 13, 5, 1, '#cfd6e0'); px(g, 5, 15, 3, 2, '#ff8fb1');
+    } else if (t === '4') {     // stove with a pot on it
+      C(16, 22);
+      px(g, 0, 5, 16, 16, INK); px(g, 1, 6, 14, 14, '#e8e8ee'); px(g, 1, 6, 14, 4, '#3a3a44');
+      px(g, 3, 7, 3, 2, '#6a6a74'); px(g, 2, 11, 1, 1, INK); px(g, 4, 11, 1, 1, INK); px(g, 11, 11, 1, 1, INK); px(g, 13, 11, 1, 1, INK);
+      px(g, 3, 13, 10, 6, '#2b2b33'); px(g, 4, 14, 8, 3, '#5a4030');
+      px(g, 8, 1, 7, 6, INK); px(g, 9, 2, 5, 4, '#d93b45'); px(g, 9, 2, 5, 1, '#ff7a85'); px(g, 7, 3, 1, 1, INK);
+    } else if (t === '5') {     // kitchen counter: a sink on one, a cutting board with tomato + basil on the other
+      C(16, 22);
+      px(g, 0, 6, 16, 15, INK); px(g, 0, 7, 16, 13, '#c98a4a'); px(g, 0, 4, 16, 3, '#e0e0e6'); px(g, 0, 4, 16, 1, '#ffffff');
+      px(g, 7, 9, 1, 10, '#8b5a2b'); px(g, 5, 13, 1, 1, INK); px(g, 9, 13, 1, 1, INK);
+      if (tx % 2) { px(g, 3, 4, 9, 2, '#8a94a6'); px(g, 6, 0, 1, 4, '#8a94a6'); px(g, 6, 0, 3, 1, '#8a94a6'); }
+      else { px(g, 3, 2, 9, 2, '#a8743a'); px(g, 5, 0, 3, 2, '#d93b45'); px(g, 9, 1, 2, 1, '#4a9a3a'); }
+    } else if (t === '6') {     // dumbbell rack
+      C(16, 18);
+      px(g, 1, 3, 14, 14, INK); px(g, 2, 4, 12, 12, '#3a3a44');
+      for (const y of [5, 11]) for (const x of [3, 8]) { px(g, x + 1, y + 1, 3, 1, '#b8c0cc'); px(g, x, y, 1, 3, '#141418'); px(g, x + 4, y, 1, 3, '#141418'); }
+      px(g, 6, 0, 4, 4, INK); px(g, 7, 1, 2, 2, '#d93b45');
+    } else if (t === '7') {     // pull-up tower
+      C(16, 34);
+      px(g, 1, 2, 2, 30, INK); px(g, 13, 2, 2, 30, INK); px(g, 2, 3, 1, 28, '#6a6a76'); px(g, 13, 3, 1, 28, '#6a6a76');
+      px(g, 0, 1, 16, 2, INK); px(g, 1, 1, 14, 1, '#b8c0cc'); px(g, 0, 3, 2, 3, '#2b2b2b'); px(g, 14, 3, 2, 3, '#2b2b2b');
+      px(g, 0, 18, 4, 2, INK); px(g, 12, 18, 4, 2, INK); px(g, 4, 15, 8, 7, INK); px(g, 5, 16, 6, 5, '#d93b45');
+      px(g, 0, 31, 5, 2, INK); px(g, 11, 31, 5, 2, INK);
+    } else if (t === '8') {     // cable machine with its weight stack
+      C(16, 36);
+      px(g, 2, 0, 12, 34, INK); px(g, 3, 1, 10, 32, '#3a3a44'); px(g, 4, 2, 1, 30, '#b8c0cc'); px(g, 11, 2, 1, 30, '#b8c0cc');
+      px(g, 5, 18, 6, 14, '#141418'); for (let y = 19; y < 32; y += 2) px(g, 5, y, 6, 1, '#5a5a66');
+      px(g, 6, 1, 4, 3, '#8a94a6'); px(g, 7, 4, 1, 13, '#1a1a1f'); px(g, 5, 16, 6, 1, '#d93b45');
+      px(g, 0, 33, 16, 2, INK);
     } else if (t === 'x') {     // little Christmas tree
       c = mk(16, 28); g = c.getContext('2d');
       tree = paintTree(g, 8, 27, 0.6);
@@ -804,13 +866,25 @@ XM.world = (() => {
     games:    { base: 'girl', pal: { A: '#d96a3a', Q: '#2f5fa8', M: '#6cc6ff' } },
   };
   const keeperArt = {};
+  // the first 7 people wear their own outfits (sprites.js); after that, the same 7 shapes in new color mixes
+  const NPC_HAIR = ['#2b1d1a', '#7a4a2a', '#f2d16b', '#c0392b', '#9a9aa6', '#5a3a8a', '#e8b4a0', '#1e3a5a', '#d97a2a', '#4a2e1e', '#f5f0e6'];
+  const NPC_SKIN = ['#f5d5b8', '#d9a066', '#8d5a3b', '#f2c9a0', '#b97a4a'];
+  const NPC_COAT = ['#3f6fb5', '#2f8a7a', '#8a3a6a', '#c96a3a', '#4a7a3a', '#6a4ab0', '#b03a3a', '#2b5a8a', '#d9a03a', '#3a3a4a', '#e07a9a', '#5a8ab0', '#7a5a3a'];
+  const NPC_ACC = ['#f7c948', '#ffffff', '#d93b45', '#5bc0be', '#f08a24', '#b9a3e3', '#3f9d5d', '#ff8fb1', '#2b2b3a'];
+  const NPC_PANTS = ['#2b2b3a', '#4a4a5e', '#3a2a40', '#4a3a2a', '#2a3a5a'];
+  function npcColors(n) {
+    if (n < 7) return {};
+    return { H: NPC_HAIR[(n * 5) % NPC_HAIR.length], S: NPC_SKIN[(n * 3) % NPC_SKIN.length], C: NPC_COAT[(n * 7) % NPC_COAT.length],
+             X: NPC_ACC[(n * 4) % NPC_ACC.length], Y: NPC_ACC[(n * 4 + 3) % NPC_ACC.length], B: NPC_PANTS[n % NPC_PANTS.length] };
+  }
   function keeperFrames(kind) {
     if (keeperArt[kind]) return keeperArt[kind];
     const own = kind.startsWith('npc') ? XM.SPR.townsfolk[+kind.slice(3) % XM.SPR.townsfolk.length] : (XM.SPR.keepers || {})[kind];
     if (own) {   // townsfolk and shopkeepers have their own looks (sprites.js), not ours
       // the little shine in each eye (the W right after an E) is always white, whatever color their hat is
       const rows = own.rows.map(r => r.replace(/EW/g, 'E@'));
-      const pal = { ...XM.PAL.boy, K: INK, P: '#f4a3a8', E: '#2b1d2a', W: '#ffffff', ...own.pal, '@': '#ffffff' };
+      const extra = kind.startsWith('npc') ? npcColors(+kind.slice(3)) : {};
+      const pal = { ...XM.PAL.boy, K: INK, P: '#f4a3a8', E: '#2b1d2a', W: '#ffffff', ...own.pal, ...extra, '@': '#ffffff' };
       return (keeperArt[kind] = { open: XM.rowsToCanvas(rows, pal), blink: XM.rowsToCanvas(XM.applyRows(rows, own.blink), pal) });
     }
     const look = KEEPER_LOOKS[kind] || KEEPER_LOOKS.bakery, s = XM.SPR[look.base];
@@ -864,8 +938,8 @@ XM.world = (() => {
       px(g, X, Y + 3, TS, 1, '#d9566a'); px(g, X, Y + 9, TS, 1, '#d9566a');
       if (tile(tx - 1, ty) !== '=') px(g, X, Y, 2, TS, '#3a2420');
       if (tile(tx + 1, ty) !== '=') px(g, X + TS - 2, Y, 2, TS, '#3a2420');
-    } else if (t === 'u') {
-      const e = (dx, dy) => tile(tx + dx, ty + dy) !== 'u', gold = '#f7c948';
+    } else if (t === 'u' || t === '+') {   // Lenny's bed sits on the rug, so its tile is rug too
+      const e = (dx, dy) => !'u+'.includes(tile(tx + dx, ty + dy)), gold = '#f7c948';
       px(g, X, Y, TS, TS, '#a8323f');
       for (let i = 0; i < TS; i += 4) for (let j = 0; j < TS; j += 4) {
         if ((i + j) % 8 === 0) px(g, X + i + 1, Y + j + 1, 2, 2, '#bf4453');
@@ -931,7 +1005,7 @@ XM.world = (() => {
   let ground, props, spots;
   const SHOPS = XM.CFG.story.shops || [];
   const doors = {};   // area name -> its front door in town
-  let shopperLook = 2;   // so the shoppers don't all look like the first few townsfolk
+  let npcLookN = 0;   // every townsperson and shopper gets their own number, so nobody looks the same
   function buildArea(map, indoor, kind, key, sign) {
     MAP = map; MW = map[0].length; MH = map.length;
     theme = THEMES[kind] || THEMES.home;
@@ -954,7 +1028,7 @@ XM.world = (() => {
         else if (t === 'm' || t === 'r') {
           const i = snowmanN++;
           props.push({ img: makeSnowman(i), x: X - 1, y: Y + TS - 1 });
-          spots.things.push({ type: 'snowman', i, x: X + 8, y: Y + TS + 4, bubbleY: Y - 4 });
+          if (i % 2 === 0 && (STORY.snowman || [])[i]) spots.things.push({ type: 'snowman', i, x: X + 8, y: Y + TS + 4, bubbleY: Y - 4, box: tileBox(tx, ty) });
         } else if (t === 'f') {
           const horiz = tile(tx - 1, ty) === 'f' || tile(tx + 1, ty) === 'f';
           props.push({ img: horiz ? ART.fenceH : ART.fenceV, x: X, y: Y + TS - 1 });
@@ -985,13 +1059,13 @@ XM.world = (() => {
           props.push({ img: ART.gifts, x: X - 2, y: Y + TS });
         } else if (!indoor && t === 'N') {
           const i = npcN++;
-          spots.npcs.push({ x: X + 8, y: Y + 14, look: 'npc' + (i % 7), i });
-          spots.things.push({ type: 'npc', i, x: X + 8, y: Y + TS + 6, bubbleY: Y - 14 });
+          spots.npcs.push({ x: X + 8, y: Y + 14, look: 'npc' + npcLookN++, i });
+          if (i % 2 === 0 && (STORY.npcs || [])[i]) spots.things.push({ type: 'npc', i, x: X + 8, y: Y + TS + 6, bubbleY: Y - 14, box: tileBox(tx, ty) });
         } else if (indoor && t === '&') {
           // a shopper browsing inside (their lines are story.shoppers in config.js, per shop)
-          const i = npcN++, look = 'npc' + ((i + shopperLook++) % 7);
+          const i = npcN++, look = 'npc' + npcLookN++;
           spots.npcs.push({ x: X + 8, y: Y + 14, look, i });
-          spots.things.push({ type: 'shopper', kind, i, x: X + 8, y: Y + TS + 6, bubbleY: Y - 14 });
+          if (((STORY.shoppers || {})[kind] || [])[i]) spots.things.push({ type: 'shopper', kind, i, x: X + 8, y: Y + TS + 6, bubbleY: Y - 14, box: tileBox(tx, ty) });
         } else if (t === 'Q' && !indoor) {
           props.push({ img: makeFrozenGuy(), x: X - 2, y: Y + TS + 1 });
           spots.things.push({ type: 'frozen', x: X + 8, y: Y + TS + 6, bubbleY: Y - 8 });
@@ -1022,9 +1096,9 @@ XM.world = (() => {
           // (the florist's dog gets his hello in her shop dialog, so he has no F of his own)
           // only one or two things per shop have a line (the first one of each kind in LOOK_PICKS)
           const picks = LOOK_PICKS[kind];
-          if (t !== 'E' && LOOKS[t] && (!picks || (picks.includes(t) && !looked.has(t)))) {
+          if (t !== 'E' && LOOKS[t] && (picks == null || (picks.includes(t) && !looked.has(t)))) {
             looked.add(t);
-            spots.things.push({ type: 'look', look: t, i: tx + ty, x: X + 8, y: Y + TS + 4, bubbleY: Y + TS - d.img.height - 4, pen: 6 });
+            spots.things.push({ type: 'look', look: t, i: tx + ty, x: X + 8, y: Y + TS + 4, bubbleY: Y + TS - d.img.height - 4, pen: 6, box: blobBox(tx, ty, t) });
           }
         }
         else if (t === 'P') spots.presents.push({ x: X + 8, y: Y + 12 });
@@ -1103,18 +1177,40 @@ XM.world = (() => {
   }
 
   // nearest thing you can press F on
+  // a solid thing's footprint, so you can reach it from any side (not just the front)
+  function tileBox(tx, ty) { return [tx * TS, ty * TS, (tx + 1) * TS, (ty + 1) * TS]; }
+  function blobBox(tx, ty, t) {   // the whole shelf / stack of tanks this tile is part of
+    let x0 = tx, x1 = tx, y0 = ty, y1 = ty;
+    const seen = new Set([tx + ',' + ty]), q = [[tx, ty]];
+    while (q.length) {
+      const [x, y] = q.pop();
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const k = (x + dx) + ',' + (y + dy);
+        if (!seen.has(k) && tile(x + dx, y + dy) === t) { seen.add(k); q.push([x + dx, y + dy]); }
+      }
+    }
+    return [x0 * TS, y0 * TS, (x1 + 1) * TS, (y1 + 1) * TS];
+  }
   function findTarget() {
     const list = [];
     if (area.key === 'town') for (const p of presents) if (!p.got) list.push({ type: 'present', ref: p, x: p.x, y: p.y + 2, bubbleY: p.y - 16 });
     if (spots.girl) list.push({ type: 'girl', x: spots.girl.x, y: spots.girl.y, bubbleY: spots.girl.y - 34 });
     // while he trots behind you, petting him comes last, and never while he's smelling a present
     if (dog.area !== area.key) { /* Lenny is somewhere else */ }
-    else if (dog.mode === 'home') list.push({ type: 'dog', x: dog.x, y: dog.y, bubbleY: dog.y - 26 });
-    else if (dog.mode === 'follow' && !dog.sniff) list.push({ type: 'dog', x: dog.x, y: dog.y, bubbleY: dog.y - 26, pen: 8 });
+    const dogBox = [dog.x - 11, dog.y - 12, dog.x + 11, dog.y + 2];   // his whole body, so you can pet him from any side
+    if (dog.area !== area.key) { /* not here */ }
+    else if (dog.mode === 'home') list.push({ type: 'dog', x: dog.x, y: dog.y, bubbleY: dog.y - 26, box: dogBox });
+    else if (dog.mode === 'follow' && !dog.sniff) list.push({ type: 'dog', x: dog.x, y: dog.y, bubbleY: dog.y - 26, pen: 6, box: dogBox });
     for (const s of spots.things) list.push(s);
     let best = null, bestD = REACH;
     for (const it of list) {
-      const d = Math.hypot(it.x - player.x, (it.y - player.y) * 1.2) + (it.pen || 0);
+      let d;
+      if (it.box) {
+        const [x0, y0, x1, y1] = it.box;
+        const dx = Math.max(x0 - player.x, 0, player.x - x1), dy = Math.max(y0 - player.y, 0, player.y - y1);
+        d = 4 + Math.hypot(dx, dy) * 1.2 + (it.pen || 0);
+      } else d = Math.hypot(it.x - player.x, (it.y - player.y) * 1.2) + (it.pen || 0);
       if (d < bestD) { best = it; bestD = d; }
     }
     return best;
@@ -1311,7 +1407,12 @@ XM.world = (() => {
         if (left > 0) s.path.shift();
       }
       dog.moving = true;
-      if (!s.path.length) { s.phase = 'dig'; s.t = 0; dog.faceLeft = false; s.trail = [{ x: dog.x - 20, y: dog.y + 1 }]; }
+      if (!s.path.length) {
+        s.phase = 'dig'; s.t = 0; dog.faceLeft = false;
+        // he stops beside Lenny to watch: on his left if he can stand there, otherwise below, above or on the far side
+        const spots = [[-20, 1], [2, 18], [2, -16], [34, 1]].map(([dx, dy]) => ({ x: dog.x + dx, y: dog.y + dy }));
+        s.trail = [spots.find(p => !blocked(p.x, p.y)) || { x: player.x, y: player.y }];
+      }
     } else if (s.phase === 'dig') {
       dog.moving = false;
       if (s.t > 2.2) {
@@ -1548,7 +1649,8 @@ XM.world = (() => {
   api.drawCozy = (c, t, fw, band) => {
     const a = areas.home;
     if (band === 'bottom') band = Math.max(6, viewH - a.ground.height);   // tall screens: room sits at the bottom
-    cam.x = Math.round(128 - viewW / 2);
+    const CX = a.MW * TS / 2, OX = CX - 128;   // the room is centered on the fireplace
+    cam.x = Math.round(CX - viewW / 2);
     cam.y = -band;
     c.fillStyle = '#24161c';
     c.fillRect(0, 0, viewW, viewH);
@@ -1563,21 +1665,36 @@ XM.world = (() => {
         if (p.tree) drawTreeLights(c, p.tree, dx, dy, t);
       },
     }));
-    const boy = { x: 119, y: 62 }, girl = { x: 138, y: 62 }, pup = { x: 128, y: 76 };
+    // at midnight they turn to each other, step in and kiss
+    const turned = fw >= 0.6, step = fw < 0 ? 0 : Math.max(0, Math.min(1, (fw - 0.6) / 0.8)), kissing = step >= 1;
+    const boy = { x: 119 + OX + Math.round(step * 4), y: 62 }, girl = { x: 138 + OX - Math.round(step * 4), y: 62 }, pup = { x: 128 + OX, y: 76 };
     items.push({ y: boy.y, draw: () => {
-      const A = api.eyepatch ? BOY_PATCH : BOY, img = t % 3.3 < 0.15 ? A.blink : A.down[0];
+      const A = api.eyepatch ? BOY_PATCH : BOY;
+      const img = turned ? (kissing && !api.eyepatch ? KISS.boyShut : A.right[0]) : (t % 3.3 < 0.15 ? A.blink : A.down[0]);
       const x = Math.round(boy.x - cam.x), y = Math.round(boy.y - cam.y);
       px(c, x - 5, y - 2, 10, 2, 'rgba(0,0,0,0.15)');
       c.drawImage(img, x - 8, y - img.height);
     } });
-    items.push({ y: girl.y, draw: () => drawNpc(c, 'girl', girl, t, false, false) });
+    items.push({ y: girl.y, draw: () => {
+      if (!turned) return drawNpc(c, 'girl', girl, t, false, false);
+      const img = kissing ? KISS.girlShut : KISS.girl;
+      const x = Math.round(girl.x - cam.x), y = Math.round(girl.y - cam.y);
+      px(c, x - 6, y - 2, 12, 2, '#cfd9ec');
+      c.drawImage(img, x - 8, y - img.height);
+    } });
     items.push({ y: pup.y, draw: () => drawNpc(c, 'dog', pup, t, false, fw >= 0 && fw < 3) });
     items.sort((p, q) => p.y - q.y).forEach(it => it.draw());
+    // a big heart pops between them while they kiss
+    if (kissing) {
+      const hx = Math.round(128.5 + OX - cam.x), hy = Math.round(30 - cam.y) + (Math.floor(t * 2) % 2 ? -1 : 0);
+      for (const [x, y, w] of [[-4, 0, 3], [1, 0, 3], [-5, 1, 11], [-5, 2, 11], [-4, 3, 9], [-3, 4, 7], [-2, 5, 5], [-1, 6, 3], [0, 7, 1]]) px(c, hx + x, hy + y, w, 1, '#ff4f7a');
+      px(c, hx - 3, hy + 1, 2, 1, '#ffd0dc');
+    }
     // hearts float up after midnight
     if (fw >= 0) {
       for (let k = 0; k < 4; k++) {
         const ph = (fw * 0.35 + k / 4) % 1;
-        const hx = Math.round(128 + Math.sin(k * 2.3 + fw) * 12 - cam.x), hy = Math.round(36 - ph * 40 - cam.y);
+        const hx = Math.round(128 + OX + Math.sin(k * 2.3 + fw) * 12 - cam.x), hy = Math.round(36 - ph * 40 - cam.y);
         heart(c, hx - 3, hy, k % 2 ? '#ff5a7a' : '#ff8fb1');
       }
     }

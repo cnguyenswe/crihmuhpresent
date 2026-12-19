@@ -240,8 +240,43 @@ window.XM = (() => {
     boom: () => { tone(90, 0, 0.25, 0.05, 'triangle'); [1800, 2300, 1600, 2600, 2000].forEach((f, i) => tone(f, 0.12 + i * 0.05, 0.03, 0.012)); },
   };
 
+  // for the midnight kiss: Christine from the side (facing left, toward Andy), and both with eyes closed
+  const KISS = (() => {
+    const girl = [
+      "......KKKKK.....",
+      ".KK.KKRRRRRK....",
+      "KWWKRRRRRRRRK...",
+      "KWKRRRRRRRRRK...",
+      ".KKWWWWWWWWWWK..",
+      ".KAWWWWWWWWWWK..",
+      "KAAAAAAAASSSSK..",
+      "KAAAAAAASSSSSK..",
+      "KAAAAAAASSSEWK..",
+      "KAAAAAAASSSEESK.",
+      "KAAAAAAASPSSSK..",
+      "KAAAAAAAASSPK...",
+      "KAAAAAAAAKSSK...",
+      "KAAAAAAAKQQQK...",
+      "KAAAAAKQQQQQK...",
+      ".KAAAKQQQQQQK...",
+      "..KKKQQQQQQQK...",
+      "....KQSKQQQQK...",
+      "....KQQQQQQQK...",
+      "....KQQQQQQK....",
+      ".....KTTKTTK....",
+      ".....KbbKbbbK...",
+      ".....KKKKKKKK...",
+    ];
+    const shut = rows => rows.map((r, y) => y === 8 ? r.replace('EW', 'SS') : y === 9 ? r.replace('EE', 'KK') : r);
+    return {
+      girl: rowsToCanvas(girl, PAL.girl, true),
+      girlShut: rowsToCanvas(shut(girl), PAL.girl, true),
+      boyShut: rowsToCanvas(shut(SPR.boySide.rows), PAL.boy, false),
+    };
+  })();
+
   return {
-    CFG, SPR, PAL, BASE_PAL, px, mk, rowsToCanvas, applyRows, BOY_PATCH, BOWIE,
+    CFG, SPR, PAL, BASE_PAL, px, mk, rowsToCanvas, applyRows, BOY_PATCH, BOWIE, KISS,
     frameOf, bobOf, BOY, SNOWMAN, LIGHT_COLORS,
     shadow, present, paintTree, drawTreeLights, heart, snow, sfx,
   };

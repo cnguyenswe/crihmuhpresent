@@ -26,7 +26,7 @@
     // the title text lives only in the space above the characters' heads
     document.documentElement.style.setProperty('--top-h', Math.max(80, (XM.scene.charTop() - 4) * P) + 'px');
     // the ending: text in the dark band on top, the cozy room below it
-    endBand = Math.max(40, Math.min(H - 86, 100));
+    endBand = Math.max(26, Math.min(H - 180, 100));   // only as tall as it can be while the room still fits below
     document.documentElement.style.setProperty('--end-h', endBand * P + 'px');
   }
 
@@ -143,14 +143,29 @@
 
   // the inventory bar: one slot per thing to pick up, filled in as he gets them
   const inv = [];
+  // highlight a slot (hover, tap, or I on the keyboard) to see what it is
+  let invSel = -1;
+  function showInvSel(i) {
+    invSel = i;
+    const el = $('inventory');
+    el.querySelectorAll('.inv-slot').forEach((s, k) => s.classList.toggle('sel', k === i));
+    const label = el.querySelector('.inv-label');
+    if (label) { label.textContent = i >= 0 && inv[i] ? XM.ITEMS.nameOf(inv[i]) : ''; label.classList.toggle('on', i >= 0 && !!inv[i]); }
+  }
   function renderInv(popLast) {
     const el = $('inventory');
     el.innerHTML = '';
+    const label = document.createElement('div');
+    label.className = 'inv-label';
+    el.appendChild(label);
     for (let i = 0; i < world.total; i++) {
       const slot = document.createElement('div');
       slot.className = 'inv-slot';
       if (inv[i]) {
         slot.classList.add('full');
+        slot.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showInvSel(i); });
+        slot.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && invSel === i) showInvSel(-1); });
+        slot.addEventListener('click', e => { e.stopPropagation(); showInvSel(invSel === i ? -1 : i); });
         // pop once: drop the class when it's done, or it replays every time the bar reappears after talking
         if (popLast && i === inv.length - 1) {
           slot.classList.add('new');
@@ -159,11 +174,12 @@
         const c = document.createElement('canvas');
         c.width = c.height = 32;
         c.getContext('2d').drawImage(XM.ITEMS.canvas(inv[i]), 0, 0);
-        slot.title = XM.ITEMS.nameOf(inv[i]);
         slot.appendChild(c);
       }
       el.appendChild(slot);
     }
+    if (invSel >= inv.length) invSel = -1;
+    showInvSel(invSel);
   }
   function addToInv(key) { inv.push(key); renderInv(true); }
 
@@ -188,8 +204,13 @@
     $('patch-label').textContent = on ? 'ON' : 'OFF';
     $('patch-btn').classList.toggle('off', !on);
   }
+  let patchSel = 0;   // 0 = WEAR IT, 1 = NOT NOW
+  function showPatchSel() {
+    $('patch-yes').classList.toggle('sel', patchSel === 0);
+    $('patch-no').classList.toggle('sel', patchSel === 1);
+  }
   function askPatch() {
-    patchAsk = true;
+    patchAsk = true; patchSel = 0; showPatchSel();
     $('patch-choice').classList.remove('hidden');
   }
   function answerPatch(on) {
@@ -320,14 +341,14 @@
       const lines = (story.look || {})[r.look] || [];
       if (lines.length) say([lines[r.i % lines.length]]);
     } else if (r.type === 'shopper') {
-      const lines = (story.shoppers || {})[r.kind] || [];
-      if (lines.length) say([lines[r.i % lines.length]]);
+      const line = ((story.shoppers || {})[r.kind] || [])[r.i];
+      if (line) say([line]);
     } else if (r.type === 'npc') {
-      const lines = story.npcs || [];
-      if (lines.length) say([lines[r.i % lines.length]]);
+      const line = (story.npcs || [])[r.i];
+      if (line) say([line]);
     } else if (r.type === 'snowman') {
-      const lines = story.snowman;
-      say([lines[r.i % lines.length]]);
+      const line = (story.snowman || [])[r.i];
+      if (line) say([line]);
     } else if (r.type === 'gacha') {
       updateHud();
       sfx.blip();
@@ -506,10 +527,14 @@
     if (KEYS[k]) { input[KEYS[k]] = true; if (k.startsWith('arrow')) e.preventDefault(); }
     if (state.busy || e.repeat) return;
     if (patchAsk) {
-      if (k === 'y' || k === 'enter' || k === 'f') { e.preventDefault(); answerPatch(true); }
+      if (KEYS[k] === 'left' || KEYS[k] === 'right' || KEYS[k] === 'up' || KEYS[k] === 'down' || k === 'tab') { e.preventDefault(); patchSel = 1 - patchSel; showPatchSel(); sfx.blip(); }
+      else if (k === 'enter' || k === ' ' || k === 'f') { e.preventDefault(); answerPatch(patchSel === 0); }
+      else if (k === 'y') answerPatch(true);
       else if (k === 'n' || k === 'escape') answerPatch(false);
       return;
     }
+    if (state.screen === 'game' && !dlg.open && inv.length && k === 'i') { showInvSel(invSel + 1 < inv.length ? invSel + 1 : -1); sfx.blip(); return; }
+    if (state.screen === 'game' && k === 'escape' && invSel >= 0) { showInvSel(-1); return; }
     if (state.screen === 'game' && k === 'e' && !dlg.open && !$('patch-btn').classList.contains('hidden')) { setPatch(!world.eyepatch); sfx.blip(); return; }
     if (state.screen === 'title' && (k === 'enter' || k === ' ' || k === 'f')) { e.preventDefault(); startGame(); }
     else if (state.screen === 'game') {

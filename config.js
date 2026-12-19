@@ -38,7 +38,7 @@ window.GAME_CONFIG = {
       { who: null, text: "Christmas Eve. You just finished your last shift at the gym before the holidays." },
       { who: "boy", text: "Finally! No more spotting people until after Christmas. Time to head home." },
       { who: "boy", text: "I need to pick up some stuff on the way home before dinner." },
-      { who: "boy", text: "Oh! Lenny's dog food first. The pet shop's up the street, past the grocery store." },
+      { who: "boy", text: "Oh! Lenny's dog food first. The pet shop's up the street, past the music store." },
       { who: "boy", text: "I can't wait to unwrap presents with my love at midnight for Christmas!" },
       { who: null, text: "Stop by the shops in town. {total} things to get!" },
     ],
@@ -102,6 +102,30 @@ window.GAME_CONFIG = {
         after: [{ who: "keeper", text: "Buh bye! Tell her Merry Christmas!" }],
       },
       {
+        item: "pizza",
+        kind: "grocery", sign: "GROCERY", keeper: "Tony",
+        lines: [
+          { who: "keeper", text: "Found everything for tonight?" },
+          { who: "boy", text: "Yep! We're making a Margherita pizza for Christmas dinner." },
+          { who: "boy", text: "And I think I got everything we need. Tonight's going to be delicious!" },
+        ],
+        gift: "Margherita pizza ingredients: dough, tomatoes, fresh mozzarella, basil and olive oil!",
+        got: [{ who: "boy", text: "Homemade pizza night with my love. Can't wait to make it together!" }],
+        after: [{ who: "keeper", text: "Happy holidays! Enjoy the Margherita!" }],
+      },
+      {
+        item: "bread",
+        kind: "bakery", sign: "BAKERY", keeper: "Hans",
+        lines: [
+          { who: "keeper", text: "Merry Christmas! Here to pick up your order?" },
+          { who: "boy", text: "Yep! Fresh bread for Christmas breakfast tomorrow. The German kind!" },
+          { who: "keeper", text: "All packed up and still warm from the oven. Frohe Weihnachten!" },
+        ],
+        gift: "Fresh German bread for Christmas breakfast: Schwarzbrot, Brötchen and a pretzel!",
+        got: [{ who: "boy", text: "Still warm! Now I just have to NOT eat the pretzel on the way home." }],
+        after: [{ who: "keeper", text: "Enjoy your Christmas breakfast!" }],
+      },
+      {
         item: "vinyl",
         kind: "music", sign: "MUSIC STORE", keeper: "Riley",
         lines: [
@@ -116,16 +140,17 @@ window.GAME_CONFIG = {
         after: [{ who: "keeper", text: "Rock on! Merry Christmas!" }],
       },
       {
-        item: "bread",
-        kind: "bakery", sign: "BAKERY", keeper: "Hans",
+        item: "skullpanda",
+        kind: "blindbox", sign: "POP MART", keeper: "Mei",
         lines: [
-          { who: "keeper", text: "Merry Christmas! Here to pick up your order?" },
-          { who: "boy", text: "Yep! Fresh bread for dinner tonight. The German kind!" },
-          { who: "keeper", text: "Schwarzbrot, a bag of warm Brötchen and a big soft pretzel. Fresh out of the oven!" },
+          { who: "keeper", text: "Welcome! Want to try your luck with a blind box?" },
+          { who: "boy", text: "Okay... this one. *shake shake*" },
+          { who: null, text: "*rip* ... *opens the box*" },
+          { who: "boy", text: "NO WAY. It's The Budding Fable! The sleepy one curled up in purple petals!" },
         ],
-        gift: "Fresh German bread for Christmas dinner: Schwarzbrot, Brötchen and a pretzel!",
-        got: [{ who: "boy", text: "Still warm! Now I just have to NOT eat the pretzel on the way home." }],
-        after: [{ who: "keeper", text: "Enjoy your Christmas dinner!" }],
+        gift: "I got her a gift: Skullpanda's The Budding Fable for {girl}!",
+        got: [{ who: "boy", text: "She's going to freak out when she sees this. Best. Pull. Ever." }],
+        after: [{ who: "keeper", text: "Lucky pull! Merry Christmas!" }],
       },
       {
         item: "movie",
@@ -138,31 +163,6 @@ window.GAME_CONFIG = {
         gift: "How the Grinch Stole Christmas, for movie night with {girl}!",
         got: [{ who: "boy", text: "Blankets, popcorn, this movie and my love. Perfect Christmas night." }],
         after: [{ who: "keeper", text: "Enjoy movie night! Merry Christmas!" }],
-      },
-      {
-        item: "pizza",
-        kind: "grocery", sign: "GROCERY", keeper: "Tony",
-        lines: [
-          { who: "keeper", text: "Found everything for tonight?" },
-          { who: "boy", text: "Yep! We're making a Margherita pizza for Christmas dinner." },
-          { who: "boy", text: "Pizza dough, San Marzano tomatoes, fresh mozzarella, basil and olive oil. That's everything!" },
-        ],
-        gift: "Margherita pizza ingredients: dough, tomatoes, fresh mozzarella, basil and olive oil!",
-        got: [{ who: "boy", text: "Homemade pizza night with my love. Can't wait to make it together!" }],
-        after: [{ who: "keeper", text: "Happy holidays! Enjoy the Margherita!" }],
-      },
-      {
-        item: "skullpanda",
-        kind: "blindbox", sign: "POP MART", keeper: "Mei",
-        lines: [
-          { who: "keeper", text: "Welcome! Want to try your luck with a blind box?" },
-          { who: "boy", text: "Okay... this one. *shake shake*" },
-          { who: null, text: "*rip* ... *opens the box*" },
-          { who: "boy", text: "NO WAY. It's The Budding Fable! The sleepy one curled up in purple petals!" },
-        ],
-        gift: "I got her a gift: Skullpanda's The Budding Fable for {girl}!",
-        got: [{ who: "boy", text: "She's going to freak out when she sees this. Best. Pull. Ever." }],
-        after: [{ who: "keeper", text: "Lucky pull! Merry Christmas!" }],
       },
       {
         item: "game",
@@ -248,32 +248,34 @@ window.GAME_CONFIG = {
       { who: null, text: "{dog} is tagging along with you now!" },
     ],
     // the townsfolk, one line each (in map order, top to bottom)
+    // only every other townsperson stops to chat (the 1st, 3rd, 5th and 7th in map order)
     npcs: [
-      { label: "Mia", text: "Merry Christmas! Careful, the sidewalks are super slippery today." },
-      { label: "Ben", text: "I've been looking for my car keys in the snow for an hour..." },
-      { label: "Rosa", text: "Merry Christmas! I still have SO much wrapping to do tonight." },
       { label: "Grandpa Joe", text: "Back in my day, we walked to the shops uphill both ways. In the snow." },
+      null,
       { label: "Lily", text: "My cat knocked our tree over twice already. It's a Christmas tradition now." },
+      null,
       { label: "Max", text: "Santa's running late this year. I've been waiting out here since noon." },
+      null,
       { label: "Ava", text: "Hot cocoa, fuzzy socks and Christmas movies. That's my whole plan tonight!" },
     ],
-    // shoppers inside the stores (the & on the shop maps), one line each, in map order
+    // shoppers inside the stores (the & on the shop maps), in map order; null = just browsing, no chat
     shoppers: {
-      grocery: [{ label: "Nora", text: "Do you know where they keep the cranberry sauce? I've checked every aisle twice." }],
-      bakery: [{ label: "Otto", text: "I came in for one pretzel. I'm leaving with six. Every single year." }],
-      flowers: [{ label: "June", text: "Poinsettias for my mom. She says she doesn't want any, but she does." }],
+      grocery: [null, { label: "Nora", text: "Do you know where they keep the cranberry sauce? I've checked every aisle twice." }],
+      bakery: [null, { label: "Otto", text: "I came in for one pretzel. I'm leaving with six. Every single year." }],
+      flowers: [{ label: "June", text: "Poinsettias for my mom. She says she doesn't want any, but she does." }, null],
       cafe: [
         { label: "Theo", text: "Peppermint mocha number three. Don't judge me." },
         { label: "Cleo", text: "I'm 'working' on my laptop. I've been watching Christmas videos for two hours." },
+        null,
       ],
-      blindbox: [{ label: "Kai", text: "Seven boxes and still no secret one. Okay. Just ONE more..." }],
-      cards: [{ label: "Iris", text: "I've been holding this card for twenty minutes. Trade it or keep it... I can't decide." }],
-      games: [{ label: "Leo", text: "Shh, I'm on the last boss! Don't look at the screen!" }],
-      pets: [{ label: "Ruby", text: "That goldfish has been staring at me this whole time. I think we're friends now." }],
-      music: [{ label: "Ash", text: "Do they have anything on cassette? Asking for a friend. The friend is me." }],
-      movies: [{ label: "Sam", text: "Is it weird to cry at Christmas movies? Asking for me." }],
+      blindbox: [null, { label: "Kai", text: "Seven boxes and still no secret one. Okay. Just ONE more..." }],
+      cards: [{ label: "Iris", text: "I've been holding this card for twenty minutes. Trade it or keep it... I can't decide." }, null],
+      games: [null, { label: "Leo", text: "Shh, I'm on the last boss! Don't look at the screen!" }],
+      pets: [{ label: "Ruby", text: "That goldfish has been staring at me this whole time. I think we're friends now." }, null],
+      music: [{ label: "Ash", text: "Do they have anything on cassette? Asking for a friend. The friend is me." }, null],
+      movies: [{ label: "Sam", text: "Is it weird to cry at Christmas movies? Asking for me." }, null],
     },
-    // each snowman has its own line (in map order, top to bottom)
+    // each snowman has its own line (in map order, top to bottom); only every other one can be looked at
     snowman: [
       { who: null, text: "A very fancy snowman. He's dressed for a Christmas party." },
       { who: null, text: "A snowman in a cozy beanie. Very fashionable." },
@@ -303,6 +305,10 @@ window.GAME_CONFIG = {
 
     // looking at things in the shops (press F): one line each, by the map letter (see map.js)
     look: {
+      "+": [{ "who": "boy", "text": "Lenny's bed and his favorite blanket. He never sleeps in it. He sleeps on ours." }],
+      "1": [{ "who": "boy", "text": "My PC. My game backlog is longer than this whole street." }],
+      "7": [{ "who": "boy", "text": "The pull-up bar. Also a coat rack on lazy days." }],
+      "^": [{ "who": "boy", "text": "My guitar. It still needs new strings. Next year. Probably." }],
       "b": [
         {
           "who": "boy",
@@ -482,7 +488,7 @@ window.GAME_CONFIG = {
       "U": [
         {
           "who": "boy",
-          "text": "Squeaky toys. {dog} has destroyed so many of these."
+          "text": "Squeaky toys. {dog} loves his toys... but for some reason he likes my socks better."
         }
       ],
       "%": [
@@ -538,7 +544,7 @@ window.GAME_CONFIG = {
 
     // trying another shop before the pet shop
     needPets: [
-      { who: "boy", text: "Dog food first! {dog} would never forgive me. The pet shop's up the street, past the grocery store." },
+      { who: "boy", text: "Dog food first! {dog} would never forgive me. The pet shop's up the street, past the music store." },
     ],
 
 

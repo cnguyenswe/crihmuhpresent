@@ -8,7 +8,7 @@
 //  X  big Christmas tree (3 wide x 2 tall block)
 //  F  Tegridy Farms barn (4 wide x 3 tall, closed for the holidays!)
 //  P  little present D  where the dog waits   S  where the boy starts
-//  Z  the gacha machine (one pull, one prize!)   Q  a guy frozen solid at the end of the hedge maze
+//  Z  the gacha machine (one pull, one prize!)   Q  a guy frozen solid by the pond   Q  a guy frozen solid at the end of the hedge maze
 //  B  bench (2 wide)   C  candy cane   R  light-up reindeer   Y  pile of gifts
 //  N  a townsperson (their lines are story.npcs in config.js, top to bottom)
 //  $  where Lenny's secret stash is buried   #  snowy hedge (the little maze)
@@ -20,28 +20,28 @@
 // You can walk into every building: walk onto the door mat to leave.
 window.GAME_MAP = [
   "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TQ....#...#.........#..................................T",
-  "T####.#.#.###.#####.#..T...T..T.......T..............T.T",
-  "T.....#.#...#.....#.#.............T.................T..T",
-  "T.#####.###.#####.#.#...R.m...Y.HHHH......OOOO.........T",
-  "T.......#.........#.#...........HHHH......OOOO.XXX.....T",
-  "T##################.#..Y.......CHHHHC....COOOO.XXXY....T",
+  "TQ#.....#...#..........................................T",
+  "T.###.#.###.#..T...........T..........m..............T.T",
+  "T...#.#.....#...................Y...................T..T",
+  "T##.#.#####.#.......HHHH..................OOOO.........T",
+  "T.....#.....#....m..HHHH..R........T......OOOO.XXX.....T",
+  "T##########.#......CHHHHC................COOOO.XXXY....T",
   "T.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..T",
   "T.,...l...BB...l.........l..,....l...BB...l...D...l.,..T",
   "T.,...........N.......N.....,.......................,..T",
-  "T.,T......T.......l.......T.,...T.....R........m..T.,..T",
-  "T.,.........................,...........T...........,..T",
-  "T.,..HHHH...HHHH....HHHH....,..m...HHHH.....HHHH....,..T",
-  "T.,..HHHH...HHHH....HHHH....,......HHHH.....HHHH....,..T",
-  "T.,.CHHHHC.CHHHHC..CHHHHC...,.....CHHHHC...CHHHHC...,..T",
+  "T.,T......T.......l.......T.,....T...........R....m.,..T",
+  "T.,.........................,..m....................,..T",
+  "T.,..HHHH...HHHH....HHHH....,.........HHHH......T...,..T",
+  "T.,..HHHH...HHHH....HHHH....,.....Y...HHHH..........,..T",
+  "T.,.CHHHHC.CHHHHC..CHHHHC...,........CHHHHC.........,..T",
   "T.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..T",
   "T.,...l........l....BB...l..,....l........l...BB..l.,..T",
   "T.,.............~~~~~~....T.,..N....................,..T",
-  "T.,...N........~~~~~~~~~....,....T......m.........T.,..T",
-  "T.,.m.......T..~~~~~~~~~$...,..............T........,..T",
-  "T.,.....HHHH...~~~~~~~~~....,.m....HHHH......T......,..T",
-  "T.,.....HHHH....~~~~~~......,......HHHH........R....,..T",
-  "T.,....CHHHHC...............,.....CHHHHZ............,..T",
+  "T.,...N........~~~~~~~~~....,....T.......m........T.,..T",
+  "T.,.m.......T..~~~~~~~~~$...,.......................,..T",
+  "T.,.....HHHH...~~~~~~~~~....,.m....HHHH...R.HHHH....,..T",
+  "T.,.....HHHH....~~~~~~......,......HHHH.....HHHH....,..T",
+  "T.,....CHHHHC...............,.....CHHHHZ...CHHHHC...,..T",
   "T.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..T",
   "T.,...l.....BB.l.........l..,....l........l.BB....l.,..T",
   "T.,..T...Y...........m......,............N.........T,..T",
@@ -62,6 +62,8 @@ window.GAME_MAP = [
 //  w  wall           v  window (2x2)    h  fireplace (2x2)
 //  |  side wall      _  bottom wall     =  door mat (way out)
 //  .  floor          u  rug             c  couch (3 wide)   &  a shopper (story.shoppers)
+//  +  Lenny's dog bed   ^  guitar   1 PC desk  2 desk chair  3 fridge  4 stove  5 kitchen counter
+//  6  dumbbell rack  7 pull-up tower  8 cable machine
 //  k  shop counter   K  shopkeeper (stands behind the counter)
 //  X  big Christmas tree (3x2)   x  little Christmas tree
 //  G  the girl       S  where he walks in
@@ -71,24 +73,24 @@ window.GAME_MAP = [
 window.INTERIORS = {
   // she's waiting by the Christmas tree
   home: [
-    "wwwwvvwhhwvvwwww",
-    "wwwwvvwhhwvvwwww",
-    "|XXX.......ccc.|",
-    "|XXXG..........|",
-    "|..............|",
-    "|....uuuuuu....|",
-    "|....uuuuuu....|",
-    "|....uuuuuu....|",
-    "|..............|",
-    "|......S.......|",
-    "_______==_______",
+    "wwvvwwwwvvwhhwvvwwwwvvww",
+    "wwvvwwwwvvwhhwvvwwwwvvww",
+    "|3455.p.XXX...ccc^.8.7.|",
+    "|.......XXX..G.t.......|",
+    "|..t..................6|",
+    "|.......uuuuuuuu......6|",
+    "|.......u+uuuuuu.......|",
+    "|.......uuuuuuuu.......|",
+    "|J.1..................%|",
+    "|J.2..p....S.....p...P%|",
+    "___________==___________",
   ],
   grocery: [
     "wwvvwwwwvvww",
     "wwvvwwwwvvww",
     "|jjj.K..sss|",
     "|p.kkkkk..p|",
-    "|..........|",
+    "|.......&..|",
     "|ii.jj..jj.|",
     "|i.&uuuu..i|",
     "|x....S...i|",
@@ -99,7 +101,7 @@ window.INTERIORS = {
     "wwvvwwwwvvww",
     "|bbb.K.bbbo|",
     "|d.kkkkk..p|",
-    "|..........|",
+    "|..&.......|",
     "|dd.L...Ix.|",
     "|b&.uuuu..L|",
     "|p....S...b|",
@@ -112,7 +114,7 @@ window.INTERIORS = {
     "|p.kkkkE..p|",
     "|..........|",
     "|nn&.uuu.nn|",
-    "|pp.....xpp|",
+    "|pp.&...xpp|",
     "|p....S...p|",
     "_____==_____",
   ],
@@ -124,7 +126,7 @@ window.INTERIORS = {
     "|..........|",
     "|t&.t...&t.|",
     "|...uuuu...|",
-    "|pt...S..tp|",
+    "|pt&..S..tp|",
     "_____==_____",
   ],
   blindbox: [
@@ -132,7 +134,7 @@ window.INTERIORS = {
     "wwvvwwwwvvww",
     "|aaa.K..aaa|",
     "|a.kkkkk..a|",
-    "|..........|",
+    "|.......&..|",
     "|a..gg..gg.|",
     "|a&.uuuu.x.|",
     "|p....S...p|",
@@ -144,7 +146,7 @@ window.INTERIORS = {
     "|zzz.K..zzz|",
     "|e.kkkkk..e|",
     "|..........|",
-    "|e..qq..qq.|",
+    "|e..qq..qq&|",
     "|e..uuuu.p&|",
     "|p....S...p|",
     "_____==_____",
@@ -155,7 +157,7 @@ window.INTERIORS = {
     "|JJJ.K..JJJ|",
     "|M.kkkkk..M|",
     "|..........|",
-    "|M..M..M..M|",
+    "|M..M..M&.M|",
     "|N&.uuuu.xN|",
     "|p....S...p|",
     "_____==_____",
@@ -166,7 +168,7 @@ window.INTERIORS = {
     "|BBB.K..BBB|",
     "|A.kkkkk..U|",
     "|..........|",
-    "|A&.......U|",
+    "|A&......&U|",
     "|A..uuuu.xU|",
     "|p....S...p|",
     "_____==_____",
@@ -177,7 +179,7 @@ window.INTERIORS = {
     "|%%%.K..%%%|",
     "|P.kkkkk..%|",
     "|..........|",
-    "|P..%%..%%.|",
+    "|P.&%%..%%.|",
     "|...uuuu.&P|",
     "|p....S..x.|",
     "_____==_____",
@@ -189,7 +191,7 @@ window.INTERIORS = {
     "|Y.kkkkk..V|",
     "|..........|",
     "|Y&.VV..VVR|",
-    "|...uuuu...|",
+    "|...uuuu..&|",
     "|p....S..x.|",
     "_____==_____",
   ],
