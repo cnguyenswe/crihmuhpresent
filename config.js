@@ -97,7 +97,7 @@ window.GAME_CONFIG = {
         kind: "flowers", sign: "FLORIST", keeper: "Florist",
         lines: [
           { who: "boy", text: "Hi. Can I get a dozen red roses, please?" },
-          { who: "keeper", text: "Oh, hi {boy}! I didn't even recognize you in the Santa hat. Here they are." },
+          { who: "keeper", text: "Oh hi! I didn't even recognize you in the Santa hat. Here they are." },
           { who: "boy", text: "Yep, it's me! What do I owe you?" },
           { who: "keeper", text: "That'll be eighteen dollars." },
           { who: "boy", text: "Here, keep the change. Hi doggy!" },
