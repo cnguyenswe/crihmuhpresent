@@ -6,7 +6,7 @@ XM.world = (() => {
   let MAP, MW, MH;           // the area you're in right now (the town, or inside home)
   const TS = 16;
   // Lenny's spot (D) is walkable: he leaves it! Lower-case w v h | _ = c are inside home.
-  const SOLID = new Set('THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIEQC%P#&x+^123456789@!?*0>{};:[]()<-');   // the door mat (=) is the way out
+  const SOLID = new Set('THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIEQC%P#&x+^123456789@!?*0>{};:[]()<-/');   // the door mat (=) is the way out
   const DECOR = 'bodnpytagijszeqJMNBAUVYRLIE%Px+^1234567890>{};:[]()<-';   // shop + home things (see map.js)
   // which shop things you can press F on (just a couple per shop, so it stays a little surprise)
   const LOOK_PICKS = { grocery: 'is', bakery: 'oL', flowers: 'n', cafe: 'yt', blindbox: 'ga', cards: 'qe', games: 'MJ', pets: 'AU', music: 'P%', movies: 'RV', home: '' };   // home: see story.homeLook
@@ -317,10 +317,11 @@ XM.world = (() => {
     px(g, 26, 11, 12, 10, TRIM); px(g, 28, 13, 8, 6, '#2b1d2a');
     px(g, 28, 13, 8, 1, '#4a3a4a'); px(g, 31, 13, 1, 6, TRIM); px(g, 28, 16, 8, 1, TRIM);
     // TEGRIDY FARMS sign board
-    px(g, 13, 24, 38, 15, INK); px(g, 14, 25, 36, 13, '#f7f4ea');
-    px(g, 15, 26, 34, 11, '#efe9d8'); px(g, 16, 26, 32, 1, '#c9a24a'); px(g, 16, 36, 32, 1, '#c9a24a');
-    text(g, 'TEGRIDY', 32 - 13, 27, '#2b2b2b');
-    text(g, 'FARMS', 32 - 9, 32 + 1, '#3f7a3a');
+    // (odd width so both words sit dead center: TEGRIDY is 27px wide, FARMS 19px, both centered on x = 32)
+    px(g, 13, 22, 39, 19, INK); px(g, 14, 23, 37, 17, '#f7f4ea');
+    px(g, 15, 24, 35, 15, '#efe9d8'); px(g, 16, 24, 33, 1, '#c9a24a'); px(g, 16, 38, 33, 1, '#c9a24a');
+    text(g, 'TEGRIDY', 32 - 13, 26, '#2b2b2b');
+    text(g, 'FARMS', 32 - 9, 32, '#3f7a3a');
     // big white barn doors with X braces
     px(g, 17, 41, 30, 22, TRIM);
     px(g, 19, 43, 12, 20, RED); px(g, 33, 43, 12, 20, RED);
@@ -688,7 +689,7 @@ XM.world = (() => {
   function onRug(x, y) {
     const t = tile(x, y);
     if (t === 'u' || t === '+' || t === '}') return true;
-    return 'tc'.includes(t) && [[0, -1], [0, 1], [-1, 0], [1, 0]].some(([dx, dy]) => tile(x + dx, y + dy) === 'u');
+    return t === 'c' && [[0, -1], [0, 1], [-1, 0], [1, 0]].some(([dx, dy]) => tile(x + dx, y + dy) === 'u');
   }
   function makeDecor(t, tx, ty) {
     const FLOWER = ['#ff5a5f', '#f7c948', '#ff9ad5', '#b9a3e3', '#ffffff', '#ff8c42'];
@@ -750,7 +751,15 @@ XM.world = (() => {
       px(g, 0, 12, 16, 12, INK); px(g, 1, 13, 14, 10, '#6b4226'); px(g, 1, 13, 14, 1, '#8b5a2b');
       px(g, 2, 2, 12, 11, INK); px(g, 3, 3, 10, 9, '#9aa3b5'); px(g, 3, 3, 10, 2, '#c6ccd8');
       px(g, 6, 8, 4, 2, INK); px(g, 7, 10, 2, 2, '#ffffff'); px(g, 11, 5, 1, 1, '#d93b45');
-    } else if (t === 't') {     // cafe table with two mugs
+    } else if (t === 't' && theme === THEMES.cafe) {     // round cafe table on a pedestal, with two drinks
+      C(16, 20);
+      px(g, 4, 6, 8, 1, INK); px(g, 2, 7, 12, 1, INK); px(g, 1, 8, 14, 3, INK); px(g, 2, 11, 12, 1, INK); px(g, 4, 12, 8, 1, INK);
+      px(g, 4, 7, 8, 1, '#c48a52'); px(g, 2, 8, 12, 2, '#a8733f'); px(g, 2, 10, 12, 1, '#8b5a2b'); px(g, 4, 11, 8, 1, '#8b5a2b');
+      px(g, 7, 13, 2, 5, INK); px(g, 4, 17, 8, 2, INK); px(g, 5, 17, 6, 1, '#3a3a44');
+      px(g, 3, 3, 5, 6, INK); px(g, 4, 4, 3, 4, '#ffffff'); px(g, 4, 4, 3, 1, '#6b4226');            // black coffee
+      px(g, 9, 3, 5, 6, INK); px(g, 10, 4, 3, 4, '#ffffff'); px(g, 10, 4, 3, 1, '#7fbf5a');          // matcha
+      px(g, 5, 0, 1, 2, '#e8eef8'); px(g, 11, 1, 1, 2, '#e8eef8');
+    } else if (t === 't') {     // little table with two candles
       C(16, 16);
       px(g, 2, 4, 12, 7, INK); px(g, 3, 5, 10, 5, '#8b5a2b'); px(g, 3, 5, 10, 1, '#a8733f');
       px(g, 7, 11, 2, 3, INK);
@@ -1010,7 +1019,7 @@ XM.world = (() => {
       px(g, 6, 7, 4, 1, '#ffffff'); px(g, 5, 6, 1, 1, '#ffffff'); px(g, 5, 8, 1, 1, '#ffffff'); px(g, 10, 6, 1, 1, '#ffffff'); px(g, 10, 8, 1, 1, '#ffffff');   // little bone
     } else if (t === ':') {     // dining chair, turned toward the table
       C(16, 24);
-      const backLeft = tile(tx + 1, ty) === '{';
+      const backLeft = '{t'.includes(tile(tx + 1, ty));
       const bx = backLeft ? 2 : 11;
       px(g, bx, 1, 4, 16, INK); px(g, bx + 1, 2, 2, 14, '#8b5a2b'); px(g, bx + 1, 4, 2, 1, '#a8733f'); px(g, bx + 1, 8, 2, 1, '#a8733f');
       px(g, 2, 13, 12, 4, INK); px(g, 3, 14, 10, 2, '#a8733f'); px(g, 4, 13, 8, 1, '#d93b45');            // seat with a red cushion
@@ -1050,6 +1059,30 @@ XM.world = (() => {
       px(g, 1, 6, 14, 8, INK); px(g, 2, 7, 12, 6, '#c98a4a');
       for (let x = 2; x < 14; x += 3) px(g, x, 7, 1, 6, '#a8733f');
       px(g, 2, 9, 12, 1, '#a8733f');
+    } else if (t === '/') {     // a snowy little crop
+      C(16, 16);
+      const ROWS = [   // the classic seven-leaflet fan leaf, snow on every tip
+        '.......S.......',
+        '......GVG......',
+        '..S...GVG...S..',
+        '..GG..GVG..GG..',
+        '...GG.GVG.GG...',
+        'S..GGG.V.GGG..S',
+        '.GG..GGVGG..GG.',
+        '...GGGGVGGGG...',
+        '..GG...D...GG..',
+        '.G.....D.....G.',
+        '.......D.......',
+        '.......D.......',
+      ];
+      const COL = { G: hash(tx, ty) > 0.5 ? '#3f9d5d' : '#4aa865', V: '#2e7a45', D: '#2e7a45', S: '#ffffff' };
+      const at = (x, y) => (ROWS[y] || '')[x] || '.';
+      ROWS.forEach((r, y) => [...r].forEach((v, x) => {
+        if (v !== '.') return;
+        if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => at(x + dx, y + dy) !== '.')) px(g, x, 1 + y, 1, 1, INK);
+      }));
+      ROWS.forEach((r, y) => [...r].forEach((v, x) => { if (COL[v]) px(g, x, 1 + y, 1, 1, COL[v]); }));
+      px(g, 4, 13, 7, 1, SNOW); px(g, 2, 14, 11, 2, SNOW); px(g, 3, 14, 3, 1, WHITE);   // snow piled at its feet
     } else if (t === '{') {     // a proper dinner table (3x2): chairs, a table runner, plates and a candle
       if (tile(tx - 1, ty) === '{' || tile(tx, ty - 1) === '{') { c = mk(1, 1); return { img: c, tree }; }
       C(48, 42);
@@ -1312,6 +1345,27 @@ XM.world = (() => {
   const SHOPS = XM.CFG.story.shops || [];
   const doors = {};   // area name -> its front door in town
   let npcLookN = 0;   // every townsperson and shopper gets their own number, so nobody looks the same
+  // every F / ! bubble floats just above whatever it belongs to, measured from the real art
+  function fitBubbles(spots, props) {
+    const tops = [];   // [x0, x1, bottom, top]
+    for (const p of props) tops.push([p.x, p.x + p.img.width, p.y, p.y - p.img.height]);
+    const people = [...spots.npcs, ...(spots.fans || [])];
+    if (spots.keeper) people.push(spots.keeper);
+    for (const n of people) { const img = keeperFrames(n.look).open; tops.push([n.x - img.width / 2, n.x + img.width / 2, n.y, n.y - img.height]); }
+    if (spots.teacher) tops.push([spots.teacher.x - 10, spots.teacher.x + 10, spots.teacher.y, spots.teacher.y - 25]);
+    const SKIP = new Set(['door', 'work', 'tegridy', 'stage']);
+    for (const s of spots.things) {
+      if (SKIP.has(s.type)) continue;
+      const b = s.type === 'keeper' ? [0, spots.keeper.y - 4, 0, spots.keeper.y - 2] : s.box || [s.x - 8, s.y - 20, s.x + 8, s.y - 4];
+      let top = Infinity;
+      for (const [x0, x1, bot, tp] of tops) if (s.x >= x0 + 1 && s.x <= x1 - 1 && bot > b[1] + 2 && bot <= b[3] + 4) top = Math.min(top, tp);
+      if (top < Infinity) s.bubbleY = top - (s.type === 'fan' ? 7 : s.type === 'keeper' ? 4 : 3);   // fans wave glow sticks; keepers bob
+    }
+    const gt = spots.things.find(s => s.type === 'gacha');
+    if (gt) spots.gacha.bubbleY = gt.bubbleY - 4;   // its idle ! is drawn 4px lower
+    const kt = spots.things.find(s => s.type === 'keeper');
+    if (kt) spots.keeper.bubbleY = kt.bubbleY;
+  }
   function buildArea(map, indoor, kind, key, sign) {
     MAP = map; MW = map[0].length; MH = map.length;
     theme = THEMES[kind] || THEMES.home;
@@ -1327,6 +1381,15 @@ XM.world = (() => {
         if (indoor) drawIndoorTile(g, tx, ty, t);
         else if (t === ',') drawPathTile(g, tx, ty);
         else if (t === '~') drawIceTile(g, tx, ty);
+        else if (t === '/') {   // tilled soil under the crop, rows of furrows dusted with snow
+          px(g, X, Y, TS, TS, '#6b4a32');
+          for (let r = 2; r < TS; r += 5) { px(g, X, Y + r, TS, 2, '#563a26'); px(g, X, Y + r - 1, TS, 1, '#7d5a3e'); }
+          for (let k = 0; k < 5; k++) px(g, X + Math.floor(hash(tx * 7 + k, ty) * 15), Y + Math.floor(hash(tx, ty * 5 + k) * 15), 2, 1, k % 2 ? '#eaf0fa' : '#ffffff');
+          if (tile(tx, ty - 1) !== '/') px(g, X, Y, TS, 1, '#4a3020');
+          if (tile(tx - 1, ty) !== '/') px(g, X, Y, 1, TS, '#4a3020');
+          if (tile(tx + 1, ty) !== '/') px(g, X + TS - 1, Y, 1, TS, '#4a3020');
+          if (tile(tx, ty + 1) !== '/') px(g, X, Y + TS - 1, TS, 1, '#4a3020');
+        }
         else drawSnowTile(g, tx, ty);
 
         if (t === 'T') props.push({ img: ART.pines[hash(tx, ty) > 0.5 ? 1 : 0], x: X, y: Y + TS });
@@ -1414,6 +1477,8 @@ XM.world = (() => {
           // the shopkeeper stands behind the counter; you talk to them from the front
           spots.keeper = { x: X + 8, y: Y + TS + 4, sortY: Y + TS + 10, look: kind };
           spots.things.push({ type: 'keeper', x: X + 8, y: Y + 2 * TS + 10, bubbleY: Y - 6 });
+        } else if (!indoor && t === '/') {
+          props.push({ img: makeDecor(t, tx, ty).img, x: X, y: Y + TS - 1 });
         } else if (indoor && DECOR.includes(t)) {
           if (kind === 'home') {
             // spots where things from town get put away (any order)
@@ -1463,6 +1528,7 @@ XM.world = (() => {
         spots.things.push({ type: 'look', look: t, home: true, i: tx + ty, x: (box[0] + box[2]) / 2, y: box[3] + 4, bubbleY: box[1] - tall, pen: 1, box });
       }
     }
+    fitBubbles(spots, props);
     if (indoor) paintRoom(g);
     // shop sign on the wall above the counter
     if (indoor && spots.keeper && sign) {
@@ -1607,12 +1673,12 @@ XM.world = (() => {
     const list = [];
     if (area.key === 'town') for (const p of presents) if (!p.got) list.push({ type: 'present', ref: p, x: p.x, y: p.y + 2, bubbleY: p.y - 16 });
     // she waits until everything's put away
-    if (spots.girl && api.allPut()) list.push({ type: 'girl', x: spots.girl.x, y: spots.girl.y, bubbleY: spots.girl.y - 34 });
+    if (spots.girl && api.allPut()) list.push({ type: 'girl', x: spots.girl.x, y: spots.girl.y, bubbleY: spots.girl.y - frameOf('girl', 0, false).height - 3 });
     // while he trots behind you, petting him comes last, and never while he's smelling a present
     const dogBox = [dog.x - 11, dog.y - 12, dog.x + 11, dog.y + 2];   // his whole body, so you can pet him from any side
     if (dog.area !== area.key) { /* not here */ }
-    else if (dog.mode === 'home') list.push({ type: 'dog', x: dog.x, y: dog.y, bubbleY: dog.y - 26, box: dogBox });
-    else if (dog.mode === 'follow' && !dog.sniff) list.push({ type: 'dog', x: dog.x, y: dog.y, bubbleY: dog.y - 26, box: dogBox, last: true });   // only if nothing else is in reach
+    else if (dog.mode === 'home') list.push({ type: 'dog', x: dog.x, y: dog.y, bubbleY: dog.y - 26, box: dogBox, close: 5 });
+    else if (dog.mode === 'follow' && !dog.sniff) list.push({ type: 'dog', x: dog.x, y: dog.y, bubbleY: dog.y - 26, box: dogBox, close: 5, last: true });   // only if nothing else is in reach
     for (const s of spots.things) if (s.type !== 'putaway' || canPut(s.spot)) list.push(s);
     if (dog.area === area.key && dog.mode === 'asleep') list.push({ type: 'dogSleep', x: dog.x, y: dog.y, bubbleY: dog.y - 22, box: dogBox, pen: 6 });
     let best = null, bestD = REACH, lastPick = null;
@@ -1621,6 +1687,7 @@ XM.world = (() => {
       if (it.box) {
         const [x0, y0, x1, y1] = it.box;
         const dx = Math.max(x0 - player.x, 0, player.x - x1), dy = Math.max(y0 - player.y, 0, player.y - y1);
+        if (it.close != null && Math.hypot(dx, dy) > it.close) continue;   // Lenny: only when you're right next to him
         d = 4 + Math.hypot(dx, dy) * 1.2 + (it.pen || 0);
       } else d = Math.hypot(it.x - player.x, (it.y - player.y) * 1.2) + (it.pen || 0);
       if (d < bestD && !it.last) { best = it; bestD = d; }
@@ -2093,9 +2160,9 @@ XM.world = (() => {
     if (dog.heartT > 0 && dog.area === area.key) bubble(c, dog.x, dog.y - 24, t, 'heart');
     else if (dog.sniff && !(target && target.type === 'dog')) bubble(c, dog.x, dog.y - 24, t, '!');
     // shopkeepers with an errand waiting for him
-    if (spots.keeper && !given.has(area.key) && !(target && target.type === 'keeper')) bubble(c, spots.keeper.x, spots.keeper.y - 25, t, '!');
+    if (spots.keeper && !given.has(area.key) && !(target && target.type === 'keeper')) bubble(c, spots.keeper.x, spots.keeper.bubbleY ?? spots.keeper.y - 25, t, '!');
     if (spots.gacha && !gachaDone && !(target && target.type === 'gacha')) bubble(c, spots.gacha.x, spots.gacha.bubbleY + 4, t, '!');
-    if (spots.girl && found >= api.total && api.allPut() && !(target && target.type === 'girl')) bubble(c, spots.girl.x, spots.girl.y - 34, t, '!');
+    if (spots.girl && found >= api.total && api.allPut() && !(target && target.type === 'girl')) bubble(c, spots.girl.x, spots.girl.y - frameOf('girl', 0, false).height - 3, t, '!');
   };
 
   // ---------- the cozy ending: by the fire, waiting for midnight ----------

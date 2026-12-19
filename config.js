@@ -179,7 +179,7 @@ window.GAME_CONFIG = {
         item: "drinks",
         kind: "cafe", sign: "CAFE", keeper: "Marcus",
         lines: [
-          { who: "keeper", text: "One black coffee and one matcha latte, right?" },
+          { who: "keeper", text: "One black coffee, and one matcha latte with oat milk at 50% sweet, right?" },
           { who: "boy", text: "You know us so well." },
         ],
         gift: "A black coffee for me, and a matcha for {girl}!",
@@ -309,9 +309,9 @@ window.GAME_CONFIG = {
         { who: "boy", text: "Bring Me The Horizon. Live. In our town. On Christmas Eve?!" },
       ],
       practice: [
-        { label: "Teacher", text: "Were you rushing or were you dragging?" },
-        { label: "Drummer", text: "I... I don't know." },
-        { label: "Teacher", text: "ARGGGHHHH!!!" },
+        { label: "Terence", text: "Were you rushing or were you dragging?" },
+        { label: "Andrew", text: "I... I don't know." },
+        { label: "Terence", text: "ARGGGHHHH!!!" },
       ],
     },
     // fans cheering in front of the stage (null = just cheering)

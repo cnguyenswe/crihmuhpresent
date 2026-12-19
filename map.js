@@ -6,7 +6,7 @@
 //  H  a shop         W  the gym (closed!)  O  HOME   (all are 4 wide x 3 tall blocks)
 //     Each H becomes the next shop in config.js (story.shops), top to bottom.
 //  X  big Christmas tree (3 wide x 2 tall block)
-//  F  Tegridy Farms barn (4 wide x 3 tall, closed for the holidays!)
+//  F  Tegridy Farms barn (4 wide x 3 tall, closed for the holidays!)   /  a snowy crop by the barn
 //  P  little present D  where the dog waits   S  where the boy starts
 //  Z  the gacha machine (one pull, one prize!)   Q  a guy frozen solid by the pond   Q  a guy frozen solid at the end of the hedge maze
 //  B  bench (2 wide)   C  candy cane   R  light-up reindeer   Y  pile of gifts
@@ -31,9 +31,9 @@ window.GAME_MAP = [
   "T.,...........N.......N.....,.......................,..T",
   "T.,T......T.......l.......T.,R...T..m...............,..T",
   "T.,.........................,..m............!!!!!!!!,..T",
-  "T.,..HHHH...HHHH....HHHH....,.........HHHH.*!!!!!!!!,..T",
-  "T.,..HHHH...HHHH....HHHH....,.....Y...HHHH??!!!!!!!!,..T",
-  "T.,.CHHHHC.CHHHHC..CHHHHC...,........CHHHHC..)..).).,..T",
+  "T.,..HHHH...HHHH....HHHH....,...HHHH.......*!!!!!!!!,..T",
+  "T.,..HHHH...HHHH....HHHH....,...HHHH..Y...??!!!!!!!!,..T",
+  "T.,.CHHHHC.CHHHHC..CHHHHC...,..CHHHHC........)..).).,..T",
   "T.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..T",
   "T.,...l........l....BB...l..,....l........l...BB..l.,..T",
   "T.,.............~~~~~~....T.,..N....................,..T",
@@ -46,10 +46,10 @@ window.GAME_MAP = [
   "T.,...l.....BB.l.........l..,....l........l.BB....l.,..T",
   "T.,..T...Y...........m......,............N.........T,..T",
   "T.,..............T..........,.................T.N...,..T",
-  "T.,.....R...................,..T..ffffffff..........,..T",
-  "T.,.WWWW...HHHH....HHHH.....,.....f.FFFF.f......m...,..T",
-  "T.,.WWWW...HHHH....HHHH...N.,.....f.FFFF.f...R......,..T",
-  "T.,.WWWW..CHHHHC..CHHHHC....,.....f.FFFF.f..........,..T",
+  "T.,.....R...................,fffffffffffff..........,..T",
+  "T.,.WWWW...HHHH....HHHH.....,f////..FFFF.f......m...,..T",
+  "T.,.WWWW...HHHH....HHHH...N.,f////..FFFF.f...R......,..T",
+  "T.,.WWWW..CHHHHC..CHHHHC....,f////..FFFF.f..........,..T",
   "T.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,..T",
   "T....S................BB......................BB.......T",
   "T................T.......m...............T..........T..T",
@@ -125,10 +125,10 @@ window.INTERIORS = {
     "wwvvwwwwvvww",
     "|yyy.K..y.x|",
     "|p.kkkkk..p|",
-    "|..........|",
-    "|t&.t...&t.|",
-    "|...uuuu...|",
-    "|pt...S..tp|",
+    "|..&.......|",
+    "|:t:uuuu:t:|",
+    "|...uuuu.&.|",
+    "|:t:..S.:t:|",
     "_____==_____",
   ],
   blindbox: [
@@ -169,8 +169,8 @@ window.INTERIORS = {
     "wwvvwwwwvvww",
     "|BBB.K..BBB|",
     "|A.kkkkk..U|",
-    "|..........|",
-    "|A&......&U|",
+    "|.......&..|",
+    "|A&.......U|",
     "|A..uuuu.xU|",
     "|p....S...p|",
     "_____==_____",
@@ -193,7 +193,7 @@ window.INTERIORS = {
     "|Y.kkkkk..V|",
     "|..........|",
     "|Y&.VV..VVR|",
-    "|...uuuu..&|",
+    "|...uuuu.&.|",
     "|p....S..x.|",
     "_____==_____",
   ],
