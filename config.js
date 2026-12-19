@@ -373,6 +373,7 @@ window.GAME_CONFIG = {
     frozen: [
       { label: "Jack", text: "..." },
       { who: "boy", text: "I wonder how long he's been out here for." },
+      { who: "boy", text: "I hope he's not dead." },
     ],
 
     // looking at things in the shops (press F): one line each, by the map letter (see map.js)
