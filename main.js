@@ -298,6 +298,7 @@
     stopTitleSong();
     XM.music.play('town');
     world.reset();
+    homeSeen = false;
     updateHud();
     inv.length = 0;
     renderInv();
@@ -308,6 +309,7 @@
     show('game', () => say(story.intro));
   }
 
+  let homeSeen = false;   // been through the front door yet this game?
   function interact() {
     const r = world.interact();
     if (!r) return;
@@ -320,7 +322,8 @@
     } else if (r.type === 'enter') {
       sfx.open();
       const place = placeOf(r.to);
-      const lines = r.to === 'home' ? story.enterHome : place && place.enter;
+      const lines = r.to === 'home' ? (homeSeen ? null : story.enterHome) : place && place.enter;   // the "I'm home!" bit only plays the first time
+      if (r.to === 'home') homeSeen = true;
       show('game', () => { if (lines) say(keeperLines(lines, place)); }, () => world.enter(r.to));
     } else if (r.type === 'shop') {
       const place = placeOf(r.place);
@@ -336,6 +339,8 @@
       } else {
         say(keeperLines(place.after || [], place));
       }
+    } else if (r.type === 'notYet') {
+      say(story.notYet);
     } else if (r.type === 'home') {
       say(story.home, () => { sfx.win(); openGifts(); });
     } else if (r.type === 'dogFollow') {
@@ -387,11 +392,11 @@
   }
 
   // ============ the gacha capsule ============
-  const capsule = { open: false, n: 0 };
+  const capsule = { open: false, busy: false, n: 0 };   // busy: from the drop until the prize text is up (no walking off mid-animation)
   const capCtx = $('capsule-canvas').getContext('2d');
   function drawCapsule(key) { capCtx.clearRect(0, 0, 32, 32); capCtx.drawImage(XM.ITEMS.canvas(key), 0, 0); }
   function dropCapsule(n) {
-    Object.assign(capsule, { open: true, n });
+    Object.assign(capsule, { open: true, busy: true, n });
     drawCapsule('capsule');
     $('capsule').classList.remove('opened', 'hidden');
     sfx.bump();
@@ -404,6 +409,7 @@
     $('capsule').classList.add('opened');
     setTimeout(() => {
       $('capsule').classList.add('hidden');
+      capsule.busy = false;
       const lines = [
         { label: `ITEM ${capsule.n}/${world.total}`, text: story.gachaPrize, item: 'luckybun', inv: 'luckybun' },
         ...story.gachaGot,
@@ -418,9 +424,14 @@
   const gifts = { sel: 0, opened: [], card: false, last: -1, t: 0, age: 0, landed: 0 };
   const giftCanvas = $('gift-canvas'), gctx = giftCanvas.getContext('2d');
   const GW = 96, GH = 44, FLOOR = 40;
-  const BOX_COLORS = [['#d93b45', '#f7c948'], ['#9b6bd6', '#f7c948'], ['#3f9d5d', '#ffffff']];
-  const BOX_SIZE = { small: [14, 10], medium: [20, 14], big: [26, 19] };
-  const boxX = i => Math.round(GW * (i + 0.5) / CFG.realPresents.length);   // center of each box
+  const BOX_COLORS = [['#d93b45', '#f7c948'], ['#3f9d5d', '#ffffff'], ['#9b6bd6', '#f7c948']];   // red, green, purple (left to right)
+  const BOX_SIZE = { small: [12, 11], medium: [20, 14], big: [26, 19], long: [32, 11], tall: [20, 27], square: [26, 23] };   // [width, height]
+  const boxX = i => {   // center of each box: side by side by their real widths (the lids stick out 1px each side), 4px apart
+    const ws = CFG.realPresents.map(g => (BOX_SIZE[g.size] || BOX_SIZE.medium)[0] + 2), gap = 4;
+    let x = Math.floor((GW - ws.reduce((a, b) => a + b, 0) - gap * (ws.length - 1)) / 2);
+    for (let k = 0; k < i; k++) x += ws[k] + gap;
+    return x + Math.floor(ws[i] / 2);
+  };
 
   function openGifts() {
     Object.assign(gifts, { sel: 0, opened: CFG.realPresents.map(() => false), card: false, last: -1, t: 0, age: 0, landed: 0, readyAt: performance.now() + 1900 });
@@ -568,7 +579,7 @@
     else if (state.screen === 'game') {
       if (capsule.open && (k === ' ' || k === 'f' || k === 'enter')) { e.preventDefault(); crackCapsule(); }
       else if (k === ' ') { e.preventDefault(); if (dlg.open) advance(); }
-      else if (k === 'f' && !dlg.open) interact();
+      else if (k === 'f' && !dlg.open && !capsule.busy) interact();
     } else if (state.screen === 'gifts') {
       if (k === ' ' || k === 'enter' || k === 'f') { e.preventDefault(); giftAction(); }
       else if (k === 'a' || k === 'arrowleft') moveGiftSel(-1);
@@ -645,7 +656,7 @@
     last = now; T += dt;
 
     if (state.screen === 'game') {
-      world.update(dt, input, dlg.open || state.busy || capsule.open || patchAsk);
+      world.update(dt, input, dlg.open || state.busy || capsule.open || capsule.busy || patchAsk);
       world.draw(ctx, T);
       tickDialog(dt);
     } else if (state.screen === 'end') {

@@ -192,7 +192,10 @@ window.GAME_CONFIG = {
       { who: "boy", text: "That's all of them! Now let's get home." },
     ],
 
-    // Talking to her once everything is found
+    // talking to her before everything's put away
+    notYet: [
+      { who: "girl", text: "It's not time for the gift exchange yet! We still need to prep some things." },
+    ],
     // Talking to her once everything is found: he hands over her gifts, then she gives him his
     home: [
       { who: "girl", text: "You're home! Merry Christmas!" },
@@ -250,17 +253,13 @@ window.GAME_CONFIG = {
     // null = just strolling, no chat. look picks a hand-drawn character (grandpa, grandma, snowkid, mailman, caroler, nick)
     npcs: [
       { label: "Dale", look: "jogger", text: "Shorts in December? My legs are built different. ...They can't feel anything, but they're built different." },
-      { label: "Grandpa Joe", look: "grandpa", text: "Back in my day, we walked to the shops uphill both ways. In the snow." },
-      { label: "Grandma Rose", look: "grandma", text: "I've knitted forty-two scarves this winter. Nobody in this town is allowed to be cold." },
       { label: "Lily", text: "My cat knocked our tree over twice already. It's a Christmas tradition now." },
-      { label: "Mia", look: "snowkid", text: "I'm not gonna throw this snowball at you. I'm just... holding it. Menacingly." },
-      { label: "Carol", look: "caroler", text: "Fa la la la la... sorry, that song's been stuck in my head since November." },
-      { label: "Nina", look: "skater", text: "I did one spin on the frozen lake and now I'm basically a professional. Please don't check." },
-      { label: "Max", text: "Santa's running late this year. I've been waiting out here since noon." },
+      { label: "Grandpa Joe", look: "grandpa", text: "Back in my day, we walked to the shops uphill both ways. In the snow." },
       { label: "Gary", look: "tangle", text: "Every year I put these lights away neatly. Every year they come out like THIS." },
-      { label: "Nick", look: "nick", text: "Just grabbing some milk and cookies. For a... friend. Big night tonight. Don't worry about it." },
-      { label: "Pete", look: "mailman", text: "Two thousand Christmas cards today. My feet have officially retired." },
       { label: "Ava", text: "Hot cocoa, fuzzy socks and Christmas movies. That's my whole plan tonight!" },
+      { label: "Nina", look: "skater", text: "I did one spin on the frozen lake and now I'm basically a professional. Please don't check." },
+      { label: "Pete", look: "mailman", text: "Two thousand Christmas cards today. My feet have officially retired." },
+      { label: "Max", text: "Santa's running late this year. I've been waiting out here since noon." },
     ],
     // shoppers inside the stores (the & on the shop maps), in map order; null = just browsing, no chat
     // things to look at inside the house (F). The ones he puts stuff into are written for after it's put away.
@@ -314,18 +313,18 @@ window.GAME_CONFIG = {
       { who: "boy", text: "...That explains the smell." },
     ],
     shoppers: {
-      grocery: [null, { label: "Nora", text: "Do you know where they keep the cranberry sauce? I've checked every aisle twice." }],
-      bakery: [null, { label: "Otto", text: "I came in for one pretzel. I'm leaving with six. Every single year." }],
+      grocery: [{ label: "Nick", look: "nick", text: "Just grabbing some milk and cookies. For a... friend. Big night tonight. Don't worry about it." }, { label: "Nora", text: "Do you know where they keep the cranberry sauce? I've checked every aisle twice." }],
+      bakery: [{ label: "Grandma Rose", look: "grandma", text: "I've knitted forty-two scarves this winter. Nobody in this town is allowed to be cold." }, { label: "Otto", text: "I came in for one pretzel. I'm leaving with six. Every single year." }],
       flowers: [null, { label: "June", text: "Poinsettias for my mom. She says she doesn't want any, but she does." }],
       cafe: [
         { label: "Theo", text: "Peppermint mocha number three. Don't judge me." },
         { label: "Cleo", text: "I'm 'working' on my laptop. I've been watching Christmas videos for two hours." },
       ],
-      blindbox: [null, { label: "Kai", text: "Seven boxes and still no secret one. Okay. Just ONE more..." }],
+      blindbox: [{ label: "Mia", look: "snowkid", text: "I'm not gonna throw this snowball at you. I'm just... holding it. Menacingly." }, { label: "Kai", text: "Seven boxes and still no secret one. Okay. Just ONE more..." }],
       cards: [{ label: "Iris", text: "I've been holding this card for twenty minutes. Trade it or keep it... I can't decide." }, null],
       games: [null, { label: "Leo", text: "Shh, I'm on the last boss! Don't look at the screen!" }],
       pets: [null, { label: "Ruby", text: "That goldfish has been staring at me this whole time. I think we're friends now." }],
-      music: [{ label: "Ash", text: "Do they have anything on cassette? Asking for a friend. The friend is me." }, null],
+      music: [{ label: "Ash", text: "Do they have anything on cassette? Asking for a friend. The friend is me." }, { label: "Carol", look: "caroler", text: "Fa la la la la... sorry, that song's been stuck in my head since November." }],
       movies: [{ label: "Sam", text: "Is it weird to cry at Christmas movies? Asking for me." }, null],
     },
     // each snowman has its own line (in map order, top to bottom); only every other one can be looked at
@@ -621,11 +620,11 @@ window.GAME_CONFIG = {
 
   // The ACTUAL presents, opened one by one at the end
   // The real presents, opened at the end. Each one pops out as a little voucher.
-  //   size: small, medium or big box    value: the big text on the ticket
+  //   size: small, medium, big, square (big and fat), long (a flat rectangle) or tall box    value: the big text on the ticket
   //   icon: food, gamepad or kiss          fine: the small print
   realPresents: [
     {
-      size: "medium",
+      size: "long",
       name: "LIEFERANDO GIFT CARD",
       value: "$50",
       icon: "food",
@@ -633,20 +632,20 @@ window.GAME_CONFIG = {
       fine: "valid for one very happy tummy",
     },
     {
-      size: "small",
-      name: "GAME VOUCHER",
-      value: "$50",
-      icon: "gamepad",
-      note: "$50 for any game you want: Zenless, Yu-Gi-Oh!, anything. Your pick!",
-      fine: "valid for any game, any time",
-    },
-    {
-      size: "big",
+      size: "tall",
       name: "UNLIMITED SMOOCHES",
       value: "FOREVER",
       icon: "kiss",
       note: "Redeemable anytime, anywhere, as many times as you want.",
       fine: "never expires ♥",
+    },
+    {
+      size: "square",
+      name: "GAME VOUCHER",
+      value: "$50",
+      icon: "gamepad",
+      note: "$50 for any game you want: Zenless, Yu-Gi-Oh!, anything. Your pick!",
+      fine: "valid for any game, any time",
     },
   ],
 
