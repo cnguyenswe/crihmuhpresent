@@ -58,9 +58,12 @@ XM.scene = (() => {
       for (let y = 0; y < h; y++) {
         const half = Math.floor(y / 2.2);
         px(c, x - half, base - h + y, half * 2 + 1, 1, '#24524a');
-        if (y % 4 === 0 && y > 0) px(c, x - half, base - h + y, half * 2 + 1, 1, '#d8e3f8');
+        // lots of snow: a white band every 3 rows, plus snow on the left side of each tier
+        if (y % 3 === 0 && y > 0) px(c, x - half, base - h + y, half * 2 + 1, 1, '#eef3fd');
+        else if (y % 3 === 1 && half > 0) px(c, x - half, base - h + y, half, 1, '#d8e3f8');
       }
-      px(c, x, base - h - 1, 1, 1, '#d8e3f8');
+      px(c, x - 1, base - h, 3, 1, '#eef3fd');
+      px(c, x, base - h - 1, 1, 1, '#ffffff');
     }
 
     // front snow

@@ -245,6 +245,9 @@
       }
     } else if (r.type === 'home') {
       say(story.home, () => { sfx.win(); openGifts(); });
+    } else if (r.type === 'npc') {
+      const lines = story.npcs || [];
+      if (lines.length) say([lines[r.i % lines.length]]);
     } else if (r.type === 'snowman') {
       const lines = story.snowman;
       say([lines[r.i % lines.length]]);

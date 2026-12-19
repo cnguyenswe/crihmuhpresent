@@ -6,7 +6,7 @@ XM.world = (() => {
   let MAP, MW, MH;           // the area you're in right now (the town, or inside home)
   const TS = 16;
   // Lenny's spot (D) is walkable: he leaves it! Lower-case w v h | _ = c are inside home.
-  const SOLID = new Set('THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIEQ');   // the door mat (=) is the way out
+  const SOLID = new Set('THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIEQC');   // the door mat (=) is the way out
   const DECOR = 'bodnpytagijszeqJMNBAUVYRLIE';   // shop things (see map.js)
   const DOG_RUN = 105;       // how fast Lenny runs out to meet you
   const DOG_GAP = 16;        // how far behind you he trots
@@ -65,8 +65,16 @@ XM.world = (() => {
       px(g, 7 - half - 1, y, half * 2 + 3, 1, '#173a2a');
       px(g, 7 - half, y, half * 2 + 1, 1, '#2f7d52');
       px(g, 8, y, half, 1, '#256845');
-      if (y - start < 2) px(g, 7 - half, y, half * 2 + 1 - (y - start), 1, WHITE);
+      // thick snow caps on every tier, drooping down in clumps
+      const d = y - start, w = half * 2 + 1;
+      if (d < 2) px(g, 7 - half - 1, y, w + 2, 1, WHITE);
+      else if (d === 2) { px(g, 7 - half, y, w, 1, WHITE); px(g, 8, y, half, 1, '#dbe6f7'); }
+      else if (d === 3) for (let x = 7 - half; x < 7 - half + w; x += 2) px(g, x, y, 1, 1, x > 7 ? '#dbe6f7' : WHITE);
     }
+    // snow piled on the tips of each tier, and a dusting of flakes caught in the branches
+    for (const [, e, , h1] of tiers) { px(g, 7 - h1 - 1, e, 2, 1, WHITE); px(g, 7 + h1, e, 2, 1, '#dbe6f7'); }
+    for (const [x, y] of [[5, 8], [9, 11], [4, 15], [10, 16], [7, 17], [3, 18]]) px(g, x, y, 1, 1, WHITE);
+    px(g, 6, 0, 3, 1, WHITE);   // a little snow cap on top
     return c;
   }
 
@@ -243,33 +251,37 @@ XM.world = (() => {
   // a guy frozen solid in a snowdrift by the pond: frosty hair, icicles, intense stare
   function makeFrozenGuy() {
     const ROWS = [
-      '.......KKKKK........',
-      '.....KKHWHHHKK......',
-      '....KHHWHHWHHHK.....',
-      '...KHWHHHHHHWHHK....',
-      '...KHHFFFFFFFHWK....',
-      '...KWHWWFFFWWHHK....',
-      '...KHHEEFFFEEFHK....',
-      '...KHFFFFNFFFFWK....',
-      '...KHFWFFNFFWFHK....',
-      '....KFFMMMMMFFK.....',
-      '....KFFFMMMFFFK.....',
-      '.....KIFFFFFIK......',
-      '..KKKCKIWWWIKCKKK...',
-      '.KCWCCCKCCCKCCWCCK..',
-      'KCCCWWCCCWCCCWWCCCK.',
-      'KCWCCCCWCCCCWCCCWCK.',
-      'KSSSCCWCCCCWCCCSSSSK',
-      'KSSSSSSSSSSSSSSSSSSK',
-      'KSsSSSSSSsSSSSSSsSSK',
-      '.KSSSSSSSSSSSSSSSSK.',
+      '......KKKKKKK',
+      '....KKHWHHHWHKK',
+      '...KHHWFFFFFWHHK',
+      '..KHHKFWFFWFFKHHK',
+      '..KHHFFWFFWFWFHHK',
+      '..KHKBBBFFFBBBKHK',
+      '.KHHKFEEFFFEEFKHHK',
+      '.KHWKFWFFNFFWFKWHK',
+      '.KHHKFFWFNFFFWKHHK',
+      '..KHKFSSSSSSSFKHK',
+      '..KHHKFMMMMMFKHHK',
+      '...KHKFSFFFSFKHK',
+      '...KHHKFSWSFKHHK',
+      '.....KKKFFFKKK',
+      '...KWWWCKKKKCWWWK',
+      '..KWWCCcCWCCcWCWWK',
+      '.KCWCcCCcAAAcCCcWCK',
+      '.KCWWcCAAaaAACCWWCK',
+      'KWWWWCcCCWCCcCWWWWK',
+      'KWWWWWWWWWWWWWWWWWWK',
+      'KWsWWWWWsWWWWWWsWWWK',
+      '.KWWWWWWWWWWWWWWWWK.',
       '..KKKKKKKKKKKKKKKK..',
     ];
-    const C = { K: INK, H: '#c3cad6', W: '#f4f8ff', F: '#aab7c8', E: '#2b2433', N: '#8e9cb0', M: '#4a3440',
-                I: '#dff1ff', C: '#5a2a3a', S: '#f4f8ff', s: '#d4e0f2' };
-    const c = mk(20, 22), g = c.getContext('2d');
+    const C = {
+      K: INK, H: '#5d5560', W: '#f4f8ff', s: '#d4e0f2',   // frosted slicked-back hair, snow
+      F: '#c9c6cc', B: '#3a3038', E: '#1d1822', N: '#a9a4b0', S: '#8d8794', M: '#3a2a32',   // frozen scowl, frost streaks, stubble
+      C: '#5a2a30', c: '#3a171d', A: '#4a2028', a: '#c9c6cc',   // snow-caked coat, arms hugging himself
+    };
+    const c = mk(20, 23), g = c.getContext('2d');
     ROWS.forEach((r, j) => [...r].forEach((v, i) => { if (C[v]) px(g, i, j, 1, 1, C[v]); }));
-    px(g, 7, 13, 1, 3, '#3e1c29'); px(g, 12, 13, 1, 3, '#3e1c29');   // coat collar shadow
     return c;
   }
 
@@ -337,7 +349,64 @@ XM.world = (() => {
     return c;
   }
 
+  // ---------- town decorations ----------
+  function makeBench() {
+    const c = mk(32, 18), g = c.getContext('2d'), W1 = '#a0683a', W2 = '#c48a52';
+    px(g, 2, 16, 28, 2, 'rgba(0,0,0,0.12)');
+    px(g, 4, 10, 2, 7, INK); px(g, 26, 10, 2, 7, INK);                       // legs
+    px(g, 2, 1, 28, 8, INK); px(g, 3, 2, 26, 2, W2); px(g, 3, 4, 26, 1, W1); px(g, 3, 5, 26, 2, W2); px(g, 3, 7, 26, 1, W1);   // backrest
+    px(g, 1, 9, 30, 4, INK); px(g, 2, 10, 28, 2, W2); px(g, 2, 11, 28, 1, W1);   // seat
+    px(g, 2, 0, 28, 2, WHITE); px(g, 4, 2, 5, 1, WHITE); px(g, 18, 2, 7, 1, WHITE);   // snow on top
+    px(g, 3, 9, 26, 1, WHITE); px(g, 8, 10, 6, 1, WHITE); px(g, 20, 10, 4, 1, WHITE);
+    return c;
+  }
+  function makeCane() {
+    const ROWS = [
+      '..KKKK...', '.KRWWRK..', 'KWRKKWRK.', 'KRK..KWK.', 'KWK..KRK.', 'KRK...K..',
+      'KWK......', 'KRK......', 'KRK......', 'KWK......', 'KWK......', 'KRK......', 'KRK......',
+      'KWK......', 'KWK......', 'KRK......', 'KRK......', 'KWK......', '.K.......',
+    ];
+    const C = { K: INK, R: '#d93b45', W: '#ffffff' };
+    const c = mk(12, 20), g = c.getContext('2d');
+    px(g, 2, 18, 6, 2, 'rgba(0,0,0,0.12)');
+    ROWS.forEach((r, j) => [...r].forEach((v, i) => { if (C[v]) px(g, 2 + i, j, 1, 1, C[v]); }));
+    px(g, 5, 6, 3, 2, '#3f9d5d'); px(g, 6, 7, 1, 2, '#2f7d52');   // little green bow
+    return c;
+  }
+  function makeReindeer() {
+    // a glowing wire-frame reindeer, like the light-up yard ones
+    const c = mk(22, 20), g = c.getContext('2d'), L = '#fff6c8', D = '#e8c35a';
+    px(g, 3, 18, 17, 2, 'rgba(255,236,170,0.35)');
+    px(g, 7, 8, 12, 1, L); px(g, 7, 12, 12, 1, L); px(g, 7, 8, 1, 5, L); px(g, 18, 8, 1, 5, L);   // body
+    for (const x of [8, 10, 16, 18]) px(g, x, 13, 1, 5, L);                                    // legs
+    px(g, 6, 5, 1, 4, L); px(g, 5, 4, 2, 1, L);                                                // neck
+    px(g, 1, 3, 5, 1, L); px(g, 1, 6, 5, 1, L); px(g, 1, 3, 1, 4, L); px(g, 5, 3, 1, 4, L);     // head
+    px(g, 0, 5, 1, 1, '#ff5a5f');                                                              // red nose
+    px(g, 2, 0, 1, 3, L); px(g, 1, 0, 1, 1, L); px(g, 4, 0, 1, 3, L); px(g, 5, 1, 1, 1, L);     // antlers
+    px(g, 19, 7, 1, 2, L);                                                                     // tail
+    for (const [x, y] of [[9, 8], [13, 8], [17, 12], [11, 12], [3, 3], [7, 10], [18, 10]]) px(g, x, y, 1, 1, D);
+    return c;
+  }
+  function makeGiftPile() {
+    const c = mk(20, 16), g = c.getContext('2d');
+    px(g, 1, 14, 18, 2, 'rgba(0,0,0,0.12)');
+    const box = (x, y, w, h, col, rib) => {
+      px(g, x, y, w, h, INK); px(g, x + 1, y + 1, w - 2, h - 2, col);
+      px(g, x + Math.floor(w / 2) - 1, y + 1, 2, h - 2, rib); px(g, x + 1, y + Math.floor(h / 2), w - 2, 1, rib);
+      px(g, x + 1, y + 1, w - 2, 1, WHITE);   // snow on the lid
+    };
+    box(1, 7, 10, 8, '#d93b45', '#f7c948');
+    box(10, 9, 9, 6, '#3f9d5d', '#ffffff');
+    box(5, 2, 8, 6, '#9b6bd6', '#f7c948');
+    px(g, 7, 0, 2, 2, '#f7c948'); px(g, 10, 0, 2, 2, '#f7c948');   // bow on top
+    return c;
+  }
+
   const ART = {
+    bench: makeBench(),
+    cane: makeCane(),
+    reindeer: makeReindeer(),
+    gifts: makeGiftPile(),
     couch: makeCouch(),
     pines: [makePine(), flipped(makePine())],
     lamp: makeLamp(),
@@ -697,6 +766,12 @@ XM.world = (() => {
   const keeperArt = {};
   function keeperFrames(kind) {
     if (keeperArt[kind]) return keeperArt[kind];
+    const own = kind.startsWith('npc') ? XM.SPR.townsfolk[+kind.slice(3) % XM.SPR.townsfolk.length] : (XM.SPR.keepers || {})[kind];
+    if (own) {   // townsfolk and shopkeepers have their own looks (sprites.js), not ours
+      const n = own;
+      const pal = { ...XM.PAL.boy, K: INK, P: '#f4a3a8', E: '#2b1d2a', W: '#ffffff', ...n.pal };
+      return (keeperArt[kind] = { open: XM.rowsToCanvas(n.rows, pal), blink: XM.rowsToCanvas(XM.applyRows(n.rows, n.blink), pal) });
+    }
     const look = KEEPER_LOOKS[kind] || KEEPER_LOOKS.bakery, s = XM.SPR[look.base];
     const pal = { ...XM.PAL[look.base], ...look.pal };
     return (keeperArt[kind] = { open: XM.rowsToCanvas(s.rows, pal), blink: XM.rowsToCanvas(XM.applyRows(s.rows, s.blink), pal) });
@@ -818,11 +893,11 @@ XM.world = (() => {
   function buildArea(map, indoor, kind, key, sign) {
     MAP = map; MW = map[0].length; MH = map.length;
     theme = THEMES[kind] || THEMES.home;
-    const a = { key, kind, map, MW, MH, indoor, ground: mk(MW * TS, MH * TS), props: [], spots: { presents: [], start: null, girl: null, dog: null, fire: null, keeper: null, things: [] } };
+    const a = { key, kind, map, MW, MH, indoor, ground: mk(MW * TS, MH * TS), props: [], spots: { presents: [], start: null, girl: null, dog: null, fire: null, keeper: null, things: [], npcs: [] } };
     ground = a.ground; props = a.props; spots = a.spots;
     const g = ground.getContext('2d');
     const lamps = [];
-    let houseN = 0, snowmanN = 0, shopN = 0;
+    let houseN = 0, snowmanN = 0, shopN = 0, npcN = 0;
     for (let ty = 0; ty < MH; ty++) {
       for (let tx = 0; tx < MW; tx++) {
         const t = tile(tx, ty), X = tx * TS, Y = ty * TS;
@@ -855,6 +930,18 @@ XM.world = (() => {
           props.push({ img: makeGacha(), x: X, y: Y + TS - 1 });
           spots.gacha = { x: X + 8, y: Y + TS + 8, bubbleY: Y - 16 };
           spots.things.push({ type: 'gacha', ...spots.gacha });
+        } else if (!indoor && t === 'B') {
+          if (tile(tx - 1, ty) !== 'B') props.push({ img: ART.bench, x: X, y: Y + TS + 1 });
+        } else if (!indoor && t === 'C') {
+          props.push({ img: ART.cane, x: X + 2, y: Y + TS });
+        } else if (!indoor && t === 'R') {
+          props.push({ img: ART.reindeer, x: X - 3, y: Y + TS + 1 });
+        } else if (!indoor && t === 'Y') {
+          props.push({ img: ART.gifts, x: X - 2, y: Y + TS });
+        } else if (!indoor && t === 'N') {
+          const i = npcN++;
+          spots.npcs.push({ x: X + 8, y: Y + 14, look: 'npc' + (i % 7), i });
+          spots.things.push({ type: 'npc', i, x: X + 8, y: Y + TS + 6, bubbleY: Y - 14 });
         } else if (t === 'Q' && !indoor) {
           props.push({ img: makeFrozenGuy(), x: X - 2, y: Y + TS + 1 });
           spots.things.push({ type: 'frozen', x: X + 8, y: Y + TS + 6, bubbleY: Y - 8 });
@@ -866,7 +953,15 @@ XM.world = (() => {
           const info = paintTree(c.getContext('2d'), 24, 62, 1.5);
           props.push({ img: c, x: X, y: Y + 2 * TS, tree: info });
         } else if (t === 'c' && tile(tx - 1, ty) !== 'c') props.push({ img: ART.couch, x: X, y: Y + TS - 1 });
-        else if (t === 'k') props.push({ img: makeCounter(theme, tile(tx + 1, ty) !== 'k'), x: X, y: Y + TS - 1 });
+        else if (t === 'k') props.push({ img: makeCounter(theme, !'kE'.includes(tile(tx + 1, ty))), x: X, y: Y + TS - 1 });
+        else if (indoor && t === 'E' && tile(tx - 1, ty) === 'k') {
+          // the florist's dog, sitting up on the end of the counter
+          const c = mk(16, 32), g2 = c.getContext('2d');
+          g2.drawImage(makeCounter(theme, false), 0, 12);
+          g2.drawImage(makeDecor('E', tx, ty).img, 0, 2);
+          props.push({ img: c, x: X, y: Y + TS - 1 });
+          spots.things.push({ type: 'shopdog', x: X + 8, y: Y + 2 * TS + 10, bubbleY: Y - 12 });
+        }
         else if (t === 'K') {
           // the shopkeeper stands behind the counter; you talk to them from the front
           spots.keeper = { x: X + 8, y: Y + TS + 4, sortY: Y + TS + 10, look: kind };
@@ -1319,6 +1414,7 @@ XM.world = (() => {
     }
     if (area.key === 'town') for (const p of presents) if (!p.got) items.push({ y: p.y, draw: () => drawPresent(c, p, t) });
     if (spots.keeper) items.push({ y: spots.keeper.sortY, draw: () => drawKeeper(c, spots.keeper, t) });
+    for (const n of spots.npcs) items.push({ y: n.y, draw: () => drawKeeper(c, n, t) });
     if (spots.girl) items.push({ y: spots.girl.y, draw: () => drawNpc(c, 'girl', spots.girl, t, false, false) });
     const hop = dog.moving || (dog.mode !== 'home' && dog.sniff) || (dog.mode === 'home' && Math.hypot(player.x - dog.x, player.y - dog.y) < 70);
     if (dog.area === area.key) items.push({ y: dog.y, draw: () => drawNpc(c, 'dog', dog, t, dog.faceLeft, hop) });

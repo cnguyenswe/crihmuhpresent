@@ -207,3 +207,668 @@ window.SPRITES = {
     ],
   },
 };
+
+// ---- townsfolk (generated) ----
+// Each townsperson: their own hat or hair, winter coat and colors.
+window.SPRITES.townsfolk = [
+ {
+  "rows": [
+   "................",
+   ".......KK.......",
+   "......KWWK......",
+   "....KKKWWKKK....",
+   "...KYYYYYYYYK...",
+   "..KYYYYYYYYYYK..",
+   "..KWWWWWWWWWWK..",
+   ".KHHSSSSSSSSHHK.",
+   ".KHSSEWSSEWSSHK.",
+   ".KHSSEESSEESSHK.",
+   ".KHSPSSSSSSPSHK.",
+   ".KHHKSSKKSSKHHK.",
+   ".KHHHKSSSSKHHHK.",
+   ".KHHCKKKKKKCHHK.",
+   "..KCCXXXXXXCCK..",
+   ".KCCCKXXXXKCCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KSSKCCCCCCKSSK.",
+   "..KKKCCCCCCKKK..",
+   "....KBBBBBBK....",
+   "....KBBKKBBK....",
+   "...KbbbKKbbbK...",
+   "...KKKKKKKKKK..."
+  ],
+  "blink": {
+   "8": ".KHSSSSSSSSSSHK.",
+   "9": ".KHSSKKSSKKSSHK."
+  },
+  "pal": {
+   "H": "#f2d16b",
+   "S": "#f5d5b8",
+   "C": "#e8eef8",
+   "X": "#2fa8a0",
+   "Y": "#2fa8a0",
+   "B": "#4a4a5e",
+   "b": "#7a4a2a"
+  }
+ },
+ {
+  "rows": [
+   "................",
+   "................",
+   "................",
+   "....KKKKKKKK....",
+   "...KYYKKKKYYK...",
+   "..KYHHHHHHHHYK..",
+   ".KYYKHHHHHHKYYK.",
+   ".KYYKSSSSSSKYYK.",
+   "..KKSEWSSEWSKK..",
+   "..KSSEESSEESSK..",
+   "..KSPSSSSSSPSK..",
+   "...KSSSKKSSSK...",
+   "....KKSSSSKK....",
+   "...KCCKKKKCCK...",
+   "..KCCXXXXXXCCK..",
+   ".KCCCKXXXXKCCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KSSKCCCCCCKSSK.",
+   "..KKKCCCCCCKKK..",
+   "....KBBBBBBK....",
+   "....KBBKKBBK....",
+   "...KbbbKKbbbK...",
+   "...KKKKKKKKKK..."
+  ],
+  "blink": {
+   "8": "..KKSSSSSSSSKK..",
+   "9": "..KSSKKSSKKSSK.."
+  },
+  "pal": {
+   "H": "#5a3a22",
+   "S": "#d9a066",
+   "C": "#3f6fb5",
+   "X": "#f7c948",
+   "Y": "#d93b45",
+   "B": "#2b2b3a",
+   "b": "#2b1d2a"
+  }
+ },
+ {
+  "rows": [
+   "................",
+   "......KKKK......",
+   ".....KHHHHK.....",
+   "....KKHHHHKK....",
+   "....KKKKKKKK....",
+   "...KHHHHHHHHK...",
+   "..KHHHHHHHHHHK..",
+   ".KHHSSSSSSSSHHK.",
+   ".KHSSEWSSEWSSHK.",
+   ".KHSSEESSEESSHK.",
+   ".KHSPSSSSSSPSHK.",
+   ".KHHKSSKKSSKHHK.",
+   ".KHHHKSSSSKHHHK.",
+   ".KHHCKKKKKKCHHK.",
+   "..KCCXXXXXXCCK..",
+   ".KCCCKXXXXKCCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KSSKCCCCCCKSSK.",
+   "..KKKCCCCCCKKK..",
+   "....KBBBBBBK....",
+   "....KBBKKBBK....",
+   "...KbbbKKbbbK...",
+   "...KKKKKKKKKK..."
+  ],
+  "blink": {
+   "8": ".KHSSSSSSSSSSHK.",
+   "9": ".KHSSKKSSKKSSHK."
+  },
+  "pal": {
+   "H": "#1e1a1a",
+   "S": "#b97a4a",
+   "C": "#c96a3a",
+   "X": "#f7c948",
+   "Y": "#f7c948",
+   "B": "#3a2a40",
+   "b": "#2b1d2a"
+  }
+ },
+ {
+  "rows": [
+   "................",
+   "................",
+   "................",
+   "....KKKKKKKK....",
+   "...KYYYYYYYYK...",
+   "..KYYYYYYYYYYKK.",
+   "..KKKKKKKKKKKYYK",
+   "..KHSSSSSSSSHK..",
+   "..KSSEWSSEWSSK..",
+   "..KSSEESSEESSK..",
+   "..KSPSSSSSSPSK..",
+   "...KSSSKKSSSK...",
+   "....KKSSSSKK....",
+   "...KCCKKKKCCK...",
+   "..KCCXXXXXXCCK..",
+   ".KCCCKXXXXKCCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KSSKCCCCCCKSSK.",
+   "..KKKCCCCCCKKK..",
+   "....KBBBBBBK....",
+   "....KBBKKBBK....",
+   "...KbbbKKbbbK...",
+   "...KKKKKKKKKK..."
+  ],
+  "blink": {
+   "8": "..KSSSSSSSSSSK..",
+   "9": "..KSSKKSSKKSSK.."
+  },
+  "pal": {
+   "H": "#d0d0d0",
+   "S": "#f2c9a0",
+   "C": "#7a3a2a",
+   "X": "#3f9d5d",
+   "Y": "#7a5a3a",
+   "B": "#4a3a2a",
+   "b": "#2b1d2a"
+  }
+ },
+ {
+  "rows": [
+   "................",
+   "..K.K......K.K..",
+   "..KYK......KYK..",
+   "...KYK.KK.KYK...",
+   "....KYKKKKYK....",
+   "...KYYYYYYYYK...",
+   "..KHHHHHHHHHHK..",
+   ".KHHSSSSSSSSHHK.",
+   ".KHSSEWSSEWSSHK.",
+   ".KHSSEESSEESSHK.",
+   ".KHSPSSSSSSPSHK.",
+   ".KHHKSSKKSSKHHK.",
+   ".KHHHKSSSSKHHHK.",
+   ".KHHCKKKKKKCHHK.",
+   "..KCCXXXXXXCCK..",
+   ".KCCCKXXXXKCCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KSSKCCCCCCKSSK.",
+   "..KKKCCCCCCKKK..",
+   "....KBBBBBBK....",
+   "....KBBKKBBK....",
+   "...KbbbKKbbbK...",
+   "...KKKKKKKKKK..."
+  ],
+  "blink": {
+   "8": ".KHSSSSSSSSSSHK.",
+   "9": ".KHSSKKSSKKSSHK."
+  },
+  "pal": {
+   "H": "#b0532a",
+   "S": "#f5d5b8",
+   "C": "#f08ab0",
+   "X": "#ffffff",
+   "Y": "#8a5a2a",
+   "B": "#4a4a5e",
+   "b": "#ffffff"
+  }
+ },
+ {
+  "rows": [
+   "................",
+   ".......KK.......",
+   "......KYYK......",
+   "....KKKYYKKK....",
+   "...KYYYYYYYYK...",
+   "..KWWWWWWWWWWK..",
+   "..KYYYYYYYYYYK..",
+   "..KHSSSSSSSSHK..",
+   "..KSSEWSSEWSSK..",
+   "..KSSEESSEESSK..",
+   "..KSPSSSSSSPSK..",
+   "...KSSSKKSSSK...",
+   "....KKSSSSKK....",
+   "...KCCKKKKCCK...",
+   "..KCCXXXXXXCCK..",
+   ".KCCCKXXXXKCCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KSSKCCCCCCKSSK.",
+   "..KKKCCCCCCKKK..",
+   "....KBBBBBBK....",
+   "....KBBKKBBK....",
+   "...KbbbKKbbbK...",
+   "...KKKKKKKKKK..."
+  ],
+  "blink": {
+   "8": "..KSSSSSSSSSSK..",
+   "9": "..KSSKKSSKKSSK.."
+  },
+  "pal": {
+   "H": "#e0a93a",
+   "S": "#8d5a3b",
+   "C": "#2f8a7a",
+   "X": "#f08a24",
+   "Y": "#f08a24",
+   "B": "#2b2b3a",
+   "b": "#2b1d2a"
+  }
+ },
+ {
+  "rows": [
+   "................",
+   "................",
+   "................",
+   "....KKKKKKKK....",
+   "...KCCCCCCCCK...",
+   "..KCCCCCCCCCCK..",
+   ".KCWWWWWWWWWWCK.",
+   ".KCWSSSSSSSSWCK.",
+   ".KCWSEWSSEWSWCK.",
+   ".KCWSEESSEESWCK.",
+   ".KCWSPSSSSPSWCK.",
+   ".KCCWSSKKSSWCCK.",
+   "..KCCWWWWWWCCK..",
+   "...KCCKKKKCCK...",
+   "..KCCXXXXXXCCK..",
+   ".KCCCKXXXXKCCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KSSKCCCCCCKSSK.",
+   "..KKKCCCCCCKKK..",
+   "....KBBBBBBK....",
+   "....KBBKKBBK....",
+   "...KbbbKKbbbK...",
+   "...KKKKKKKKKK..."
+  ],
+  "blink": {
+   "8": ".KCWSSSSSSSSWCK.",
+   "9": ".KCWSKKSSKKSWCK."
+  },
+  "pal": {
+   "H": "#4a2e1e",
+   "S": "#d9a066",
+   "C": "#d93b45",
+   "X": "#ffffff",
+   "Y": "#ffffff",
+   "B": "#2b2b3a",
+   "b": "#7a4a2a"
+  }
+ }
+];
+
+// ---- shopkeepers (generated) ----
+window.SPRITES.keepers = {
+ "games": {
+  "rows": [
+   "................",
+   "................",
+   "................",
+   "................",
+   "....KKKKKKKK....",
+   "...KHHHHHHHHK...",
+   "..KHHHHHHHHHHK..",
+   ".KHHSSSSSSSSHHK.",
+   ".KHSSEWSSEWSSHK.",
+   ".KHSSEESSEESSHK.",
+   ".KHSPSSSSSSPSHK.",
+   ".KHHKSSKKSSKHHK.",
+   ".KHHHKSSSSKHHHK.",
+   ".KHHCKKKKKKCHHK.",
+   "..KCCXXXXXXCCK..",
+   ".KCCCKXXXXKCCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KSSKCCCCCCKSSK.",
+   "..KKKCCCCCCKKK..",
+   "....KBBBBBBK....",
+   "....KBBKKBBK....",
+   "...KbbbKKbbbK...",
+   "...KKKKKKKKKK..."
+  ],
+  "blink": {
+   "8": ".KHSSSSSSSSSSHK.",
+   "9": ".KHSSKKSSKKSSHK."
+  },
+  "pal": {
+   "B": "#3a3a4a",
+   "b": "#2b1d2a",
+   "Y": "#6cc6ff",
+   "H": "#d96a3a",
+   "S": "#f5d5b8",
+   "C": "#2f5fa8",
+   "X": "#6cc6ff"
+  }
+ },
+ "cafe": {
+  "rows": [
+   "................",
+   "................",
+   "................",
+   "....KKKKKKKK....",
+   "...KYYYYYYYYK...",
+   "..KYYYYYYYYYYKK.",
+   "..KKKKKKKKKKKYYK",
+   "..KHSSSSSSSSHK..",
+   "..KSSEWSSEWSSK..",
+   "..KSSEESSEESSK..",
+   "..KSPSSSSSSPSK..",
+   "...KSSSKKSSSK...",
+   "....KKSSSSKK....",
+   "...KCCKKKKCCK...",
+   "..KCCXXXXXXCCK..",
+   ".KCCCKXXXXKCCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KSSKCCCCCCKSSK.",
+   "..KKKCCCCCCKKK..",
+   "....KBBBBBBK....",
+   "....KBBKKBBK....",
+   "...KbbbKKbbbK...",
+   "...KKKKKKKKKK..."
+  ],
+  "blink": {
+   "8": "..KSSSSSSSSSSK..",
+   "9": "..KSSKKSSKKSSK.."
+  },
+  "pal": {
+   "B": "#3a3a4a",
+   "b": "#2b1d2a",
+   "Y": "#3f7a5a",
+   "H": "#1e1a1a",
+   "S": "#8d5a3b",
+   "C": "#3f7a5a",
+   "X": "#f4f0e6"
+  }
+ },
+ "cards": {
+  "rows": [
+   "................",
+   "................",
+   "................",
+   "................",
+   "....KKKKKKKK....",
+   "...KHHHHHHHHK...",
+   "..KHHHHHHHHHHK..",
+   "..KHSSSSSSSSHK..",
+   "..KSSEWSSEWSSK..",
+   "..KSSEESSEESSK..",
+   "..KSPSSSSSSPSK..",
+   "...KSSSKKSSSK...",
+   "....KKSSSSKK....",
+   "...KCCKKKKCCK...",
+   "..KCCXXXXXXCCK..",
+   ".KCCCKXXXXKCCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KSSKCCCCCCKSSK.",
+   "..KKKCCCCCCKKK..",
+   "....KBBBBBBK....",
+   "....KBBKKBBK....",
+   "...KbbbKKbbbK...",
+   "...KKKKKKKKKK..."
+  ],
+  "blink": {
+   "8": "..KSSSSSSSSSSK..",
+   "9": "..KSSKKSSKKSSK.."
+  },
+  "pal": {
+   "B": "#3a3a4a",
+   "b": "#2b1d2a",
+   "Y": "#f7c948",
+   "H": "#2b2b2b",
+   "S": "#f2c9a0",
+   "C": "#4a3a7a",
+   "X": "#f7c948"
+  }
+ },
+ "flowers": {
+  "rows": [
+   "................",
+   "......KKKK......",
+   ".....KHHHHK.....",
+   "....KKHHHHKK....",
+   "....KKKKKKKK....",
+   "...KHHHHHHHHK...",
+   "..KHHHHHHHHHHK..",
+   ".KHHSSSSSSSSHHK.",
+   ".KHSSEWSSEWSSHK.",
+   ".KHSSEESSEESSHK.",
+   ".KHSPSSSSSSPSHK.",
+   ".KHHKSSKKSSKHHK.",
+   ".KHHHKSSSSKHHHK.",
+   ".KHHCKKKKKKCHHK.",
+   "..KCCXXXXXXCCK..",
+   ".KCCCKXXXXKCCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KSSKCCCCCCKSSK.",
+   "..KKKCCCCCCKKK..",
+   "....KBBBBBBK....",
+   "....KBBKKBBK....",
+   "...KbbbKKbbbK...",
+   "...KKKKKKKKKK..."
+  ],
+  "blink": {
+   "8": ".KHSSSSSSSSSSHK.",
+   "9": ".KHSSKKSSKKSSHK."
+  },
+  "pal": {
+   "B": "#3a3a4a",
+   "b": "#2b1d2a",
+   "Y": "#ff9ad5",
+   "H": "#a4462c",
+   "S": "#f5d5b8",
+   "C": "#5fa86a",
+   "X": "#ff9ad5"
+  }
+ },
+ "bakery": {
+  "rows": [
+   "................",
+   ".......KK.......",
+   "......KWWK......",
+   "....KKKWWKKK....",
+   "...KYYYYYYYYK...",
+   "..KYYYYYYYYYYK..",
+   "..KWWWWWWWWWWK..",
+   "..KHSSSSSSSSHK..",
+   "..KSSEWSSEWSSK..",
+   "..KSSEESSEESSK..",
+   "..KSPSSSSSSPSK..",
+   "...KSSSKKSSSK...",
+   "....KKSSSSKK....",
+   "...KCCKKKKCCK...",
+   "..KCCXXXXXXCCK..",
+   ".KCCCKXXXXKCCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KSSKCCCCCCKSSK.",
+   "..KKKCCCCCCKKK..",
+   "....KBBBBBBK....",
+   "....KBBKKBBK....",
+   "...KbbbKKbbbK...",
+   "...KKKKKKKKKK..."
+  ],
+  "blink": {
+   "8": "..KSSSSSSSSSSK..",
+   "9": "..KSSKKSSKKSSK.."
+  },
+  "pal": {
+   "B": "#3a3a4a",
+   "b": "#2b1d2a",
+   "Y": "#ffffff",
+   "H": "#c9a36a",
+   "S": "#d9a066",
+   "C": "#f4f4f4",
+   "X": "#d93b45"
+  }
+ },
+ "movies": {
+  "rows": [
+   "................",
+   "................",
+   "................",
+   "................",
+   "....KKKKKKKK....",
+   "...KHHHHHHHHK...",
+   "..KHHHHHHHHHHK..",
+   "..KHSSSSSSSSHK..",
+   "..KSSEWSSEWSSK..",
+   "..KSSEESSEESSK..",
+   "..KSPSSSSSSPSK..",
+   "...KSSSKKSSSK...",
+   "....KKSSSSKK....",
+   "...KCCKKKKCCK...",
+   "..KCCXXXXXXCCK..",
+   ".KCCCKXXXXKCCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KSSKCCCCCCKSSK.",
+   "..KKKCCCCCCKKK..",
+   "....KBBBBBBK....",
+   "....KBBKKBBK....",
+   "...KbbbKKbbbK...",
+   "...KKKKKKKKKK..."
+  ],
+  "blink": {
+   "8": "..KSSSSSSSSSSK..",
+   "9": "..KSSKKSSKKSSK.."
+  },
+  "pal": {
+   "B": "#3a3a4a",
+   "b": "#2b1d2a",
+   "Y": "#f7c948",
+   "H": "#e0a93a",
+   "S": "#b97a4a",
+   "C": "#3a2f5a",
+   "X": "#f7c948"
+  }
+ },
+ "grocery": {
+  "rows": [
+   "................",
+   "................",
+   "................",
+   "....KKKKKKKK....",
+   "...KYYYYYYYYK...",
+   "..KYYYYYYYYYYKK.",
+   "..KKKKKKKKKKKYYK",
+   "..KHSSSSSSSSHK..",
+   "..KSSEWSSEWSSK..",
+   "..KSSEESSEESSK..",
+   "..KSPSSSSSSPSK..",
+   "...KSSSKKSSSK...",
+   "....KKSSSSKK....",
+   "...KCCKKKKCCK...",
+   "..KCCXXXXXXCCK..",
+   ".KCCCKXXXXKCCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KSSKCCCCCCKSSK.",
+   "..KKKCCCCCCKKK..",
+   "....KBBBBBBK....",
+   "....KBBKKBBK....",
+   "...KbbbKKbbbK...",
+   "...KKKKKKKKKK..."
+  ],
+  "blink": {
+   "8": "..KSSSSSSSSSSK..",
+   "9": "..KSSKKSSKKSSK.."
+  },
+  "pal": {
+   "B": "#3a3a4a",
+   "b": "#2b1d2a",
+   "Y": "#d93b45",
+   "H": "#7a4a2a",
+   "S": "#f2c9a0",
+   "C": "#3f9d5d",
+   "X": "#d93b45"
+  }
+ },
+ "blindbox": {
+  "rows": [
+   "................",
+   "......KKKK......",
+   ".....KHHHHK.....",
+   "....KKHHHHKK....",
+   "....KKKKKKKK....",
+   "...KHHHHHHHHK...",
+   "..KHHHHHHHHHHK..",
+   ".KHHSSSSSSSSHHK.",
+   ".KHSSEWSSEWSSHK.",
+   ".KHSSEESSEESSHK.",
+   ".KHSPSSSSSSPSHK.",
+   ".KHHKSSKKSSKHHK.",
+   ".KHHHKSSSSKHHHK.",
+   ".KHHCKKKKKKCHHK.",
+   "..KCCXXXXXXCCK..",
+   ".KCCCKXXXXKCCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KSSKCCCCCCKSSK.",
+   "..KKKCCCCCCKKK..",
+   "....KBBBBBBK....",
+   "....KBBKKBBK....",
+   "...KbbbKKbbbK...",
+   "...KKKKKKKKKK..."
+  ],
+  "blink": {
+   "8": ".KHSSSSSSSSSSHK.",
+   "9": ".KHSSKKSSKKSSHK."
+  },
+  "pal": {
+   "B": "#3a3a4a",
+   "b": "#2b1d2a",
+   "Y": "#f7c948",
+   "H": "#2b2b2b",
+   "S": "#f5d5b8",
+   "C": "#9b6bd6",
+   "X": "#f7c948"
+  }
+ },
+ "pets": {
+  "rows": [
+   "................",
+   "................",
+   "................",
+   "................",
+   "....KKKKKKKK....",
+   "...KHHHHHHHHK...",
+   "..KHHHHHHHHHHK..",
+   ".KHHSSSSSSSSHHK.",
+   ".KHSSEWSSEWSSHK.",
+   ".KHSSEESSEESSHK.",
+   ".KHSPSSSSSSPSHK.",
+   ".KHHKSSKKSSKHHK.",
+   ".KHHHKSSSSKHHHK.",
+   ".KHHCKKKKKKCHHK.",
+   "..KCCXXXXXXCCK..",
+   ".KCCCKXXXXKCCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KCCKCCXCCCKCCK.",
+   ".KSSKCCCCCCKSSK.",
+   "..KKKCCCCCCKKK..",
+   "....KBBBBBBK....",
+   "....KBBKKBBK....",
+   "...KbbbKKbbbK...",
+   "...KKKKKKKKKK..."
+  ],
+  "blink": {
+   "8": ".KHSSSSSSSSSSHK.",
+   "9": ".KHSSKKSSKKSSHK."
+  },
+  "pal": {
+   "B": "#3a3a4a",
+   "b": "#2b1d2a",
+   "Y": "#f08a24",
+   "H": "#e0a93a",
+   "S": "#8d5a3b",
+   "C": "#2f8a7a",
+   "X": "#f08a24"
+  }
+ }
+};

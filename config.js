@@ -94,7 +94,7 @@ window.GAME_CONFIG = {
       },
       {
         item: "roses",
-        kind: "flowers", sign: "FLOWERS", keeper: "Florist",
+        kind: "flowers", sign: "FLORIST", keeper: "Florist",
         lines: [
           { who: "boy", text: "Hi. Can I get a dozen red roses, please?" },
           { who: "keeper", text: "Oh, hi {boy}! I didn't even recognize you in the Santa hat. Here they are." },
@@ -223,6 +223,16 @@ window.GAME_CONFIG = {
       { who: "dog", text: "WOOF WOOF!" },
       { who: "boy", text: "{dog}?! I thought you were at home with {girl}. Can't believe you came here for food, you fatty." },
       { who: null, text: "{dog} is tagging along with you now!" },
+    ],
+    // the townsfolk, one line each (in map order, top to bottom)
+    npcs: [
+      { label: "Mia", text: "Merry Christmas! Careful, the sidewalks are super slippery today." },
+      { label: "Ben", text: "I've been looking for my car keys in the snow for an hour..." },
+      { label: "Rosa", text: "Have you seen the guy by the pond? He hasn't moved all day." },
+      { label: "Grandpa Joe", text: "Back in my day, we walked to the shops uphill both ways. In the snow." },
+      { label: "Lily", text: "Did you try the gacha machine by POP MART? I got the same one three times!" },
+      { label: "Max", text: "Santa's running late this year. I've been waiting out here since noon." },
+      { label: "Ava", text: "Tegridy Farms is closed for the holidays? Aw, man." },
     ],
     // each snowman has its own line (in map order, top to bottom)
     snowman: [
