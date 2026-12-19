@@ -350,7 +350,7 @@ window.GAME_CONFIG = {
     // each snowman has its own line (in map order, top to bottom); only every other one can be looked at
     snowman: [
       { who: null, text: "A very fancy snowman. He's dressed for a Christmas party." },
-      { who: null, text: "A snowman in a cozy beanie. Very fashionable." },
+      { label: "Snowman", text: "durrr durrr derrrrrr" },
       { who: null, text: "A snowman in a Santa hat. Bold choice." },
       { who: null, text: "She's wearing earmuffs. Smart snowlady." },
       { who: "boy", text: "This snowman definitely skipped leg day." },

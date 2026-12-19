@@ -485,6 +485,7 @@ body.touch .music-btn { bottom: 196px; }   /* above the d-pad */
 #title-screen.active ~ .music-vol { display: none; }
 #end-screen.active ~ .music-vol { top: 20px; bottom: auto; }
 body.touch .music-vol { bottom: 202px; }
+#game-screen.talking ~ .music-vol { display: none; }   /* out of the way of the dialog box */
 
 
 /* ---------- gacha capsule ---------- */

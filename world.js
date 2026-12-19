@@ -91,7 +91,7 @@ XM.world = (() => {
   // Every snowman is a little different: hat, scarf, arms and size change with i.
   const SNOWMEN = [
     { hat: 'top', band: '#d93b45', scarf: '#d93b45', arms: 'wave', size: 3 },
-    { hat: 'beanie', hatCol: '#4f7fd9', scarf: '#f7c948', arms: 'down', size: 2 },
+    { hat: 'reindeer', hatCol: '#8b5a2b', scarf: '#f7c948', arms: 'down', size: 2 },   // the one in a reindeer hat (durrr)
     { hat: 'santa', scarf: '#3f9d5d', arms: 'up', size: 3 },
     { hat: 'earmuffs', hatCol: '#f48fb1', scarf: '#b9a3e3', arms: 'down', size: 2 },
     { hat: 'beanie', hatCol: '#d93b45', scarf: '#4f7fd9', arms: 'wave', size: 3 },
@@ -158,6 +158,18 @@ XM.world = (() => {
       px(g, hx - hr + 2, top - 2, hr * 2 - 2, 1, '#d93b45');
       px(g, hx + 1, top - 3, 2, 1, '#d93b45');
       px(g, hx + 3, top - 3, 2, 2, '#ffffff');
+    } else if (v.hat === 'reindeer') {   // a brown beanie with little ears and a pair of antlers
+      const A = '#d8b070';
+      px(g, hx - hr, top, hr * 2 + 1, 2, v.hatCol);
+      px(g, hx - hr + 1, top - 1, hr * 2 - 1, 1, v.hatCol);
+      px(g, hx - hr, top + 1, hr * 2 + 1, 1, '#6b4226');
+      px(g, hx - hr - 1, top, 1, 2, v.hatCol); px(g, hx + hr + 1, top, 1, 2, v.hatCol);   // ears
+      for (const s of [-1, 1]) {
+        px(g, hx + s * 2, top - 5, 1, 4, A);           // the main branch
+        px(g, hx + (s < 0 ? -4 : 3), top - 4, 2, 1, A);  // a side branch
+        px(g, hx + s * 4, top - 6, 1, 2, A);
+        px(g, hx + s * 1, top - 6, 1, 1, A);
+      }
     } else if (v.hat === 'earmuffs') {
       px(g, hx - hr, top - 1, hr * 2 + 1, 1, '#3a3a4a');
       px(g, hx - hr - 1, hy - 1, 2, 3, v.hatCol);
@@ -1705,7 +1717,7 @@ XM.world = (() => {
         else if (t === 'm' || t === 'r') {
           const i = snowmanN++;
           props.push({ img: makeSnowman(i), x: X - 1, y: Y + TS - 1 });
-          if (i % 2 === 0 && (STORY.snowman || [])[i]) spots.things.push({ type: 'snowman', i, x: X + 8, y: Y + TS + 4, bubbleY: Y - 4, box: tileBox(tx, ty) });
+          if ((i % 2 === 0 || SNOWMEN[i % SNOWMEN.length].hat === 'reindeer') && (STORY.snowman || [])[i]) spots.things.push({ type: 'snowman', i, x: X + 8, y: Y + TS + 4, bubbleY: Y - 4, box: tileBox(tx, ty) });
         } else if (t === 'f') {
           const horiz = tile(tx - 1, ty) === 'f' || tile(tx + 1, ty) === 'f';
           props.push({ img: horiz ? ART.fenceH : ART.fenceV, x: X, y: Y + TS - 1 });
