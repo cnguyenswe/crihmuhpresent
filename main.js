@@ -340,6 +340,10 @@
     } else if (r.type === 'look') {
       const lines = (story.look || {})[r.look] || [];
       if (lines.length) say([lines[r.i % lines.length]]);
+    } else if (r.type === 'stage') {
+      say(((story.concert || {}).stage) || []);
+    } else if (r.type === 'practice') {
+      say(((story.concert || {}).practice) || []);
     } else if (r.type === 'nerd') {
       say(story.nerd || []);
     } else if (r.type === 'shopper') {

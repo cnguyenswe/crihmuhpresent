@@ -259,6 +259,15 @@ window.GAME_CONFIG = {
       { label: "Ava", text: "Hot cocoa, fuzzy socks and Christmas movies. That's my whole plan tonight!" },
     ],
     // shoppers inside the stores (the & on the shop maps), in map order; null = just browsing, no chat
+    // the concert at the top of town
+    concert: {
+      stage: [{ who: "boy", text: "Bring Me The Horizon. Live. In our town. On Christmas Eve?!" }],
+      practice: [
+        { label: "Teacher", text: "Were you rushing or were you dragging?" },
+        { label: "Drummer", text: "I... I don't know." },
+        { label: "Teacher", text: "ARGGGHHHH!!!" },
+      ],
+    },
     // the regular at the card shop table
     nerd: [
       { label: "Gary", text: "Shh! I'm one turn away from winning. I've been at this table since Tuesday." },

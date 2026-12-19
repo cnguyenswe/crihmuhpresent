@@ -6,7 +6,7 @@ XM.world = (() => {
   let MAP, MW, MH;           // the area you're in right now (the town, or inside home)
   const TS = 16;
   // Lenny's spot (D) is walkable: he leaves it! Lower-case w v h | _ = c are inside home.
-  const SOLID = new Set('THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIEQC%P#&x+^123456789@');   // the door mat (=) is the way out
+  const SOLID = new Set('THWOFZf~rmlXGwvh|_ckKbodnpytagijszeqJMNBAUVYRLIEQC%P#&x+^123456789@!?*');   // the door mat (=) is the way out
   const DECOR = 'bodnpytagijszeqJMNBAUVYRLIE%Px+^123456789';   // shop + home things (see map.js)
   // which shop things you can press F on (just a couple per shop, so it stays a little surprise)
   const LOOK_PICKS = { grocery: 'is', bakery: 'oL', flowers: 'n', cafe: 'yt', blindbox: 'ga', cards: 'qe', games: 'MJ', pets: 'AU', music: 'P%', movies: 'RV', home: '+^17' };
@@ -350,6 +350,113 @@ XM.world = (() => {
     px(g, 10, 5, 7, 6, '#d93b45'); px(g, 11, 6, 5, 1, '#f7c948');
     px(g, 31, 5, 7, 6, '#b9a3e3'); heart(g, 32, 6, '#ffffff');
     return c;
+  }
+
+  // ---------- the concert ----------
+  function makeStage() {
+    const c = mk(128, 72), g = c.getContext('2d');
+    px(g, 2, 70, 124, 2, 'rgba(0,0,0,0.15)');
+    px(g, 10, 7, 108, 38, '#1b1424');                                                         // dark backdrop
+    for (let i = 0; i < 40; i++) px(g, 12 + Math.floor(hash(i, 3) * 104), 9 + Math.floor(hash(3, i) * 34), 1, 1, '#3a2a55');
+    for (const x of [6, 118]) { px(g, x, 4, 4, 48, INK); px(g, x + 1, 5, 2, 46, '#8a8a96'); for (let y = 7; y < 50; y += 4) px(g, x + 1, y, 2, 1, INK); }   // truss legs
+    px(g, 4, 2, 120, 6, INK); px(g, 5, 3, 118, 4, '#8a8a96');                                 // truss across the top
+    for (let x = 6; x < 122; x += 4) { px(g, x, 4, 1, 1, INK); px(g, x + 2, 5, 1, 1, INK); }
+    px(g, 4, 1, 120, 1, SNOW);
+    for (const x of [22, 46, 82, 106]) { px(g, x - 2, 7, 5, 3, INK); px(g, x - 1, 9, 3, 1, '#f7c948'); }   // stage lights
+    // the banner
+    px(g, 30, 7, 1, 4, INK); px(g, 97, 7, 1, 4, INK);
+    px(g, 26, 10, 76, 15, INK); px(g, 27, 11, 74, 13, '#5a2a6a'); px(g, 27, 11, 74, 1, '#7a3a8a');
+    text(g, 'BRING ME', 49, 12, '#ffffff');
+    text(g, 'THE HORIZON', 43, 18, '#ffffff');
+    // speaker stacks
+    for (const x of [0, 114]) {
+      px(g, x, 22, 14, 31, INK); px(g, x + 1, 23, 12, 29, '#2a2a33');
+      for (const cy of [29, 42]) for (let yy = -4; yy <= 4; yy++) { const w = Math.round(Math.sqrt(16 - yy * yy)); px(g, x + 7 - w, cy + yy, w * 2, 1, yy * yy + w * w > 9 ? '#4a4a55' : '#1a1a22'); }
+    }
+    // the deck and its front
+    px(g, 0, 44, 128, 9, INK); px(g, 1, 45, 126, 7, '#6b4a3a'); px(g, 1, 48, 126, 1, '#5a3a2a');
+    px(g, 0, 52, 128, 18, INK); px(g, 1, 53, 126, 16, '#2a2333');
+    for (let x = 4; x < 124; x += 8) px(g, x, 55, 2, 2, LIGHT_COLORS[(x / 8) % LIGHT_COLORS.length]);
+    for (let x = 8; x < 124; x += 16) px(g, x, 60, 8, 1, '#3a3245');
+    return c;
+  }
+  // a little rocker, standing at (x, y) on screen
+  function rocker(c, x, y, o) {
+    const SK = o.skin || '#f2c9a0', bang = o.bang ? 1 : 0;
+    if (!o.seated) {
+      px(c, x - 3, y - 6, 2, 6, '#1a1a22'); px(c, x + 1, y - 6, 2, 6, '#1a1a22');
+      px(c, x - 4, y - 1, 3, 1, INK); px(c, x + 1, y - 1, 3, 1, INK);
+    }
+    px(c, x - 4, y - 14, 8, 8, INK); px(c, x - 3, y - 13, 6, 7, o.shirt || '#1a1a22');
+    if (o.print) px(c, x - 1, y - 11, 2, 2, o.print);
+    px(c, x - 5, y - 13, 1, 6, SK); px(c, x + 4, y - 13, 1, 6, SK);
+    if (o.tattoo) { px(c, x - 5, y - 12, 1, 2, '#3a5a8a'); px(c, x + 4, y - 11, 1, 2, '#3a5a8a'); }
+    const hy = y - 20 + bang;
+    px(c, x - 3, hy, 6, 6, INK); px(c, x - 2, hy + 1, 4, 4, SK);
+    if (o.bald) { px(c, x - 1, hy + 1, 1, 1, '#ffffff'); px(c, x - 2, hy + 3, 1, 1, INK); px(c, x + 1, hy + 3, 1, 1, INK); px(c, x - 2, hy + 2, 4, 1, o.brow || INK); return; }
+    px(c, x - 2, hy + 3, 1, 1, INK); px(c, x + 1, hy + 3, 1, 1, INK);
+    px(c, x - 3, hy - 1, 6, 2, o.hair); px(c, x - 4, hy, 1, 5 + bang * 2, o.hair); px(c, x + 3, hy, 1, 5 + bang * 2, o.hair);
+    if (bang) px(c, x - 2, hy + 1, 4, 3, o.hair);
+  }
+  function guitar(c, x, y, col, strum) {
+    px(c, x - 9, y - 13, 7, 1, '#8b5a2b'); px(c, x - 10, y - 14, 2, 2, INK);           // neck + head
+    px(c, x - 2, y - 11, 6, 5, INK); px(c, x - 1, y - 10, 4, 3, col);                     // body
+    px(c, x + 1, y - 9 - (strum ? 1 : 0), 2, 1, '#f2c9a0');                               // strumming hand
+  }
+  function drumKit(c, x, y, t, speed) {
+    // the drummer's arms fly; sticks, then the kit in front of him
+    const hit = Math.floor(t * speed) % 2;
+    px(c, x - 7, y - 13 + (hit ? 0 : -3), 1, 4, '#d8b070'); px(c, x + 6, y - 13 + (hit ? -3 : 0), 1, 4, '#d8b070');
+    px(c, x - 9, y - 12, 6, 1, INK); px(c, x - 8, y - 12, 4, 1, '#f7c948');                // cymbals
+    px(c, x + 4, y - 11 + (hit ? 1 : 0), 6, 1, INK); px(c, x + 5, y - 11 + (hit ? 1 : 0), 4, 1, '#f7c948');
+    px(c, x - 8, y - 11, 1, 10, '#9a9aa6'); px(c, x + 7, y - 10, 1, 9, '#9a9aa6');
+    for (let yy = -5; yy <= 5; yy++) { const w = Math.round(Math.sqrt(30 - yy * yy)); px(c, x - w, y - 6 + yy, w * 2, 1, yy * yy + w * w > 22 ? INK : '#d93b45'); }   // bass drum
+    px(c, x - 3, y - 8, 6, 4, '#f3eee6'); px(c, x - 3, y - 8, 6, 1, INK);
+    px(c, x - 6, y - 10, 4, 3, INK); px(c, x - 5, y - 10, 2, 2, '#c8c8d0'); px(c, x + 2, y - 10, 4, 3, INK); px(c, x + 3, y - 10, 2, 2, '#c8c8d0');   // toms
+  }
+  function drawBand(c, t) {
+    const st = spots.stage, ox = Math.round(st.x - cam.x), oy = Math.round(st.y - 71 - cam.y);
+    const beat = Math.floor(t * 4) % 2;
+    // light beams sweep across the stage
+    c.save(); c.globalAlpha = 0.16;
+    [[22, '#ff5a9a'], [46, '#6cc6ff'], [82, '#b9a3e3'], [106, '#f7c948']].forEach(([lx, col], i) => {
+      const sw = Math.sin(t * 1.3 + i * 1.7) * 18;
+      c.fillStyle = col; c.beginPath(); c.moveTo(ox + lx - 1, oy + 10); c.lineTo(ox + lx + 2, oy + 10); c.lineTo(ox + lx + sw + 10, oy + 50); c.lineTo(ox + lx + sw - 10, oy + 50); c.fill();
+    });
+    c.restore();
+    // drummer at the back, then the guitarist, singer and bassist
+    rocker(c, ox + 80, oy + 46, { hair: '#1a1a22', shirt: '#1a1a22', tattoo: true, seated: true, bang: beat });
+    drumKit(c, ox + 80, oy + 47, t, 8);
+    rocker(c, ox + 32, oy + 51, { hair: '#2b2b2b', shirt: '#1a1a22', tattoo: true, bang: beat });
+    guitar(c, ox + 32, oy + 51, '#d93b45', beat);
+    rocker(c, ox + 100, oy + 51, { hair: '#6b4226', shirt: '#2a2a3a', bang: 1 - beat });
+    guitar(c, ox + 100, oy + 51, '#4f7fd9', 1 - beat);
+    px(c, ox + 57, oy + 40, 1, 13, '#9a9aa6'); px(c, ox + 55, oy + 52, 5, 1, '#9a9aa6');   // mic stand
+    rocker(c, ox + 60, oy + 53, { hair: '#1a1a22', shirt: '#1a1a22', print: '#ffffff', tattoo: true, bang: Math.floor(t * 2) % 2 });
+    px(c, ox + 56, oy + 39, 3, 2, INK);                                                      // the mic
+    // music notes drift up
+    c.save();
+    for (let k = 0; k < 4; k++) {
+      const ph = (t * 0.45 + k / 4) % 1, nx = ox + 20 + k * 28 + Math.round(Math.sin(t * 2 + k) * 4), ny = Math.round(oy + 34 - ph * 34);
+      c.globalAlpha = 1 - ph;
+      const col = LIGHT_COLORS[k % LIGHT_COLORS.length];
+      px(c, nx, ny + 3, 3, 2, col); px(c, nx + 2, ny - 2, 1, 5, col); px(c, nx + 3, ny - 2, 2, 1, col);
+    }
+    c.restore();
+  }
+  function drawPractice(c, t) {
+    // backstage: the next act's drummer drills, his teacher watches every single beat
+    const p = spots.practice, x = Math.round(p.x - cam.x), y = Math.round(p.y - cam.y);
+    px(c, x - 4, y - 7, 8, 2, '#4a4a55');                                                     // his stool
+    rocker(c, x, y - 4, { hair: '#4a3222', shirt: '#ffffff', seated: true, bang: Math.floor(t * 6) % 2 });
+    drumKit(c, x, y + 1, t, 11);
+  }
+  function drawTeacher(c, t) {
+    const p = spots.teacher, x = Math.round(p.x - cam.x), y = Math.round(p.y - cam.y);
+    px(c, x - 5, y - 2, 10, 2, 'rgba(0,0,0,0.12)');
+    rocker(c, x, y, { bald: true, shirt: '#1a1a22', skin: '#f2c9a0', brow: Math.floor(t / 1.2) % 3 === 0 ? '#2b1d2a' : '#5a3a2a' });
+    px(c, x - 4, y - 10, 8, 2, '#f2c9a0'); px(c, x - 4, y - 10, 8, 1, INK);                // arms crossed
+    if (Math.floor(t * 1.5) % 4 === 0) { px(c, x - 3, y - 1, 3, 1, '#1a1a22'); }             // tapping his foot to the tempo
   }
 
   // ---------- town decorations ----------
@@ -1110,6 +1217,16 @@ XM.world = (() => {
           const i = npcN++;
           spots.npcs.push({ x: X + 8, y: Y + 14, look: 'npc' + npcLookN++, i });
           if (i % 2 === 0 && (STORY.npcs || [])[i]) spots.things.push({ type: 'npc', i, x: X + 8, y: Y + TS + 6, bubbleY: Y - 14, box: tileBox(tx, ty) });
+        } else if (!indoor && isTopLeft(tx, ty, '!')) {
+          // the concert stage
+          props.push({ img: makeStage(), x: X, y: Y + 3 * TS - 1 });
+          spots.stage = { x: X, y: Y + 3 * TS - 1 };
+          spots.things.push({ type: 'stage', x: X + 64, y: Y + 3 * TS + 6, bubbleY: Y - 30, box: [X, Y, X + 8 * TS, Y + 3 * TS] });
+        } else if (!indoor && t === '?' && tile(tx - 1, ty) !== '?') {
+          spots.practice = { x: X + 16, y: Y + 13 };
+        } else if (!indoor && t === '*') {
+          spots.teacher = { x: X + 8, y: Y + 14 };
+          spots.things.push({ type: 'practice', x: X + 8, y: Y + TS + 6, bubbleY: Y - 14, box: [X - 3 * TS, Y, X + TS, Y + TS] });
         } else if (indoor && t === '@') {
           // the card shop regular, glued to his table (it hides his legs)
           spots.npcs.push({ x: X + 8, y: Y + 22, look: 'nerd' });
@@ -1687,6 +1804,9 @@ XM.world = (() => {
     if (area.key === 'town') for (const p of presents) if (!p.got) items.push({ y: p.y, draw: () => drawPresent(c, p, t) });
     if (spots.keeper) items.push({ y: spots.keeper.sortY, draw: () => drawKeeper(c, spots.keeper, t) });
     for (const n of spots.npcs) items.push({ y: n.y, draw: () => drawKeeper(c, n, t) });
+    if (spots.stage) items.push({ y: spots.stage.y + 0.5, draw: () => drawBand(c, t) });
+    if (spots.practice) items.push({ y: spots.practice.y, draw: () => drawPractice(c, t) });
+    if (spots.teacher) items.push({ y: spots.teacher.y, draw: () => drawTeacher(c, t) });
     if (ghost && area.key === 'town') items.push({ y: ghost.y, draw: () => drawGhost(c, t) });
     if (spots.girl) items.push({ y: spots.girl.y, draw: () => drawNpc(c, 'girl', spots.girl, t, false, false) });
     const hop = dog.moving || (dog.mode !== 'home' && dog.sniff) || (dog.mode === 'home' && Math.hypot(player.x - dog.x, player.y - dog.y) < 70);
