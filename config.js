@@ -255,12 +255,14 @@ window.GAME_CONFIG = {
       { label: "Dale", look: "jogger", text: "Shorts in December? My legs are built different. ...They can't feel anything, but they're built different." },
       { label: "Lily", text: "My cat knocked our tree over twice already. It's a Christmas tradition now." },
       { label: "Grandpa Joe", look: "grandpa", text: "Back in my day, we walked to the shops uphill both ways. In the snow." },
+      { look: "copL" },   // (no text = no chat) the officers walking Randy away from the concert
+      { label: "Randy", look: "randy", text: "I'm sorry... I thought this was America." },
+      { look: "copR" },
       { label: "Gary", look: "tangle", text: "Every year I put these lights away neatly. Every year they come out like THIS." },
       { label: "Ava", text: "Hot cocoa, fuzzy socks and Christmas movies. That's my whole plan tonight!" },
       { label: "Nina", look: "skater", text: "I did one spin on the frozen lake and now I'm basically a professional. Please don't check." },
       { label: "Pete", look: "mailman", text: "Two thousand Christmas cards today. My feet have officially retired." },
       { label: "Max", text: "Santa's running late this year. I've been waiting out here since noon." },
-      { label: "Randy", look: "farmer", text: "Welcome to Tegridy Farms! We're closed for the holidays, but don't worry. Everything here is still grown with tegridy." },
     ],
     // shoppers inside the stores (the & on the shop maps), in map order; null = just browsing, no chat
     // things to look at inside the house (F). The ones he puts stuff into are written for after it's put away.
