@@ -38,6 +38,8 @@ window.GAME_CONFIG = {
       { who: null, text: "Christmas Eve. You just finished your last shift at the gym before the holidays." },
       { who: "boy", text: "Finally! No more spotting people until after Christmas. Time to head home." },
       { who: "boy", text: "I need to pick up some stuff on the way home before dinner." },
+      { who: "boy", text: "Oh! Lenny's dog food first. The pet shop's right next door." },
+      { who: null, text: "Tip: get the dog food first, and {dog} will tag along with you for the rest of the trip!" },
       { who: "boy", text: "I can't wait to unwrap presents with my love at midnight for Christmas!" },
       { who: null, text: "Stop by the shops in town. {total} things to get!" },
     ],
